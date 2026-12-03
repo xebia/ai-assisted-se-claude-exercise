@@ -171,7 +171,8 @@ use: it calls `/api/...`, and Vite forwards that to port 8080
    - `GET /api/books/1` returns: a book object, or something else?
    - The first page of the list is page number: 0 or 1?
 
-   A wrong prediction is fine. A missing prediction is the only failure.
+   Either answer is fine. What counts is that you decide before you call
+   the API, so you can compare your answer with what the API returns.
 2. **Call the API**. In terminal 3:
 
    ```bash
@@ -254,18 +255,11 @@ agree with each other and still be wrong about the API.
 
 ## Closing round
 
-The trainer asks the room. Have these answers ready:
-
-- Which `/speckit-clarify` question did you not expect?
-- Which of your answers changed a part of the spec you did not expect?
-- Did your two predictions in task 4 hold? What did the plan get wrong about
-  the API?
-- Did you find a `[P]` collision? Which file?
-- Everyone started from the same sentence. Where does your spec differ from
-  the spec of the person next to you? Would you have seen that difference
-  without a spec?
-- A year from now, a colleague changes the book list. Which file in
-  `web/specs/001-*/` should they update, and which files are history?
+In spec-driven development you agree with Claude on what to build before
+any code exists. The clarify questions and your own review catch the
+guesses in the spec early, and the check against the API shows where the
+plan assumed something the code does not do. Your team's version can be
+much lighter than Spec Kit, as long as it keeps those steps.
 
 ## What you should have
 

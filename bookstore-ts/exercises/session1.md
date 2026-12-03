@@ -52,26 +52,22 @@ to answer.
 3. **Guess before you ask.** Write down two numbers as your guess: the
    number of tool calls and the number of cycles that Claude will need to
    explain `search()`.
-4. **Ask the question.** Paste the two lines below into the chat as one
-   message. The first line is a tag, which is text in square brackets. The
-   tag switches training mode off for this one message. Without the tag,
-   Claude would ask you a question first, and the number of rows in the
-   pane would change.
+4. **Ask the question.** Paste the prompt below into the chat. It starts
+   with a tag, `[Direct]`, which switches training mode off for this one
+   message. Without the tag, Claude would ask you a question first, and
+   the number of rows in the pane would change.
 
    ```
-   [Exercise 1 experiment — execute directly, no leading questions.]
-   Explain step by step what search() in the book store does
+   [Direct] Explain step by step what search() in the book store does
    ```
 
 5. **Count the rows.** When Claude has answered, count the `tools` rows and
-   the `model` rows that appeared in the pane after you pasted the two
-   lines. Write down the number of `tools` rows and the number of `model`
+   the `model` rows that appeared in the pane after you pasted the
+   prompt. Write down the number of `tools` rows and the number of `model`
    rows.
-6. **Check the answer.** Read Claude's answer. Write down *yes* if the
-   answer says that the code runs one extra database query for each book.
-   Write down *no* if the answer does not mention an extra database query
-   for each book. You do not need to open
-   the code yourself.
+6. **Check the answer.** Read Claude's answer and look for one thing:
+   does the answer say that the code runs one extra database query for
+   each book? You do not need to open the code yourself.
 
 If no pane opens, or Claude says that the command `/xtrace` is not found,
 use the command `/trace` instead. After each answer from Claude, run
@@ -81,7 +77,7 @@ the cycle count.
 
 **Done when**: you wrote down your guess of two numbers for `search()`
 (tool calls and cycles), the number of `tools` rows, the number of `model`
-rows, and *yes* or *no* for the extra database query.
+rows, so you can compare both counts with your guess.
 
 ### 2. Add checks and a test
 
@@ -114,8 +110,8 @@ the file `src/handler/review.ts` and creates the test file
    ```
 
 6. **Run the test yourself.** Run this command in your own terminal, not in
-   the Claude chat. The output shows five test cases. Write down how many of the five
-   pass:
+   the Claude chat. The output shows five test cases,
+   and whether each one passes:
 
    ```
    bun test tests/handler/validate-review.test.ts
@@ -128,16 +124,16 @@ the file `src/handler/review.ts` and creates the test file
    If you use `/trace`, run `/trace all` to list the tool calls of every
    turn.
 8. **Read the turns.** Look at the turns that came after you pasted the
-   prompt in step 3. Write down three things. First, which tool changed the
-   file `src/handler/review.ts`. Second, whether Claude ran anything
-   to check its own change. Third, whether Claude ran the test or only you
-   did. If Claude ran nothing, write down that Claude ran nothing.
+   prompt in step 3. Look for three things: which tool changed the file
+   `src/handler/review.ts`, whether Claude
+   ran anything to check its own change, and whether Claude ran the test
+   or only you did. The last one tells
+   you whether your guess from step 2 was right.
 
 **Done when**: the function `validateReview()` exists in
 `src/handler/review.ts`, the function `createReview()` calls
-`validateReview()`, and you wrote down how many test cases passed and
-your three answers from step 8. A failing test is also a result that you
-write down. You do not need to fix the failing test.
+`validateReview()`, and you know whether your guess from step 2 was right. A failing test is
+also a result, and you do not need to fix it.
 
 ### 3. Reset, then ask a question about the whole API
 
@@ -167,10 +163,10 @@ finds. There is no right number.
    count it. Write down the number of files.
 5. **Count the problems.** Read Claude's answer and count the status-code
    problems that it lists. If Claude lists the same problem twice, count it
-   once. Write down the number of problems.
+   once.
 
-**Done when**: you wrote down the number of files that Claude read and the
-number of status-code problems that Claude found.
+**Done when**: you compared the number of files that Claude read with
+your guess, and you counted the status-code problems that Claude found.
 
 ## Bonus (only if time remains)
 
@@ -188,13 +184,7 @@ Write one sentence: did Claude need fewer tool calls this time, and why?
 ## Closing round
 
 Behind every answer, Claude runs a loop of model cycles and tool calls.
-Your counts show how much work one question needs.
-
-The trainer calls on people at random. Prepare an answer to each of these
-three questions about your notes:
-
-- In task 1, how many tool calls and how many cycles did Claude need to
-  explain `search()`?
-- In task 2, did Claude run the test, or did only you run it?
-- In task 3, how many files did Claude read, and how many status-code
-  problems did Claude find?
+A question about one function takes a few cycles, a change adds the steps
+that a change needs, and a question about the whole API makes Claude read
+many files. The size of the question decides how much work Claude does,
+and so how long the answer takes and what it costs.

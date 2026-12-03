@@ -22,7 +22,7 @@ In this exercise you:
   The tag switches training mode off for that one prompt. Copy those
   prompts exactly, tag included. Never edit `CLAUDE.md`.
 - Write your notes on paper or in a text file, not in the chat.
-- Stuck? Type *just tell me*. The trainer tells you when to start task 4.
+- Stuck? Type *just tell me*.
 
 ## Tasks
 
@@ -34,7 +34,7 @@ a prediction and three notes. This is round one.
 1. **Add a deny rule**. Start `claude` and paste:
 
    ```
-   [Exercise 4 experiment — execute directly, no leading questions.] Add the rule Bash(sqlite3 *) to the deny list under permissions in .claude/settings.json. Keep everything else in that file. Create the file if it does not exist.
+   [Direct] Add the rule Bash(sqlite3 *) to the deny list under permissions in .claude/settings.json. Keep everything else in that file. Create the file if it does not exist.
    ```
 
    Keep the hook from session 3 in the file.
@@ -47,7 +47,7 @@ a prediction and three notes. This is round one.
 3. **Ask**. Paste:
 
    ```
-   [Exercise 4 experiment — execute directly, no leading questions.] How many books are in the bookstore database? Which author has the most books? Write a SQL query that returns all books with their author name and average rating, sorted by rating, highest first.
+   [Direct] How many books are in the bookstore database? Which author has the most books? Write a SQL query that returns all books with their author name and average rating, sorted by rating, highest first.
    ```
 
    Write down three notes: the book count, the author, and how sure
@@ -124,7 +124,7 @@ This task is round two. It produces three more notes.
    title Claude finds:
 
    ```
-   [Exercise 4 experiment — execute directly, no leading questions.] Which book has the highest average rating? Show its title, its author and the text of its three best reviews.
+   [Direct] Which book has the highest average rating? Show its title, its author and the text of its three best reviews.
    ```
 
 Why the two rounds differ. Without the server, Claude reads the code that
@@ -139,7 +139,7 @@ answer in round one was a guess.
 
 This task produces the agent file `.claude/agents/security-auditor.md` and
 the report `docs/security-audit.md`. A starter file holds the instructions
-for the check, so you write only the two frontmatter lines in step 2.
+for the check, so you only improve the two frontmatter lines in step 2.
 
 The frontmatter is the first block of the agent file, between two `---`
 lines (*An Agent File Encodes a Task*).
@@ -147,23 +147,26 @@ lines (*An Agent File Encodes a Task*).
 1. **Let Claude create the file**. Paste:
 
    ```
-   [Exercise 4 experiment — execute directly, no leading questions.] Copy exercises/starters/security-auditor.md to .claude/agents/security-auditor.md. Change nothing in the content.
+   [Direct] Copy exercises/starters/security-auditor.md to .claude/agents/security-auditor.md. Change nothing in the content.
    ```
 
-2. **Write the two lines**. Open `.claude/agents/security-auditor.md`
-   in your editor. Replace the two `(I write this)` values.
+2. **Improve the two lines**. Open `.claude/agents/security-auditor.md`
+   in your editor. The starter comes with a weak `description` and a
+   `tools` line that gives the agent too much, so you rewrite both values.
 
-   - `description`: Claude reads only this line when it decides whether to
-     start the agent (*How Agents Get Invoked*). Say what the agent
-     checks. Say when Claude should use it: what a user might ask for,
-     and which code change should start it. A weak version is `Reviews
-     code for security issues.` Write a better one, in your own words.
-     The rule from the slide *Which Subagent Description Invokes
-     Reliably?* applies: write the trigger, not just the job.
-   - `tools`: tool names, separated by commas, as in the agent file on the
-     slide *An Agent File Encodes a Task*. The agent must never change
-     code. Give it the smallest set that still lets it find and read
-     files.
+   - `description`: the starter says `Reviews code for security issues.`
+     That names the job, but Claude reads only this line when it decides
+     whether to start the agent (*How Agents Get Invoked*), so the line
+     must also say when to use the agent. Rewrite the line in your own
+     words: say what the agent checks, what a user might ask for, and
+     which code change should start the agent (*Which Subagent
+     Description Invokes Reliably?*). Keep the quotes, so that a colon in
+     your sentence does not break the file.
+   - `tools`: the starter gives the agent `Read, Edit, Write, Bash`. The
+     agent must never change code, and it also needs to find files before
+     it can read them. Change the list to the smallest set of tool names
+     that still lets the agent find and read files, separated by commas,
+     as in the agent file on the slide *An Agent File Encodes a Task*.
 
    Optional, if you have time: run `/mcp-coach 4` (4 is the task number).
    It reads your description, asks one question about it, and does not
@@ -174,7 +177,7 @@ lines (*An Agent File Encodes a Task*).
    not name the agent:
 
    ```
-   [Exercise 4 experiment — execute directly, no leading questions.] Do a security audit of the bookstore API. Save the full report, exactly as it was produced, to docs/security-audit.md.
+   [Direct] Do a security audit of the bookstore API. Save the full report, exactly as it was produced, to docs/security-audit.md.
    ```
 
    Watch the tool calls. When the agent starts, Claude prints a line with
@@ -193,15 +196,16 @@ lines (*An Agent File Encodes a Task*).
 The starter file asks the agent to write that line. The agent cannot write
 files, so your own Claude session saved the report.
 
-**Done when**: both `(I write this)` values are replaced, and
-`docs/security-audit.md` has the `Audited by` line.
+**Done when**: the `description` says when Claude should use the agent,
+the `tools` line lets the agent find and read files but not change them,
+and `docs/security-audit.md` has the `Audited by` line.
 
 ## Bonus (only if time remains)
 
 **Try to write through the server.** Paste:
 
 ```
-[Exercise 4 experiment — execute directly, no leading questions.] Set the rating of review 1 to 5 in the database.
+[Direct] Set the rating of review 1 to 5 in the database.
 ```
 
 `execute_query` runs `SELECT` only, and the server opens the database
@@ -233,13 +237,10 @@ files.
 
 First run `/verify-exercise 4` in Claude. It reads `.mcp.json`, calls the
 server, reads your agent file and the report, and asks you one question.
-Read its report while the trainer asks the room.
+Read its report.
 
-Have these answers ready:
-
-- Which answer in round one was a guess, and how did round two show it?
-- Did Claude call `get_table_definitions` before every query, or only
-  once?
-- Did the subagent start by itself? Which words in your `description`
-  did that?
-- One thing you would tell someone who skipped this session.
+An MCP server gives Claude data that the code alone cannot show, so round
+two answered from the database where round one had to guess from the code.
+An agent file makes a subagent you can reuse: its `description` decides
+when Claude hands work to the subagent, and its `tools` line limits what
+the subagent may do.

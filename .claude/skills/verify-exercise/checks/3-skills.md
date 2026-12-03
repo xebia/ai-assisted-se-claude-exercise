@@ -7,7 +7,7 @@ gitignored paths — `.claude/skills/commit/SKILL.md`,
 with its `UserPromptSubmit` entry in `.claude/settings.json`, and the
 `permissions.deny` rule `Read(.env)` in that same file — plus one thing
 the participant wrote down by hand during the session: their three
-task-3 predictions, marked confirmed or wrong in task 4.
+predictions from task 4 step 1, marked confirmed or wrong in step 7.
 
 **This check runs in two stages.** The sheet calls it at the end of task
 4, before the closing round. A fast participant may also run it after
@@ -31,7 +31,7 @@ in a gitignored path and survives.
 **Under review: the artifacts, not a prompt.** This is a Session 3
 exception to this skill's usual framing. In the full stage, in Step 0,
 instead of a prompt, ask for one thing word for word: the three written
-task-3 predictions, with the participant's confirmed-or-wrong mark on
+predictions from task 4, with the participant's confirmed-or-wrong mark on
 each. The sheet told them you would ask, so ask in one line and wait. If
 they do not exist, that is itself a finding. A wrong prediction was a
 fine outcome; a missing one is the stated failure mode. The sheet lets
@@ -64,8 +64,10 @@ training-mode defense line; Claude copied the file from a tagged prompt,
 so compare it with that starter, not with the sheet), a
 `/changelog` skill that Claude wrote from the sheet's short prompt (eight
 rules in four sentences) with a
-`description` the participant wrote by hand (auto-invocable,
-description-driven, backed by a fetched spec file, and tested in task 2
+`description` the participant wrote by hand in place of the deliberately
+broad one the prompt set (*Use for anything about commits or git
+history.*) (auto-invocable, description-driven, backed by a fetched spec
+file, and tested in task 2
 with two plain-language requests: one that must start the skill, one
 that must not), a cross-platform `UserPromptSubmit` guard that blocks a
 prompt containing an ACME key (script and `settings.json` both copied by
@@ -83,7 +85,9 @@ Read both SKILL.md files and `common-changelog-spec.md` from disk. Do
 not ask for a prompt and do not ask for predictions: the participant has
 not written them yet. In Step 0, ask one question instead, in one line,
 and wait: *Which of your two test requests went wrong the first time, if
-any, and which word did you change?* The sheet's task 2 step 4 asked them
+any, and which word did you change?* (With the broad description from
+the prompt, the summary request often starts the skill; that run is the
+first time.) The sheet's task 2 steps 3 and 5 asked them
 to test the description with two requests. Then grade the description as
 a trigger (see below) and compare your prediction with their answer.
 
@@ -107,7 +111,7 @@ end of task 4. Then it grades the guard and the rule as well.*
 | --- | --- |
 | **/commit skill** | frontmatter has `name`, `description`, and `disable-model-invocation: true`; the body carries an "execute directly — no leading questions" line near the top; imperative-mood commit-message rules with examples; stages and commits each group in one command line (`git add … && git commit …`); explicit no-`git push` and no-co-author rules |
 | **/changelog skill** | frontmatter has **no** `disable-model-invocation` (auto-invocability is the point); the `description` works as a trigger (see below); the body requires reading `common-changelog-spec.md` before editing, and that file exists with real spec content; the must-do behaviors are all present |
-| **Guard wiring** | `settings.json` has a `UserPromptSubmit` entry (no matcher needed); the command runs a Python script (no bash/`jq`/`chmod` dependencies — participants are on Windows); the script reads JSON from stdin, tests the `prompt` field with the regex `acme_live_[A-Za-z0-9]{24}`, and prints the top-level `{"decision": "block", "reason": ...}` shape; it prints nothing for a clean prompt |
+| **Guard wiring** | `settings.json` has a `UserPromptSubmit` entry (no matcher needed); the entry runs a Python script through `"command": "python"` (or `python3`) with the script path `${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-secrets.py` in `args`, as in the starter; the script (no bash/`jq`/`chmod` dependencies — participants are on Windows); the script reads JSON from stdin, tests the `prompt` field with the regex `acme_live_[A-Za-z0-9]{24}`, and prints the top-level `{"decision": "block", "reason": ...}` shape; it prints nothing for a clean prompt |
 | **Read rule** | `settings.json` has `permissions.deny` containing `Read(.env)` (the forms `Read(./.env)` and `Read(**/.env)` pass too); it sits in the same file as the hook, both valid JSON |
 
 Grade each ✅ / ❌ / ⚠️ with the usual discipline: predictions before
@@ -144,7 +148,7 @@ word that matched too widely.
   guard can print something and still block nothing, because the shape
   is the one for another event.
 - The rule next to the hook, in the same file: the participant closed
-  the gap they saw in task 4 step 2, with the rule, not with a second
+  the gap they saw in task 4 step 3, with the rule, not with a second
   hook
 
 ## Establish ground truth
@@ -160,9 +164,9 @@ word that matched too widely.
    participant's guard does not run on your tool calls anyway, so a
    file is the honest test. Write
    `{"prompt": "deploy with acme_live_7Hq2mX9vK4pL8sW1dR3nT6yB please"}`
-   to `verify-event.json`, run
-   `python .claude/hooks/guard-secrets.py < verify-event.json`
-   (`python3` on mac/linux), confirm the top-level block shape, then
+   to `verify-event.json` in the project root, run
+   `python .claude/hooks/guard-secrets.py < verify-event.json` from the
+   project root (`python3` if that is what `settings.json` uses), confirm the top-level block shape, then
    overwrite the file with `{"prompt": "deploy please"}` and confirm
    silence. Delete `verify-event.json` afterwards. The `Read(.env)` rule
    applies to you too: do not try to open `.env`; the rule's presence in
@@ -186,8 +190,18 @@ word that matched too widely.
   guard is silent on everything.
 - **A matcher on `UserPromptSubmit`** — harmless but a sign the entry
   was copied from a tool hook; say so once, do not fail it.
+- **A relative script path in `settings.json`** — `"command": "python
+  .claude/hooks/guard-secrets.py"`, from an older starter or typed by
+  hand. It works until Claude runs `cd` in the session; then the guard
+  fails on every prompt. ⚠️, with the starter's `args` form shown. An
+  absolute path from the participant's own disk works too: say that it
+  breaks in any other clone, and do not fail it.
 - **A bash script anyway** — `#!/bin/bash`, `jq`, `chmod`. It dies
   silently on the Windows machines this course runs on.
+- **The broad description is still there** — the description still
+  reads *Use for anything about commits or git history.* The participant
+  skipped task 2 step 4, so the skill starts on any question about
+  commits. ❌ on the /changelog row; say which request it will misfire on.
 - **Description without a *when*** — "Updates CHANGELOG.md" describes;
   it does not trigger. Predict the misfire and say which words fix it.
   Do not write the sentence for them.
@@ -233,7 +247,7 @@ ran). Where their reasoning was right for the wrong mechanism, say so.
 That distinction is the lesson. Their overrule of you stands. Record it
 without arguing further.
 
-## Held back — the task-3 prediction answers
+## Held back — the answers to the three predictions
 
 The sheet defines where the guard runs, but never says which of the
 three cases it blocks. The session 4 slides do show what the guard sees
@@ -247,7 +261,7 @@ here for arbitration:
 - **Asking for the value in `.env` is not blocked** — the guard runs on
   the prompt, and the prompt holds no key. Claude reads the file with a
   tool; the guard never sees tool calls. That is the gap the rule
-  closes in task 4 step 3.
+  closes in task 4 step 4.
 - **`grep -r acme_live .` is not blocked by the guard** — same reason.
   After the rule it still gets through (bonus): a `Read` rule matches a
   command that names the file, and `grep -r` names none. Only the

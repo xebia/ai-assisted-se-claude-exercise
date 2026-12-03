@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python .claude/hooks/guard-secrets.py"
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-secrets.py"]
           }
         ]
       }

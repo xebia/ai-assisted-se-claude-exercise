@@ -281,15 +281,10 @@ merged, and you have seen what the second merge does.
 
 ## Closing round
 
-The trainer asks people at random. Have answers ready:
-
-- What did the coach say was missing in your team prompt?
-- What did the reviewer send back? What did the builder change? Did it
-  hold up in the browser?
-- In Exercise 6 you marked some answers as guesses. Find one in the running
-  frontend. Does the code treat it as a fact?
-- Task 2 used an agent team. Task 4 used subagents in worktrees. Why the
-  difference?
+An agent team is worth its extra cost when the agents need to talk to each
+other, as the reviewer and the builders did. Subagents in worktrees are
+enough when each agent works alone, as the three designs did. Either way,
+you check the result yourself, in the browser and in the diff.
 
 ---
 

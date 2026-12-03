@@ -20,7 +20,6 @@ in a diff whether Claude followed a decision.
   Type *just tell me* in the chat.
 - Never edit `CLAUDE.md`. Write your notes on paper or in a text file
   outside the project.
-- The trainer tells you when to start each next task.
 
 ## Your team's decisions
 
@@ -63,14 +62,14 @@ those choices Claude makes alone.
    Claude is done.
 
    ```
-   [Exercise 2 experiment — execute directly, no leading questions.] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
+   [Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
    ```
 
 4. **Ask for Claude's guesses.** In the same session, paste this message.
    Claude lists the choices it made because the prompt did not say.
 
    ```
-   [Exercise 2 experiment — execute directly, no leading questions.] List the choices you made that my prompt did not state. One line each, five lines at most.
+   [Direct] List the choices you made that my prompt did not state. One line each, five lines at most.
    ```
 
 5. **Sort the guesses.** In your notes, write *task* next to a choice that
@@ -107,7 +106,7 @@ Paths*). Decision 3 goes in `CLAUDE.local.md`, your private version of
    file:
 
    ```
-   [Exercise 2 experiment — execute directly, no leading questions.] Create .claude/rules/testing.md with exactly this content, nothing added or changed:
+   [Direct] Create .claude/rules/testing.md with exactly this content, nothing added or changed:
 
    ---
    description: How we write new handler tests
@@ -164,7 +163,7 @@ every difference to the first run comes from the files.
    line 1 before the run, and the answer must name `.claude/rules/testing.md`.
 
    ```
-   [Exercise 2 experiment — execute directly, no leading questions.] Which files in .claude/rules will you read before you write a handler test? Answer in one line and change nothing.
+   [Direct] Which files in .claude/rules will you read before you write a handler test? Answer in one line and change nothing.
    ```
 
    If `testing.md` is missing from the answer, fix line 1 of
@@ -176,7 +175,7 @@ every difference to the first run comes from the files.
    file `src/test/kotlin/bookstore/testkit/TestKit.kt`.
 
    ```
-   [Exercise 2 experiment — execute directly, no leading questions.] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
+   [Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
    ```
 
 4. **Save the result.** Run `/save-changes after`. Then type `/exit`.
@@ -222,7 +221,7 @@ team does not rewrite the old tests. Start a fresh session and paste this
 prompt:
 
 ```
-[Exercise 2 experiment — execute directly, no leading questions.] In the existing review tests, make the test for listing reviews also check that the first review has rating 5.
+[Direct] In the existing review tests, make the test for listing reviews also check that the first review has rating 5.
 ```
 
 Run `git diff` in your own terminal. Write down one of two answers. Either
@@ -250,11 +249,5 @@ file name.
 
 Claude follows a decision only when the decision is in its context. A
 prompt carries the decision for one run, and a rule file carries it for
-every run. The diff shows whether Claude followed it, and passing tests do not.
-
-The trainer asks these questions to the room:
-
-- Which decision did Claude follow in the first run without being told? Was
-  your prediction right?
-- Which of Claude's guesses did you mark *task*, and which *team*? Why?
-- Why does line 1 of `CLAUDE.local.md` name both rule files?
+every run. Only the diff shows whether Claude followed it, because passing tests say
+nothing about your team's decisions.

@@ -1,7 +1,7 @@
 ---
 name: security-auditor
-description: (I write this)
-tools: (I write this)
+description: "Reviews code for security issues."
+tools: Read, Edit, Write, Bash
 model: haiku
 color: red
 ---

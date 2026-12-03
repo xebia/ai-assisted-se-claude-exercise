@@ -8,9 +8,10 @@ agent body are shipped with the starter file; do not grade them.
 
 **Where the draft lives:** `.claude/agents/security-auditor.md` in the
 project folder. Read the frontmatter from there. The sheet ships a starter
-file with `description: (I write this)` and `tools: (I write this)`; the
-participant replaces both values. A field that still says `(I write this)`
-is empty: say so in one line and wait.
+file with the weak `description: "Reviews code for security issues."` and
+the too-wide `tools: Read, Edit, Write, Bash`; the participant rewrites
+both values. A field that still holds the starter value is not done yet:
+say so in one line and wait.
 
 **The sheet's words** (use these, never the trainer shorthand): the
 description is "the trigger"; "when Claude should use it: what a user
@@ -83,8 +84,8 @@ description.
 ## Greenlight bar
 
 All three load-bearing elements present, and no write or shell tool in
-`tools:`. A `tools: (I write this)` line or an empty `tools:` line is a
-defect. The agent then fails to load, or gets every tool of the main
+`tools:`. The starter's `Read, Edit, Write, Bash` or an empty `tools:`
+line is a defect. The agent then fails to load, or gets every tool of the main
 session.
 
 ## After the run

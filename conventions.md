@@ -177,9 +177,11 @@ source of truth — when it changes there, copy it here again.
 
 - **Escape hatch**: every exercise doc tells stuck participants to say
   *"just tell me"* — training-mode CLAUDE.md honors it.
-- **Experiment prefix**: runs that must not be steered by training mode
-  carry a fixed prefix line, printed in the doc; both arms of any
-  comparison get it, or the comparison is invalid.
+- **Experiment tag**: runs that must not be steered by training mode
+  start with `[Direct]`, defined in each project's `CLAUDE.md`
+  (2026-12-02; it replaced the long line "[Exercise N experiment —
+  execute directly, no leading questions.]", which people skipped). Both
+  arms of any comparison get it, or the comparison is invalid.
 - **Worked examples over blank pages**: when a task asks participants to
   design something (a plan, a prompt), ship a stealable example — copying
   it still teaches, and blank-page paralysis is the bigger enemy.
@@ -212,10 +214,10 @@ source of truth — when it changes there, copy it here again.
 - **Sheet length**: a word target per box, about 44 words per box minute
   (34 minutes: 1,500), 10% more or less when it reads smoother. Rule and
   reasons: the `review-exercise` skill in the course repo.
-- **Closing**: session 2 uses a single 4-min "Closing round" (popcorn, no
-  pair share) per the course-wide no-pairs rule. Other sessions still end
-  with the older Pair Discussion + Group Share pair — align them when
-  their session gets a redesign pass.
+- **Closing**: every sheet ends with a "Closing round" that states the
+  takeaway in two or three sentences and asks nothing (2026-12-02). The
+  trainer's questions for the room live in the speaker notes of the
+  deck's exercise slide. No trainer cues on the sheet.
 - **Slide sync**: the exercise doc's Duration is the source of truth; the
   deck's exercise-slide `PhaseBanner timing` must match it, and the slide's
   beats must match the doc's tasks.

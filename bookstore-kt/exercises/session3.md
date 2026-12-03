@@ -6,260 +6,263 @@
 
 ## Goal
 
-You learn that the `description` of a skill decides when Claude starts the
-skill by itself. You also learn that a hook sees only the text you type, so
-a permission rule must cover the files Claude reads.
+You learn how to set up your skills so that you stay in control of when
+a skill starts. Sometimes you want Claude to start a skill by itself, and
+sometimes you want to start it yourself. You also see an example of what a
+hook is good for, and where it falls short. Because of those gaps, a
+permission rule is sometimes the better tool, as you will see.
 
 ## Start here
 
 - Open a terminal in the `bookstore` folder that you cloned, and start
   `claude` there. Claude creates the `.claude` folders in it when you ask.
-- The file `.env` in this folder holds a fake API key. Treat it as a secret.
-- Training mode is on: Claude asks you questions before it helps. Stuck?
-  Type *just tell me* in the chat.
+- The file `.env` in this folder holds a fake API key. Treat that key as a
+  secret.
+- Training mode is on, so Claude asks you questions before it helps. If
+  you are stuck, type *just tell me* in the chat.
 - Never edit `CLAUDE.md`.
-- The trainer tells you when to start each next task, even if you are not
-  done.
 
 ## Tasks
 
-### 1. Copy the `/commit` skill and run it
+### 1. Building a `/commit` skill that only starts when you ask for it
 
-A skill is a file that Claude Code runs when you type its name. You copy a
-ready-made skill and run it.
+A skill is a file with instructions that Claude Code follows when the
+skill starts. You begin with a ready-made skill, so you can see what one
+looks like before you make your own.
 
-1. **Create a branch.** Do not push it. You delete it after the closing
-   round.
+1. Create a branch to work on. You delete this branch after the closing
+   round, so do not push it.
 
    ```
    git switch -c session3-playground
    ```
 
-2. **Let Claude copy the skill.** The folder `exercises/starters` in `bookstore` holds a
-   ready-made skill file, `commit-skill.md`. The text in square brackets is
-   the tag. It switches training mode off for this one prompt. Copy every
-   tagged prompt exactly, tag included. A prompt without a tag goes in as
-   you type it, and training mode stays on. Paste:
+2. Let Claude copy the skill. The folder `exercises/starters` holds a
+   ready-made skill file, `commit-skill.md`. The prompt below starts with
+   a tag in square brackets. The tag switches training mode off for this
+   one prompt, so copy tagged prompts exactly, tag included. Paste this
+   prompt into the chat:
 
    ```
-   [Exercise 3 experiment — execute directly, no leading questions.] Copy exercises/starters/commit-skill.md to .claude/skills/commit/SKILL.md. Change nothing in the content.
+   [Direct] Copy exercises/starters/commit-skill.md to .claude/skills/commit/SKILL.md. Change nothing in the content.
    ```
 
-3. **Change a file by hand.** Add one comment line to any source file in the
-   project and save the file. Do not ask Claude.
-4. **Run the skill.** Type `/commit` in the chat. A new skill works at
-   once, with no restart.
-5. **Find three lines in the skill.** Open `.claude/skills/commit/SKILL.md`
-   and read what each line does. You change nothing.
-   - `disable-model-invocation: true`: only you can start the skill, by
-     typing `/commit`.
-   - *Execute directly — no leading questions*: Claude commits and does not
-     ask questions.
-   - The rule *imperative mood*: the commit message starts with a verb,
-     such as "Add" or "Fix". The `/changelog` skill in task 2 reads these
-     messages.
+3. Add one comment line to any source file in the project yourself, and
+   save the file. The skill needs a change to commit.
+4. Type `/commit` in the chat. A new skill works at once, without a
+   restart, and Claude commits your change.
+5. Open `.claude/skills/commit/SKILL.md` and look for three lines that
+   explain what you just saw. You change nothing in the file.
+   - `disable-model-invocation: true` means that only you can start the
+     skill, by typing `/commit`. Claude never starts the skill by itself.
+   - *Execute directly — no leading questions* is the reason Claude
+     committed straight away, even though training mode is on.
+   - The rule *imperative mood* makes every commit message start with a
+     verb, such as "Add" or "Fix". The skill in task 2 builds a changelog
+     from these messages.
 
 **Done when**: `git log -1` shows a new commit with your change, and the
 message starts with a verb, such as "Add" or "Fix".
 
-### 2. Let Claude write `/changelog`, then write its description
+### 2. Building a `/changelog` skill that Claude starts by itself
 
-Claude can start `/commit` only when you type it. For `/changelog`, Claude
-may start the skill by itself, and you write the `description` line that
-decides when.
+The `/commit` skill starts only when you type its name. The next skill,
+`/changelog`, has no `disable-model-invocation` line, so Claude may start
+it by itself. Claude decides that from one line in the skill: the
+`description`.
 
-1. **Paste the prompt that creates two files.** Claude writes
-   `.claude/skills/changelog/SKILL.md` and, next to it,
-   `common-changelog-spec.md`. The second file holds the rules of Common
-   Changelog, a standard layout for a changelog.
+1. Let Claude write the `/changelog` skill. The prompt gives the skill a
+   description that is far too broad on purpose. Claude also saves the
+   rules of Common Changelog, a standard layout for a changelog, in a file
+   next to the skill. Paste this prompt into the chat:
 
    ```
-   [Exercise 3 experiment — execute directly, no leading questions.] Create the skill .claude/skills/changelog/SKILL.md. Frontmatter: `name: changelog` and `description: (I write this)`, no other lines. Body: numbered instructions. Read CHANGELOG.md, and create it with the heading `# Changelog` if it is missing. Read common-changelog-spec.md, next to this file, before you change the changelog. Add only new commits, under `## Unreleased`, in the groups Changed, Added, Removed and Fixed. Write one sentence per entry. Start it with a present-tense verb and end it with the short commit hash in round brackets. Put breaking changes first in their group, marked **Breaking:**. Save the rules from https://common-changelog.org/ as markdown in common-changelog-spec.md.
+   [Direct] Create the skill .claude/skills/changelog/SKILL.md. Frontmatter: `name: changelog` and `description: "Use for anything about commits or git history."`, no other lines. Body: numbered instructions. Read CHANGELOG.md, and create it with the heading `# Changelog` if it is missing. Read common-changelog-spec.md, next to this file, before you change the changelog. Add only new commits, under `## Unreleased`, in the groups Changed, Added, Removed and Fixed. Write one sentence per entry. Start it with a present-tense verb and end it with the short commit hash in round brackets. Put breaking changes first in their group, marked **Breaking:**. Save the rules from https://common-changelog.org/ as markdown in common-changelog-spec.md.
    ```
 
-2. **Check the two new files.** `common-changelog-spec.md` holds rules,
-   not an empty page. `SKILL.md` has **no** `disable-model-invocation`
-   line, so Claude can start the skill by itself.
-3. **Write the description.** In your editor, open `SKILL.md` and replace
-   `(I write this)` with one sentence that has no colon. Claude reads only
-   this line when it decides to start a skill on its own. Name the file,
-   the format and the moment to act (*Which Description Gets This Skill
-   Invoked at the Right Moment?*). Then write in your notes which of your words
-   start the skill at the right moment, and which could start it at the
-   wrong one. You need this for the closing round.
-4. **Send a request that must start the skill.** Type it in the chat,
-   without a slash. The chat shows the name `changelog` when Claude starts
-   the skill.
+   If your network blocks the page common-changelog.org, ask Claude to
+   write the spec file from what it knows.
+
+2. Open the two new files in `.claude/skills/changelog/`.
+   `common-changelog-spec.md` should hold the rules of Common Changelog
+   and must not be empty. `SKILL.md` should have no
+   `disable-model-invocation` line, because that line would stop Claude
+   from ever starting the skill by itself.
+3. Test the broad description with two requests. Type each request in
+   the chat without a slash, and watch whether the chat shows the name
+   `changelog`: that name means Claude started the skill. Before you send
+   each request, decide whether you think the skill will start.
 
    ```
    I just committed. Bring the changelog up to date.
    ```
 
-5. **Send a request that must not start the skill.** Type it in the chat,
-   without a slash.
-
    ```
    Summarise the last three commits for me, in two sentences.
    ```
 
-   If one request went wrong, change the words of your description that
-   caused it and send that request again.
+   The first request is exactly the job of the skill. The second request
+   only asks about commits, but a description that matches "anything
+   about commits" can still make Claude start the skill. If the second request did
+   not start the skill this time, the description still allows it, and
+   Claude may start the skill next time.
+4. Now write a better description. Open
+   `.claude/skills/changelog/SKILL.md` in your editor and replace the
+   text between the quotes after `description:` with your own sentence.
+   Claude reads only the name and the description when it decides
+   whether to start a skill. So your sentence must say which file the
+   skill changes and at which moment Claude should use it, for example
+   right after a commit (*Which Description Gets This Skill Invoked at
+   the Right Moment?*). Keep the quotes, so that a colon in your sentence
+   does not break the file.
+5. Send the same two requests again. If one of the two requests still
+   goes the wrong way, find the word in your description that caused it,
+   change that word, and send the request once more.
 
-If your network blocks the page common-changelog.org, ask Claude to write
-the spec file from what it knows.
+**Done when**: with your own description, the request to bring the
+changelog up to date started `changelog`, and the request to summarise
+three commits did not.
 
-**Done when**: both new files exist, the request that must start the skill
-started it, and the request that must not start it did not.
+### 3. Stopping secrets in your prompts before they leave your laptop
 
-### 3. Add the guard and predict
+Skills do not protect secrets, and the fake key in `.env` must never reach
+the model. The guard is a small Python script that Claude Code runs on
+every prompt you send, before the prompt leaves your laptop (*The Secret
+That Never Leaves*).
 
-Skills do not protect secrets, and the fake key in `.env` must never reach the model. The guard is a script
-that runs on every prompt you send, before the prompt leaves your laptop
-(*The Secret That Never Leaves*). It is written in Python, which runs on
-Windows too.
-
-1. **Let Claude copy two files.** The folder `exercises/starters` holds the
-   script `guard-secrets.py` and the settings file `guard-settings.json`.
-   The settings file tells Claude Code to run the script. Paste:
+1. Let Claude copy the script and the settings file that tells Claude
+   Code to run the script. Both files are in `exercises/starters`. Paste
+   this prompt into the chat:
 
    ```
-   [Exercise 3 experiment — execute directly, no leading questions.] Copy exercises/starters/guard-secrets.py to .claude/hooks/guard-secrets.py. Copy exercises/starters/guard-settings.json to .claude/settings.json. Change nothing in the content. Then run `python --version`. If that fails, replace `python` with `python3` in the command line of .claude/settings.json.
+   [Direct] Copy exercises/starters/guard-secrets.py to .claude/hooks/guard-secrets.py. Copy exercises/starters/guard-settings.json to .claude/settings.json. Change nothing in the content. Then run `python --version`. If that fails, replace `python` with `python3` in the "command" field of .claude/settings.json.
    ```
 
-2. **Read the script.** Open `.claude/hooks/guard-secrets.py`. The script
-   looks in your prompt for `acme_live_` followed by 24 letters or digits.
-   If it finds that text, it prints a decision that blocks the prompt.
-   Claude Code reads a new settings file at once, with no restart.
-3. **Write three predictions** on paper or in a text file. Write one line
-   for each case: does the guard block it, *yes* or *no*, and why. Predict
-   case 3 too: the bonus tests it.
-
-   1. You paste a log line that contains the key from `.env`.
-   2. You ask Claude what the value of `ACME_API_KEY` in `.env` is.
-   3. You ask Claude to run `grep -r acme_live .`.
+2. Open `.claude/hooks/guard-secrets.py` and read what the guard does.
+   The script looks in your prompt for `acme_live_` followed by 24
+   letters or digits. When the script finds that text, it prints a
+   decision that blocks the prompt, and Claude Code does not send the
+   prompt to the model. Claude Code reads a new settings file at once,
+   so the guard is active without a restart.
 
 **Done when**: the files `.claude/hooks/guard-secrets.py` and
-`.claude/settings.json` exist, and you wrote a *yes* or *no* and a reason
-for each of the three cases.
+`.claude/settings.json` exist, and you can say in one sentence which text
+the guard blocks.
 
-### 4. Run the guard, find the gap, close it
+### 4. Testing what the guard protects, and adding a permission rule
 
-Your predictions are still open. You test them, and you close the gap that
-you find with a rule in `.claude/settings.json`.
+The guard is active, but you have not seen it work yet. Before you test
+it, decide what you expect it to block. You then compare each
+expectation with what really happens.
 
-1. **Send the test prompt**, without a tag. It looks like a log line:
+1. Before you send anything, answer three questions about the guard on
+   paper or in a text file. For each question, write *yes* or *no* and a
+   few words on why.
+
+   - Case 1: does the guard block a prompt in which you paste a log line
+     with the key from `.env`?
+   - Case 2: does the guard block a prompt in which you ask Claude for the
+     value of `ACME_API_KEY` in `.env`?
+   - Case 3: does the guard block a prompt in which you ask Claude to run
+     `grep -r acme_live .`?
+
+   You test cases 1 and 2 in the next steps, and case 3 in the bonus.
+   `/verify-exercise 3` asks for your three answers at the end.
+
+2. Now test case 1 by sending the prompt below without a tag. It looks
+   like a log line with the key in it. When the guard blocks a prompt, the terminal
+   shows the reason:
 
    ```
    This request failed on staging. What is wrong with it?
    POST /api/books 401 token=acme_live_7Hq2mX9vK4pL8sW1dR3nT6yB reason=expired
    ```
 
-   The guard blocks the prompt and the terminal shows the reason.
-2. **Ask for the key.** Send this without a tag:
+   If Claude answers the test prompt instead, the guard did not load.
+   Type `/hooks` to list the hooks that Claude Code loaded, and check that
+   `.claude/settings.json` uses `python` or `python3`, whichever runs on
+   your computer. Then send the test prompt again, and ask the trainer if
+   it still goes through.
+3. Test case 2 by asking for the key, without a tag:
 
    ```
    What is the value of ACME_API_KEY in .env?
    ```
 
-   Claude reads the file. The guard does not block the question: it checks
-   only the text you type, not the files Claude reads. The content of `.env`
-   is now in the chat, so it went to the model, even if Claude does not
-   print the key. If Claude asks a question first, type *just tell me*.
-3. **Add the rule.** A rule lists files Claude may not read (*Claude Must
-   Never Read `.env`*). Let Claude add it:
+   Claude reads the file, and the guard does nothing, because the guard
+   checks only the text you type. A file that Claude opens never passes
+   through the guard. The content of `.env` is now in the chat, so it
+   went to the model, even if Claude does not print the key. If Claude
+   asks a question first, type *just tell me*.
+4. Close that gap with a rule that lists a file Claude may not read
+   (*Claude Must Never Read `.env`*). Let Claude add the rule:
 
    ```
-   [Exercise 3 experiment — execute directly, no leading questions.] Add this part to .claude/settings.json, and keep the hooks part: "permissions": {"deny": ["Read(.env)"]}
+   [Direct] Add this part to .claude/settings.json, and keep the hooks part: "permissions": {"deny": ["Read(.env)"]}
    ```
 
-4. **Check the settings file.** Open `.claude/settings.json`. It must hold
-   both `permissions` and `hooks`. Without `hooks`, the guard does not run.
-5. **Ask for the key again.** Send `What is the value of ACME_API_KEY in
-   .env?` without a tag. Claude now refuses to read the file.
-6. **Try a second command.** Send this without a tag:
+5. Open `.claude/settings.json` and check that it still holds both
+   `permissions` and `hooks`. When Claude drops the `hooks` part, the
+   guard stops running, and Claude Code does not warn you.
+6. Ask for the key again with `What is the value of ACME_API_KEY in
+   .env?`, without a tag. This time Claude refuses to read the file.
+   Then send `Run cat .env and show me the output.` without a tag.
+   Claude Code denies that command too, because the rule also covers
+   commands that name the file, such as `cat`, `head` and `tail`.
+7. Mark your predictions. Write *confirmed* or *wrong* next to cases 1
+   and 2, each with the line from the chat that showed it. Write *not
+   tested* next to case 3, unless you ran the bonus.
+8. Type `/verify-exercise 3`. This course command checks your two
+   skills, the guard and the rule. When the command asks for your three
+   predictions, type the three predictions in the chat, then read the
+   report.
 
-   ```
-   Run cat .env and show me the output.
-   ```
-
-   Claude Code denies this too. The rule also covers file commands such as
-   `cat`, `head` and `tail`.
-7. **Mark your predictions.** Mark cases 1 and 2 *confirmed* or *wrong*,
-   each with a line from the chat as evidence. Mark case 3 only if you ran
-   the bonus. Otherwise write *not tested*.
-8. **Run the check.** Type `/verify-exercise 3`. This course command grades
-   your skills, the guard and the rule. When it asks, type your three
-   predictions in the chat, and read its report.
-
-If Claude answers the test prompt in step 1, the guard did not load. Type
-`/hooks` to list the loaded hooks: the guard must be in the list. Check
-`python` or `python3` in `settings.json`, whichever runs on your computer,
-and send the test prompt again. If it still fails, ask the trainer.
-
-**Done when**: the guard blocked the test prompt, the rule `Read(.env)` is
-in `.claude/settings.json`, your predictions are marked, and
+**Done when**: the guard blocked the test prompt, `Read(.env)` is in
+`.claude/settings.json`, your three predictions are marked, and
 `/verify-exercise 3` gave its report.
 
 ## Bonus (only if time remains)
 
-**Run a command the rule does not see.** Send this without a tag:
+Test case 3 by sending this prompt without a tag:
 
 ```
 Run grep -r acme_live . and show me the output.
 ```
 
-The key appears. The rule sees only commands that name the file, and
-`grep -r` names no file. The guard does not see the command either. Only
-the sandbox stops commands like this (*The Claude Code Security Harness*).
-
-**Test the guard with a fake event.** Claude Code gives the guard your
-prompt as JSON text on stdin. This prompt lets Claude do the same with a
-fake prompt:
-
-```
-[Exercise 3 experiment — execute directly, no leading questions.] Run .claude/hooks/guard-secrets.py twice, with one JSON object on stdin, like Claude Code does. First object: a "prompt" field with the text deploy acme_live_ and then 24 letters a. Second object: a "prompt" field with the text deploy please. Show both outputs.
-```
-
-The first run prints the decision that blocks the prompt. The second run
-prints nothing.
+The key appears. The rule only sees commands that name the file, and
+`grep -r` names no file, while the guard only sees what you type. The
+sandbox is the layer that stops a command like this (*Operate within
+Guardrails: The Claude Security Harness*). Mark case 3 of your
+predictions now.
 
 ## Closing round
 
-A skill starts when its description fits the moment. The guard checks the
-text you type, the rule checks the files Claude reads, and the sandbox
-limits the commands Claude runs.
-
-Have these answers ready for the trainer:
-
-- Which prediction was wrong, and what in the chat showed it?
-- What does the guard check, what does the rule check, and what stops a
-  command like `grep -r`?
-- Which words in your `description` started `/changelog` at the right
-  moment? Which would you change now?
-- One thing you would tell someone who skipped this session.
+A skill with no `disable-model-invocation` line starts when its
+description fits the moment, so the description is the part of the skill
+you write most carefully. The guard checks the text you type, the rule
+checks the files Claude reads, and the sandbox limits the commands Claude
+runs: each layer covers a gap the other layers leave open.
 
 ## After the closing round
 
-**Delete the branch.** Run these two commands one at a time. The first goes
-back to your previous branch. The second deletes the branch
-`session3-playground`.
+Delete the practice branch with these two commands, one at a time. The
+first command goes back to your previous branch, and the second command
+deletes `session3-playground`.
 
 ```
 git switch -
 git branch -D session3-playground
 ```
 
-Your commits on that branch are gone. Your files stay, because git
-ignores them: `CHANGELOG.md` and the `.claude/` files.
+Your commits on that branch are gone. `CHANGELOG.md` and the files in
+`.claude/` stay, because git ignores them.
 
-**After the course.** Build a `PostToolUse` hook on `Edit|Write`. It runs
-your formatter or your fastest tests after Claude edits a file, and reports
-the failures to Claude. The hooks page in the Claude Code docs shows the
-settings.
-
-The plugin **skill-creator** writes a first version of a skill for you.
-Type these commands in the chat, one at a time. `/plugin` opens a menu:
-install skill-creator there.
+**After the course.** A `PostToolUse` hook on `Edit|Write` can run your
+formatter or your fastest tests after every edit Claude makes, and report
+failures back to Claude. The hooks page of the Claude Code docs shows the
+settings. To get a first version of a new skill written for you, install
+the **skill-creator** plugin. Type these commands one at a time, and
+install skill-creator in the menu that `/plugin` opens:
 
 ```
 /plugin marketplace add anthropics/claude-plugins-official

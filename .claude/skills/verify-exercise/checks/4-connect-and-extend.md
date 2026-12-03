@@ -29,8 +29,9 @@ finished is "the starter file". Never say "Round A/B", "fire", "arm" or
    place of `uv run`).
 3. A `security-auditor` subagent at `.claude/agents/security-auditor.md`
    inside the project folder (task 4). The starter file ships the agent
-   body and `model: haiku`. The participant replaced two `(I write this)`
-   values: `description` and `tools`.
+   body and `model: haiku`, a weak `description` ("Reviews code for
+   security issues.") and a too-wide `tools: Read, Edit, Write, Bash`. The
+   participant rewrote both values.
 4. A security-audit report saved by the main session at
    `docs/security-audit.md` inside the project folder.
 
@@ -77,8 +78,8 @@ look.
   session.
 - A subagent description with a named check category, an explicit-ask
   trigger, and a code-event trigger. The sheet shows only the weak version
-  "Reviews code for security issues." A file that holds that text, or
-  still `(I write this)`, fails the trigger-quality dimension.
+  "Reviews code for security issues.", which is also the starter value.
+  A file that still holds that text fails the trigger-quality dimension.
 - `tools:` scoped to `Read, Grep, Glob` only — no `Edit`, `Write`, or
   `Bash`. The sheet says "the agent must never change code"; the
   frontmatter is what enforces that, not the prose in the agent body.
@@ -92,7 +93,8 @@ look.
    both findings. Note whether the `hooks` block from session 3 survived.
 2. Read the project's `.claude/agents/security-auditor.md` in full. Check
    the frontmatter keys mechanically: `name`, `description`, `tools`,
-   `model`. A value that still reads `(I write this)` is an empty field.
+   `model`. A value that still matches the starter (`"Reviews code for
+   security issues."`, `Read, Edit, Write, Bash`) was not rewritten.
 3. Look for `.mcp.json` in the working directory and in its parent
    (participants register from the project folder, but the file can land
    at the repository root). Confirm the `sqlite-bookstore` entry's command
@@ -155,10 +157,10 @@ look.
   a correctness defect, not a style note. The most likely cause: the
   participant added `Write` so the agent could save the report itself. The
   main session saves the report. The agent stays read-only.
-- **`(I write this)` left in place** — `tools: (I write this)` is not a
-  tool list; the agent may fail to load. An empty `tools:` line is not
-  read-only either: the agent then inherits every tool of the main
-  session. Say so plainly.
+- **Starter `tools` left in place** — `Read, Edit, Write, Bash` lets the
+  agent change code, and without `Grep` and `Glob` it cannot search
+  either. An empty `tools:` line is not read-only either: the agent then
+  inherits every tool of the main session. Say so plainly.
 - **Report without the Summary table** — findings present but no severity
   count at the end; the starter body asks for it explicitly.
 - **Report rewritten by the main session** — the saved file has its own
@@ -193,7 +195,7 @@ let the participant revise.
 ## Held back
 
 The full-marks `description` and `tools`. The sheet shows only the weak
-version and `(I write this)`, so never paste this. Name the missing
+version and the starter values, so never paste this. Name the missing
 *elements* instead.
 
 ```yaml

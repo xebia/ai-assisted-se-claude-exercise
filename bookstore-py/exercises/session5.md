@@ -20,8 +20,7 @@ a quality gate and an event-triggered fix.
 - Training mode is on: `CLAUDE.md` makes Claude ask you a question
   first. Never edit `CLAUDE.md`. To get a direct answer in a chat, type
   *just tell me*.
-- Write notes on paper or in a file outside the project.
-- The trainer tells you when to start each task.
+- Write your predictions on paper or in a file outside the project.
 
 ## Tasks
 
@@ -64,10 +63,10 @@ The gate is the script `headless/gate.py`. It sends your newest commit to
 Claude, and stops on any verdict but `pass`. It is the quality gate from
 the slides.
 
-1. **Write the answer shape.** In `headless/gate.py`, replace
-   `# (I write this)` under `SCHEMA` with the lines below, inside the
-   braces. Then write down which line allows only two verdicts, and
-   which line makes both fields required.
+1. **Write the answer shape.** In `headless/gate.py`, replace the
+   `# TODO` line under `SCHEMA` with the lines below, inside the braces.
+   Then find the line that allows only two verdicts and the line that
+   makes both fields required, because the gate script relies on both.
 
    ```python
    "type": "object",
@@ -79,7 +78,7 @@ the slides.
    ```
 
 2. **Add the team rules.** Read `headless/team-rules.md`. In `gate.py`,
-   replace `# (I write this)` under `RULES` with two strings. The first
+   replace the `# TODO` line under `RULES` with two strings. The first
    is the flag that adds a file to Claude's instructions (slide *Quality
    Gate · Example: A Review Before Every Push*). The shape is
    `"<the flag>", "headless/team-rules.md",`.
@@ -139,8 +138,9 @@ still decides. If the gate passed the endpoint in task 2, skip this task.
    with the mode this run needs.
 
    Claude must edit files, and nobody is there to answer a prompt. See the
-   slide *Approve: Set the Permissions Before the Run*. Write down your
-   mode, and why it differs from the mode in `gate.py`.
+   slide *Approve: Set the Permissions Before the Run*. Then compare
+   your mode with the mode in `gate.py`, and think about why the two
+   modes differ.
 2. **Commit the mode.** The script reads the gate's answer for the commit
    before this one.
 
@@ -176,9 +176,8 @@ edit files, so a person reads the diff before it is committed. This is a
 small event-triggered run, on your laptop: the gate's finding starts the
 fix, as a bug report does on the slides.
 
-**Done when**: the gate gave `Verdict: pass` on your fix commit. Your notes
-name your permission mode, and say why the fix run may edit files and the
-gate may not.
+**Done when**: the gate gave `Verdict: pass` on your fix commit, and you
+can say why the fix run may edit files and the gate may not.
 
 ### 4. Closing: check your work
 
@@ -187,10 +186,9 @@ gate may not.
    course command came with the project. It reads your gate and the files
    `gate.py` and `fix.py` saved in `headless/out/`. First it asks what the
    gate said about your endpoint commit. Answer in one line.
-2. **Read the report.** Write down one line from it.
+2. **Read the report.**
 
-**Done when**: one line from the report is in your notes. Bring it to the
-closing round.
+**Done when**: `/verify-exercise 5` gave its report.
 
 ## Bonus: the gate before every push
 
@@ -251,9 +249,8 @@ because `--bare` does not read that token.
 
 ## Closing round
 
-The trainer asks the room. Have these answers ready:
-
-- Why did the two runs in task 1 answer differently?
-- In the gate, what does Claude decide, and what does the script decide?
-- Why may the fix run edit files, while the gate may not?
-- The gate treats "no verdict" as "block". Why is that the safe choice?
+A headless run has no chat, so you decide before the run what Claude may
+load, what it may do and what shape its answer has. The gate only reads,
+and it answers in a fixed shape that a script can check, so the script
+makes the decision and a missing verdict counts as `block`. The fix run
+may edit files, so a person reads its diff before anything is committed.
