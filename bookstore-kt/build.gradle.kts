@@ -19,8 +19,17 @@ application {
     mainClass.set("MainKt")
 }
 
+// Java 21 bytecode, built by whichever JDK runs Gradle: any JDK 21 or newer
+// works, as preparation.md asks. A toolchain pin would demand exactly one JDK.
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
 kotlin {
-    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
 }
 
 tasks.test {
