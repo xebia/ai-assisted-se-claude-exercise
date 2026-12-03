@@ -12,12 +12,16 @@ anything.** In Step 0, instead of asking for a prompt, do the reads in
 (yes/no)". If a file or a registration is missing, that is itself a
 finding — say so and grade what you can from the rest.
 
-**The sheet's words** (use these in the report): "round one" (task 1,
-without the server) and "round two" (task 3, with the server); the
-description is "the trigger"; the agent "starts by itself" or "did not
-start"; `tools` is "what the agent may use"; the file the participant
-finished is "the starter file". Never say "Round A/B", "fire", "arm" or
-"bait".
+**The sheet's words** (use these in the report): "the answer in the first
+terminal" (task 1, from the code, without the server) and "the answer in
+the second terminal" (task 3, with the server); "your description started
+the agent", the agent "starts by itself" or "did not start"; the `tools:`
+line holds "only the tools that the agent needs to find and read files";
+the file the participant rewrote two lines of is "the ready-made agent
+file"; the prompt in task 4 step 4 is "the audit prompt". Never say
+"round one", "round two", "Round A/B", "fire", "arm", "bait", "starter",
+"frontmatter" or "least privilege" to the participant; the headings of
+this file are trainer shorthand.
 
 **What the participant was asked to produce:**
 
@@ -28,12 +32,18 @@ finished is "the starter file". Never say "Round A/B", "fire", "arm" or
    `uv run mcp-sqlite/server.py store.db` (or `python3` / `python` in
    place of `uv run`).
 3. A `security-auditor` subagent at `.claude/agents/security-auditor.md`
-   inside the project folder (task 4). The starter file ships the agent
-   body and `model: haiku`, a weak `description` ("Reviews code for
+   inside the project folder (task 4). The ready-made file ships the
+   agent body and `model: haiku`, a weak `description` ("Reviews code for
    security issues.") and a too-wide `tools: Read, Edit, Write, Bash`. The
-   participant rewrote both values.
+   participant rewrote both lines (steps 2 and 3).
 4. A security-audit report saved by the main session at
-   `docs/security-audit.md` inside the project folder.
+   `docs/security-audit.md` inside the project folder (task 4, steps 4
+   and 5).
+
+The sheet runs this check as the last step of task 4, not in the closing
+round. Tasks 1 and 3 leave nothing on disk except the deny rule: the
+participant compares the two answers on screen, in two terminals, and
+writes nothing down. Do not ask for notes or a prediction.
 
 This check is language-agnostic — it names files and behaviors, never one
 language's paths. Detect the project's language and paths (Go, Kotlin,
@@ -47,7 +57,7 @@ Python, or TypeScript) from the working directory at hand.
 | **MCP registration** | `.mcp.json` (project folder, or its parent) has `sqlite-bookstore` with `"type": "stdio"`, a command that runs `server.py` from `mcp-sqlite`, and a last argument that resolves to an existing `store.db` in the project folder |
 | **MCP approval** | the server is not in `disabledMcpjsonServers` in `.claude/settings.local.json` (project folder or its parent); `enabledMcpjsonServers` lists it, or `/mcp` output the participant reports shows it connected |
 | **MCP connection** | a live call works: `get_table_definitions` is in your own tool list and returns the bookstore schema. Fallback when the tools are not in this session: `claude mcp list` reports `sqlite-bookstore` as connected |
-| **Subagent file** | `.claude/agents/security-auditor.md` exists in the project folder, with valid YAML frontmatter, `model: haiku`, and neither `description` nor `tools` still says `(I write this)` |
+| **Subagent file** | `.claude/agents/security-auditor.md` exists in the project folder, with valid YAML frontmatter, `model: haiku`, and neither `description` nor `tools` still holds the ready-made value (`"Reviews code for security issues."`, `Read, Edit, Write, Bash`) |
 | **Least privilege** | `tools` is `Read, Grep, Glob` or a subset — never a write or shell tool, and never empty |
 | **Subagent trigger quality** | the `description` names both a concrete check category (OWASP-style, not generic "security issues") and at least one trigger condition — grade the wording the way `/mcp-coach 4` does: predict one moment Claude would rightly start the agent and one it would misfire on |
 | **Subagent report** | `docs/security-audit.md` exists with the structure the starter body asks for: the `**Audited by**: security-auditor` line, files reviewed, per-finding severity, and a summary table |
@@ -81,8 +91,9 @@ look.
   "Reviews code for security issues.", which is also the starter value.
   A file that still holds that text fails the trigger-quality dimension.
 - `tools:` scoped to `Read, Grep, Glob` only — no `Edit`, `Write`, or
-  `Bash`. The sheet says "the agent must never change code"; the
-  frontmatter is what enforces that, not the prose in the agent body.
+  `Bash`. The sheet says "an agent that only checks code must never
+  change code"; the `tools:` line is what enforces that, not the prose in
+  the agent body.
 - A saved report with the `**Audited by**: security-auditor` line and a
   **Summary** table by severity, not just prose findings.
 
@@ -131,8 +142,9 @@ look.
    present and "yes": the trigger worked. Marker missing: the main session
    probably did the check itself, so the trigger did not work, whatever
    the answer. Marker present and "no": the agent works, the trigger does
-   not; the participant most likely added "use the security-auditor
-   agent" to the prompt, as the sheet allows after two tries.
+   not; the participant most likely added the sentence "Use the
+   security-auditor agent." to the end of the audit prompt, as the sheet
+   allows after two tries.
 
 ## Known traps
 

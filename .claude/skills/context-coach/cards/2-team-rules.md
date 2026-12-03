@@ -1,5 +1,11 @@
 # Task 3 — Put the team's decisions where Claude reads them
 
+**Status (2026-12-03):** `/context-coach 2` is not on the exercise 2 sheet.
+The sheet gives all three files word for word (task 2), so a participant
+who runs this command by choice brings files they changed themselves.
+The sheet says "the first line of `CLAUDE.local.md`" and "Claude's
+choices"; use those words.
+
 **What they're bringing:** two pieces they wrote themselves, pasted as one
 message: the rule file `.claude/rules/handlers.md` (decision 2) and the
 decision 3 line in `CLAUDE.local.md`. Two things were given on the sheet
@@ -25,7 +31,7 @@ round, before the new task. Name the single weakest point, ask one
 question, stop. The comparison (`/verify-exercise 2`) gives the real feedback after the second run.
 
 **Slide anchors:** *The CLAUDE.md Hierarchy* · *Rule Discovery: With or
-Without Paths* · *When Does a Path Rule Not Load?* · *What Did You Tell
+Without Paths* · *Path Rules: When Do They Arrive in Time?* · *What Did You Tell
 Your Last New Team Member?* (what the code does not show) · the
 **Relevance** and **Completeness** dimensions (*Four Dimensions of
 Context*).

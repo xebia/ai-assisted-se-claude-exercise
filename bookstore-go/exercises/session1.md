@@ -1,190 +1,158 @@
-# Exercise 1: First Conversations
+# Exercise 1: How Claude Code Works Under the Hood
 
 **Session**: 1 — First Steps & Core Concepts\
 **Duration**: 25 minutes\
-**Project**: "BookStore API" — a Go REST API using only `net/http`. Everyone
-clones the same repo.
+**Project**: "BookStore API" — a Go REST API using only `net/http`.
 
 ## Goal
 
-You learn what happens behind one answer from Claude. Claude works in the
-agentic loop: it calls the model and runs tools in cycles, and a bigger
-question needs more cycles. You see the loop in the trace, which is the
-list of every step that Claude took.
+You learn what Claude really does behind one answer: Claude searches,
+reads files and runs commands in a loop. You also learn that a bigger
+question means more of that work, so more time and more cost. Back at
+work, this helps you judge how big you make a question, and when you
+check Claude's work yourself.
 
 ## Start here
 
-- Open a terminal in the folder that you cloned. The folder is called
-  `bookstore`. Start `claude` in that terminal.
-  Claude then shows a chat box. You type your messages and commands in
-  that chat box.
-- Training mode is on. This means that the file `CLAUDE.md` tells Claude
-  to ask you a question before it helps you. Answer that question in the
-  chat box. If you do not want to answer, type *just tell me*,
-  and Claude answers directly.
-- Never edit the file `CLAUDE.md`.
-- Write your notes on paper or in a text file outside the project.
+- Open a terminal in the `bookstore` folder that you cloned, and start
+  `claude` there. You type your prompts and commands in Claude's chat.
+- Open a second terminal in the `bookstore` folder, because you run a
+  test there in task 2.
+- Training mode is on: the file `CLAUDE.md` tells Claude to ask you a
+  question before it helps. If you are stuck, type *just tell me* in the
+  chat, and Claude answers directly.
+- Never edit `CLAUDE.md`, because training mode is set in that file.
+- Keep paper or a text file for your guesses and counts.
 
 ## Tasks
 
-### 1. Explain a function, and count the work behind the answer
+### 1. Counting the work behind one explanation
 
-This task answers one question: how much work does Claude do to explain one
-function? In this task you ask Claude to explain the function `Search()` of the
-book store. You count how many tool calls and how many cycles Claude needs
-to answer.
+You ask Claude to explain one function of the book store, `Search()`,
+and you count the tool calls and cycles that Claude needs before it
+answers.
 
-1. **Open the trace pane.** Run this command in the Claude chat. The
-   command `/xtrace` came with this project. It opens a pane, which is a
-   panel next to the chat, with one row for each step that Claude takes. Type the command exactly
-   as shown:
+1. Open the trace by typing the command below in the chat. The course
+   command `/xtrace` opens a pane next to the chat. After each message
+   you send, the pane shows one row for each step of Claude's work on
+   that message. If no pane opens, read the paragraph after step 5.
 
    ```
    /xtrace tools model pane
    ```
 
-2. **Learn the two kinds of rows.** A `model` row in the pane is one
-   cycle, which is one call to the model. A `tools` row in the pane is one
-   tool call, which is one search, read, edit or command that Claude runs.
-   The row names the tool, such as `Read`, `Grep`, `Edit` or `Bash`.
-   A turn is your message plus everything that Claude does until it
-   answers.
-3. **Guess before you ask.** Write down two numbers as your guess: the
-   number of tool calls and the number of cycles that Claude will need to
-   explain `Search()`.
-4. **Ask the question.** Paste the prompt below into the chat. It starts
-   with a tag, `[Direct]`, which switches training mode off for this one
-   message. Without the tag, Claude would ask you a question first, and
-   the number of rows in the pane would change.
+2. Before you ask anything, write down your guess for two questions. How
+   many tool calls will Claude need to explain `Search()`? And how many
+   cycles? A tool call is one search, read, edit or command, and its row
+   in the pane starts with `tools`. A cycle is one call to the model, and
+   its row starts with `model`.
+3. Now paste the prompt below into the chat. The prompt starts with the
+   tag `[Direct]`, which switches training mode off for this one prompt,
+   so Claude answers at once. Copy a tagged prompt exactly, tag included.
 
    ```
    [Direct] Explain step by step what Search() in the book store does
    ```
 
-5. **Count the rows.** When Claude has answered, count the `tools` rows and
-   the `model` rows that appeared in the pane after you pasted the
-   prompt. Write down the number of `tools` rows and the number of `model`
-   rows.
-6. **Check the answer.** Read Claude's answer and look for one thing:
-   does the answer say that the code runs one extra database query for
-   each book? You do not need to open the code yourself.
+4. When Claude has answered, count the `tools` rows and the `model` rows
+   in the pane, and compare the two counts with your two guesses.
+5. Now read the line that starts with `Total:` under the rows. The line
+   shows how long the answer took, then the number of requests, which is
+   the number of cycles, and after the `≈` sign what the answer cost at
+   list price. Write the time and the cost next to your two counts,
+   because task 3 compares these four numbers with a bigger question.
 
-If no pane opens, or Claude says that the command `/xtrace` is not found,
-use the command `/trace` instead. After each answer from Claude, run
-`/trace` in the chat. The command `/trace` lists the tool calls of the last
-turn, but it does not show cycles. In that case, count tool calls and skip
-the cycle count.
+If no pane opened in step 1, type `/trace` in the chat after each answer
+instead. The course command `/trace` lists the tool calls of the last
+answer, without cycles, time or cost. In that case you guess, count and
+compare only tool calls, in task 3 too.
 
-**Done when**: you wrote down your guess of two numbers for `Search()`
-(tool calls and cycles), the number of `tools` rows, the number of `model`
-rows, so you can compare both counts with your guess.
+**Done when**: you compared your two guesses with your counts of `tools`
+rows and `model` rows, and the time and the cost are in your notes.
 
-### 2. Add checks and a test
+### 2. Letting Claude change code, and finding out whether it was tested
 
-In task 1 Claude only read code. In this task Claude changes code, so you
-see which extra steps a change needs. You ask Claude to add input checks to the function
-`CreateReview()`, and then to write a test for those checks. Claude changes
-the file `internal/handler/review.go` and creates the test file
-`internal/handler/validate_test.go`. You do not edit any file yourself.
+In task 1 Claude only read code. Now Claude changes code, and a change
+can break something. You ask Claude to add input checks to the function
+`CreateReview()` in the file `internal/handler/review.go`. The project
+already has tests for these checks, and the tests fail now, because the
+checks do not exist yet.
 
-1. **Clear the conversation.** Run `/clear` in the chat. This starts a
-   new, empty conversation, so Claude no longer has the conversation of
-   task 1.
-2. **Guess before you ask.** Claude will write a test for the checks. Write
-   down *yes* if you think Claude runs the test by itself. Write down *no*
-   if you think only you run it.
-3. **Ask for the checks.** Paste this prompt into the chat. The prompt asks
-   Claude to put the checks in a separate function named `validateReview()`:
+1. Type `/clear` in the chat to start a new, empty conversation, so that
+   Claude no longer has the code from task 1.
+2. Before you ask, write down *yes* or *no* as your guess: after Claude
+   has changed the code, will Claude run a test to check its own change,
+   without being asked?
+3. Paste the prompt below into the chat. This prompt has no tag, so
+   Claude will probably ask you a question before it writes code. Answer
+   Claude's question in your own words, or type *just tell me*. When
+   Claude asks for permission to edit a file or to run a command, choose
+   *Yes*.
 
    ```
    Add input validation to CreateReview in a separate validateReview() function: rating must be 1-5, review_text must be between 10 and 500 characters
    ```
 
-4. **Answer Claude's question.** Training mode is on, so Claude may ask you
-   a question before it writes code. If Claude asks, answer that question,
-   or type *just tell me*.
-5. **Ask for a test.** Paste this prompt into the chat:
+4. When Claude says that the change is done, look at the rows in the
+   pane, which belong to your last message. A row with `Edit` is the
+   change to the file. A row with `Bash` after the `Edit` row means that
+   Claude ran a command, and the row shows which command. Did Claude run
+   a test command after the edit? Compare with your guess from step 2.
+5. Now run the tests yourself, so that you see the result with or
+   without a test run by Claude. Type the command below in your second
+   terminal, where no Claude is running:
 
    ```
-   Write a table-driven test for validateReview() covering: rating 0, rating 6, text of 9 characters, text of 501 characters, and one valid review. Put it in internal/handler/validate_test.go, in package handler, and name it TestValidateReview
+   go test ./internal/handler/ -run TestCreateReviewValidation -v
    ```
 
-6. **Run the test yourself.** Run this command in your own terminal, not in
-   the Claude chat. The output shows five test cases,
-   and whether each one passes:
+   The output says for each test whether it passed or failed. Look at
+   the tests with *validation* in their name, because those tests send
+   reviews that the new checks must refuse. A failed test is also a
+   result, and you do not need to fix the code.
+
+**Done when**: you know whether Claude ran a test without being asked,
+and you saw in your second terminal whether the *validation* tests pass.
+
+### 3. Asking about the whole API, and measuring what a bigger question costs
+
+Tasks 1 and 2 were each about one function. The next question is about every
+endpoint of the API, and you measure the answer as you did in task 1, so
+that you can compare the two questions.
+
+1. Go back to the Claude chat and type `/clear`, so that Claude starts
+   without the conversation of task 2.
+2. Before you ask, look at your notes from task 1 and write down your
+   guess for two questions. How many tool calls will Claude need for a
+   question about the whole API? And how long will the answer take?
+3. Paste the prompt below into the chat. The prompt asks which HTTP status
+   codes the API returns, and which of those codes break the rules for a
+   REST API. The tag `[Direct]` is there again, so that Claude answers
+   at once.
 
    ```
-   go test ./internal/handler/ -run TestValidateReview -v
+   [Direct] What HTTP status codes does this API return, and which ones violate REST conventions?
    ```
 
-7. **Move through the turns.** The pane shows the last turn. To see an
-   earlier turn, press ctrl+x and then Tab. Now the pane reads your key
-   presses, and the chat does not. Press `p` to go back one turn and `n` to
-   go forward one turn. Press Esc when you want to type in the chat again.
-   If you use `/trace`, run `/trace all` to list the tool calls of every
-   turn.
-8. **Read the turns.** Look at the turns that came after you pasted the
-   prompt in step 3. Look for three things: which tool changed the file
-   `internal/handler/review.go`, whether Claude
-   ran anything to check its own change, and whether Claude ran the test
-   or only you did. The last one tells
-   you whether your guess from step 2 was right.
+4. When Claude has answered, count the `tools` rows and read the `Total:`
+   line. Write the four numbers of this answer under the four numbers
+   of task 1: tool calls, cycles, time and cost.
+5. Compare the tool calls and the time with your two guesses from step 2,
+   and then the four numbers of the whole-API question with the four
+   numbers of `Search()`.
 
-**Done when**: the function `validateReview()` exists in
-`internal/handler/review.go`, the function `CreateReview()` calls
-`validateReview()`, and you know whether your guess from step 2 was right. A failing test is
-also a result, and you do not need to fix it.
-
-### 3. Reset, then ask a question about the whole API
-
-Tasks 1 and 2 were about one function. In this task the question covers
-the whole API, so you see how the work grows with the question. You count
-how many files Claude reads and how many status-code problems Claude
-finds. There is no right number.
-
-1. **Clear the conversation.** Run `/clear` in the chat. Claude no longer
-   has tasks 1 and 2 in its conversation. Your own notes stay.
-2. **Guess before you ask.** Next you ask Claude which HTTP status codes
-   the API returns. Write down how many files you think Claude reads to
-   answer that question.
-3. **Ask the question.** Paste this prompt into the chat. Training mode is
-   on, so Claude may ask you a question first. If Claude does, answer that
-   question:
-
-   ```
-   What HTTP status codes does this API return, and which ones violate REST conventions?
-   ```
-
-4. **Count the files.** When Claude has answered, count the `Read` rows in
-   the pane, in every turn since you ran `/clear`. To see an earlier turn, press
-   ctrl+x and then Tab, then `p`. Each `Read` row names
-   one file. If the same file appears in two `Read` rows, count that file
-   once. A search row, such as `Grep`, is not a `Read` row, so do not
-   count it. Write down the number of files.
-5. **Count the problems.** Read Claude's answer and count the status-code
-   problems that it lists. If Claude lists the same problem twice, count it
-   once.
-
-**Done when**: you compared the number of files that Claude read with
-your guess, and you counted the status-code problems that Claude found.
-
-## Bonus (only if time remains)
-
-Ask Claude the status-code question again, as a new message in the same
-conversation. Do not run `/clear` first. Paste this prompt into the chat:
-
-```
-What HTTP status codes does this API return, and which ones violate REST conventions?
-```
-
-Then press ctrl+x and then Tab. Press `p` to go back one turn in the pane.
-Compare the tool calls of this turn with the tool calls of the turn before.
-Write one sentence: did Claude need fewer tool calls this time, and why?
+**Done when**: your notes show tool calls, cycles, time and cost for the
+`Search()` question and for the whole-API question, and you can say how
+many times more tool calls the whole-API question took.
 
 ## Closing round
 
-Behind every answer, Claude runs a loop of model cycles and tool calls.
-A question about one function takes a few cycles, a change adds the steps
-that a change needs, and a question about the whole API makes Claude read
-many files. The size of the question decides how much work Claude does,
-and so how long the answer takes and what it costs.
+Behind one answer, Claude searches, reads files and runs commands in a
+loop, and the trace shows every step. A bigger question
+takes more tool calls and more cycles, so the answer takes longer and
+costs more, and you choose how big you make a question. When Claude
+changes code, the trace tells you whether a test really ran, so you know
+when to run one yourself.
+
+The trainer leads this round with questions for the whole group, so you
+prepare nothing.

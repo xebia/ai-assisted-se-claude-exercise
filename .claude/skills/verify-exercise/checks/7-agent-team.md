@@ -15,6 +15,15 @@ The lead waits and reports.
 **Under review: the team prompt.** Ask for it verbatim. The code is
 evidence about that prompt.
 
+**The sheet's words.** In the report, say "your team prompt", "a
+finding" (a problem the reviewer reported), "house rules", "the
+foundation files", "the lead" and "the agent panel". Name each rubric
+row in a plain sentence, such as "your prompt does not say which files
+each builder may edit", because the sheet does not use the row names.
+The participant checked only the two house rules in the browser (task
+3, step 3). A finding about paging or about an error text is new to
+them, so say in one sentence what the page shows and where to see it.
+
 ## Rubric — replaces the Session 2/3 technique tables
 
 Grade the prompt against these five. ✅ with what it gave them, ❌ with the
@@ -100,8 +109,8 @@ Run these yourself. Do not take the participant's notes on trust.
 - **Page 0.** A page module that starts counting at 0 sends `page=0`. The
   shipped API treats it as page 1, so Next shows page 1 twice (or, if the
   participant changed the backend, it returns an error that the UI shows). Both come from a spec defect in Exercise 6 that became code.
-  Report it as a finding either way. It is the point of the closing-round
-  question about guesses.
+  Report it as a finding either way, and say that a guess in the spec
+  of Exercise 6 became code.
 - **Subagents, not a team.** The participant sees no panel rows with the
   teammate names from the prompt. This is a prompt defect, not a code
   defect. Map it to Team, not subagents. An empty Ctrl+T task list proves
@@ -122,7 +131,9 @@ Run these yourself. Do not take the participant's notes on trust.
 
 No retry. A second team run costs many minutes and tokens, and the
 exercise moves on to task 4. Do not offer to re-run the team. Name the
-smallest fix as the clause to take into their next team prompt.
+smallest fix as the sentence to take into their next team prompt. End
+by telling them to go on with step 5 of task 3: the lead commits the
+team's work, because the subagents in task 4 start from the last commit.
 
 ## Held back
 

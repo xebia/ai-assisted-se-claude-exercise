@@ -3,9 +3,9 @@
 **Artifacts:** two saved diffs at the project root, `session2-before.diff`
 (the task run without the decisions) and `session2-after.diff` (the same
 task with the participant's context files), plus the context files
-themselves: `.claude/rules/testing.md` (given on the sheet),
-`.claude/rules/handlers.md` and `CLAUDE.local.md` (written by the
-participant). The exercise saves and resets in one move, so expect a
+themselves: `.claude/rules/testing.md`, `.claude/rules/handlers.md` and
+the first two lines of `CLAUDE.local.md`. The sheet gives all three word
+for word; the participant only creates them. The exercise saves and resets in one move, so expect a
 clean working tree, not live changes.
 
 If only `session2-before.diff` exists, the second run was skipped: grade
@@ -16,10 +16,16 @@ decision table.
 ask for the files: read them from disk. Ask exactly one question first,
 and wait for the answer:
 
-> Which decision do you think Claude still broke in the second run?
-> Decision 1 (test kit), 2 (bad input) or 3 (small changes). One line,
-> then I compare.
+> Which decision do you think Claude broke in the second run?
+> Decision 1 (test kit), 2 (bad input) or 3 (small changes), or none.
+> One line, then I compare.
 
+This is question 4 on the sheet: the participant wrote the answer on
+paper in task 4, step 1, together with three *yes* or *no* answers about
+the first run (question 1: new tests written with the test kit;
+question 2: bad input answered with 400; question 3: only the files the
+task needs changed). Do not ask for questions 1 to 3: the participant
+marks them *confirmed* or *wrong* from your table.
 Take any answer, including "none" or "no idea", and start. "None" is a
 common and fair answer. Never ask a
 second question. The report must stand on its own: no follow-up question
@@ -27,8 +33,9 @@ at the end.
 
 **Words.** The sheet says: the first run, the second run, the test kit,
 the decisions (1, 2, 3), your rule files, *followed*, *broken*, *not
-tested*, `/verify-exercise 2` (that is you), the closing round, extra changes, Claude's guesses, your task 1
-marks (*task* or *team*), your four lines. Use those words.
+tested*, `/verify-exercise 2` (that is you), the closing round, extra changes, Claude's choices, your task 1
+marks (*task* or *team*), your four answers (questions 1 to 4). Use those words.
+The sheet never says "Claude's guesses" or "your four lines".
 The sheet never says grader; say "this report" or "the comparison".
 Never say baseline, harness, arm, treatment.
 
@@ -78,12 +85,16 @@ not memory. Run nothing that edits the project.
 
 Make each part a heading the participant can find by scrolling.
 
-1. **Your guess** — one sentence: the decision they named, and whether
-   the second run broke it.
+1. **Your answer to question 4** — one sentence: the decision they
+   named, and whether the second run broke it.
 2. **The decisions, first run and second run** — a table with one row per
-   decision and two columns: *followed*, *broken*
-   or *not tested*, each with the deciding line from the diff in a short
-   quote, or "no line in this run could break it".
+   decision and two columns, the first run and the second run: *followed*,
+   *broken* or *not tested*, each with the deciding line from the diff, or
+   "no line in this run could break it". Quote the line exactly as it
+   stands in the diff file, one whole line without the leading `+`, and
+   do not shorten or rephrase it: in task 4, step 4, the participant
+   searches `session2-after.diff` for one line you quoted for the second
+   run. Give at least one such line for the second run.
 3. **What the rules changed** — for each decision whose result changed
    between the runs, name the sentence in their rule file or
    `CLAUDE.local.md` that most likely caused the change. For each decision
@@ -100,7 +111,7 @@ Make each part a heading the participant can find by scrolling.
    deleted or only marked, which test cases exist. If the first run
    copied the existing book delete endpoint (500 for a bad id, 204 even
    when nothing was deleted), say so here. End with one line: these were guesses, because
-   the prompt did not say. The participant compares this part with the guesses Claude listed in
+   the prompt did not say. The participant may compare this part with the choices Claude listed in
    task 1 and the *task* or *team* marks; do not ask for the marks.
 5. **Your files** — three lines at most: does the `paths:` line in
    `handlers.md` match the real handler files? Does `CLAUDE.local.md` have

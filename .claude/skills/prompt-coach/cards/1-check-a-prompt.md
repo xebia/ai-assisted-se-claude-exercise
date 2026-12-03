@@ -1,8 +1,13 @@
 # Card 1 — Check a long prompt (exercise 2, bonus)
 
+**Status (2026-12-03):** the bonus left the exercise 2 sheet for the word
+target, so `/prompt-coach 1` is not on the sheet now. A participant may
+still run it by choice. The sheet says "Claude's choices", not "Claude's
+guesses"; use that word.
+
 **What they bring:** the prompt below with their added sentences: one
 sentence for each of the three team decisions and one for each of Claude's
-guesses that they marked *task* in the first run, plus a *Define done*
+choices that they marked *task* in the first run, plus a *Define done*
 sentence. They did the first run, the rules and the second run before
 this bonus. This command is the bonus only, so it keeps its number 1.
 This is the prompt:
@@ -14,8 +19,8 @@ when it carries what the rule files carry. Your job is sharper sentences,
 in one round. Say "your added sentences", as the sheet does.
 
 **Slide anchors:** *The CONTEXT-TASK-OUTCOME Framework* (the four verbs:
-Scope it, Constrain it, Direct it, Define done) · *Green Tests. What Could
-Still Be Wrong?* · *Where Does the Problem Live?* (prompt or window).
+Scope it, Constrain it, Direct it, Define done, Point to a pattern) ·
+*Once or Every Turn?* (prompt or rule file).
 
 **Not dispatched.** There is nothing to ship. Never say *ship it* for
 this card, and never run their sentences.

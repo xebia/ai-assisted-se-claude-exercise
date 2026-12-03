@@ -1,246 +1,228 @@
 # Exercise 4: An MCP Server and a Subagent
 
 **Session**: 4 — MCP Servers & External Tools\
-**Duration**: 30 minutes, plus a 5-minute closing round\
+**Duration**: 33 minutes, plus a 5-minute closing round\
 **Project**: The same BookStore API.
 
 ## Goal
 
-In this exercise you:
-
-1. Connect an MCP server that lets Claude read the bookstore database. You
-   ask one database question before and after, and compare the answers.
-2. Write an agent file for a subagent that checks the code for security
-   problems. You write two lines: when Claude uses it, and which tools it
-   may use.
+You learn when Claude needs a real connection to a system, instead of
+working out an answer from the code, and how to give Claude that
+connection with an MCP server. You also learn to hand a job that comes
+back again and again to a subagent that starts at the right moment and
+gets only the tools it needs.
 
 ## Start here
 
-- Open a terminal in the `bookstore` folder. Stay in this folder for the
-  whole exercise.
-- Training mode is on. Some prompts start with a tag in square brackets.
-  The tag switches training mode off for that one prompt. Copy those
-  prompts exactly, tag included. Never edit `CLAUDE.md`.
-- Write your notes on paper or in a text file, not in the chat.
-- Stuck? Type *just tell me*.
+- You use two terminals, each opened in the `bookstore` folder that you
+  cloned. Every task says which terminal it uses.
+- Training mode is on, so Claude asks you questions before it helps. If
+  you are stuck, type *just tell me* in the chat.
+- Never edit `CLAUDE.md`, because that file holds training mode.
 
 ## Tasks
 
-### 1. Ask without the MCP server
+### 1. Asking Claude a database question while it has only the code
 
-This task produces a `permissions.deny` rule in `.claude/settings.json`,
-a prediction and three notes. This is round one.
+The BookStore app keeps its books, authors and reviews in the database
+file `store.db`. Claude has no connection to that database yet, so you
+first see what Claude answers from the source code alone.
 
-1. **Add a deny rule**. Start `claude` and paste:
+1. Open the first terminal in the `bookstore` folder and start `claude`.
+   First let Claude add a deny rule that makes Claude Code block every
+   `sqlite3` command, so Claude cannot open `store.db` by itself (*MCP
+   Permissions: Allow, Ask, Deny*). The prompt starts with a tag in
+   square brackets, which switches training mode off for that one
+   prompt, so copy tagged prompts exactly. Paste this prompt into the
+   chat:
 
    ```
    [Direct] Add the rule Bash(sqlite3 *) to the deny list under permissions in .claude/settings.json. Keep everything else in that file. Create the file if it does not exist.
    ```
 
-   Keep the hook from session 3 in the file.
-
-2. **Write a prediction**. In the next step you ask three things: the
-   number of books, the author with the most books, and a SQL query.
-   Write one sentence. Which of the three can Claude get right from the
-   source code alone, and which will be a guess?
-
-3. **Ask**. Paste:
+2. Now ask Claude about the data in the database. Paste this prompt into
+   the chat:
 
    ```
    [Direct] How many books are in the bookstore database? Which author has the most books? Write a SQL query that returns all books with their author name and average rating, sorted by rating, highest first.
    ```
 
-   Write down three notes: the book count, the author, and how sure
-   Claude says it is (or "did not say"). Then check one more thing. Does
-   Claude say that its answers come from the code, not from the database?
+3. Read the answer and look for the sentence in which Claude says where
+   its answer comes from. Leave this Claude session open, because in
+   task 3 you compare a new answer with the answer on this screen.
 
-Why a deny rule. `CLAUDE.md` asks Claude not to open `store.db`, but Claude
-can still decide to do it. A `permissions.deny` rule makes Claude Code
-block the command before it runs (*MCP Permissions: Allow, Ask, Deny*).
+**Done when**: `.claude/settings.json` holds `Bash(sqlite3 *)` in its
+deny list, and Claude's answer about the books is on screen in the first
+terminal.
 
-**Done when**: your prediction and three notes are written, and Claude did
-not open `store.db`.
+### 2. Connecting Claude to the database with an MCP server
 
-### 2. Register the MCP server and approve it
+Claude answered from the code because it has no tool that reads
+`store.db`. The course package holds a small MCP server with two such
+tools, in the file `mcp-sqlite/server.py`, and in this task you tell
+Claude Code how to start that server.
 
-This task produces `.mcp.json` and a connected server.
+1. Open a second terminal in the `bookstore` folder and do not start
+   Claude in it yet, because steps 1 and 2 use shell commands. If the
+   folder holds no file `store.db`, run `go run .`, wait for the line
+   `listening on :8080`, and stop the app with Ctrl+C: the app creates
+   the database the first time it runs.
 
-The server has two tools: `get_table_definitions` and `execute_query`. It
-only runs `SELECT` queries. It is one Python file, `mcp-sqlite/server.py`.
-It reads `store.db`, which the app creates the first time it runs.
-
-1. **Leave Claude**. Type `/exit`. The next commands go to the terminal,
-   not to Claude. No `store.db` file in the folder? Run `go run .`,
-   wait for `listening on :8080`, and stop it with Ctrl+C.
-
-2. **Register the server**. Run this in the terminal, on one line:
+2. Register the server by running this command in the second terminal,
+   on one line:
 
    ```
    claude mcp add --scope project sqlite-bookstore -- uv run mcp-sqlite/server.py store.db
    ```
 
-   The part after `--` is the command that starts the server. It uses
-   `uv`, which you installed in the preparation. With `--scope project`,
-   Claude Code writes the command to `.mcp.json` in this folder
-   (*Configuring an MCP Server*). Open `.mcp.json` and find the command
-   you typed. Git ignores `.mcp.json` in this course, so the file stays on
-   your machine.
+   The part after `--` is the command that starts the server, and `uv`
+   in that command runs the Python file. Because of `--scope project`,
+   Claude Code saves the command in the file `.mcp.json` in the
+   `bookstore` folder (*Configuring an MCP Server*).
 
-   `uv` missing or failing? Run `claude mcp remove sqlite-bookstore`. Then
-   run the command above again, with `python3` (on Windows: `python`)
-   in place of `uv run`. The server needs only Python, no packages.
+3. Start `claude` in the second terminal. Claude Code asks whether it
+   may use the server from `.mcp.json`, because a project file can start
+   any program on your computer. Approve the server.
 
-3. **Restart and approve**. Start `claude`. Claude Code asks whether it may
-   use the server from `.mcp.json`. Answer yes. Did you answer no? Type
-   `/exit`, run `claude mcp reset-project-choices` in the terminal, and
-   start `claude` again.
+4. Type `/mcp` in the new session to list the MCP servers and their
+   state. The server `sqlite-bookstore` should show as connected.
 
-4. **Check**. Type `/mcp`. `sqlite-bookstore` shows as connected, with
-   both tools. Not connected? Type `/exit` and run `claude mcp list` in
-   the terminal. It shows the error. The usual causes: `store.db` is
-   missing (see step 1), or the command in `.mcp.json` has a typing error
-   (*"Claude Cannot See the Database"*).
+If you answered no to the approval question, type `/exit`, run
+`claude mcp reset-project-choices`, and start `claude` again, so that
+Claude Code asks once more.
 
-Why the approval. A project file can start any program on your machine.
-So Claude Code asks you once per project, and saves your answer in
-`.claude/settings.local.json`.
+If `/mcp` shows `sqlite-bookstore` as failed, type `/exit` and run
+`uv run mcp-sqlite/server.py store.db` in the terminal, because the
+server's own command shows the error. When the error says that `uv` is
+missing, run `claude mcp remove sqlite-bookstore` and register the server
+again with `python3` (on Windows: `python`) in place of `uv run`:
 
-**Done when**: `/mcp` shows `sqlite-bookstore` connected, with two tools.
+```
+claude mcp add --scope project sqlite-bookstore -- python3 mcp-sqlite/server.py store.db
+```
 
-### 3. Ask again, with the MCP server
+**Done when**: `/mcp` in the second terminal shows `sqlite-bookstore` as
+connected.
 
-This task is round two. It produces three more notes.
+### 3. Asking the same question again to see what the connection changes
 
-1. **Same question**. Paste the prompt from task 1, step 3 again, tag
-   included. Watch the tool calls: `get_table_definitions` first, then
-   `execute_query`. The names appear as
-   `mcp__sqlite-bookstore__execute_query` (*"Claude Cannot See the
-   Database"*).
+The first terminal still shows the answer that Claude worked out from the
+code. Now you send the same prompt in the second terminal, where Claude
+has the MCP server. Only the connection to the database is new.
 
-2. **Compare**. Write down the same three notes. Which answers changed?
-   Was your prediction right?
+1. Before you send anything, decide what you expect for two questions.
+   One word per question is enough.
 
-3. **Ask one thing the code cannot tell**. Paste this prompt and note the
-   title Claude finds:
+   - Question A: will the number of books be the same as in the first
+     terminal?
+   - Question B: will the author with the most books be the same as in
+     the first terminal?
+
+2. Now test questions A and B by pasting the same prompt into the chat
+   in the second terminal:
 
    ```
-   [Direct] Which book has the highest average rating? Show its title, its author and the text of its three best reviews.
+   [Direct] How many books are in the bookstore database? Which author has the most books? Write a SQL query that returns all books with their author name and average rating, sorted by rating, highest first.
    ```
 
-Why the two rounds differ. Without the server, Claude reads the code that
-fills the database at first start. The column names come from that code,
-so they can be right. The numbers are a guess. With the server, Claude
-makes two read-only tool calls, and the answer comes from the real data.
+   The chat shows each tool call with the server name `sqlite-bookstore`.
+   Claude Code asks you before it runs a tool of the server for the
+   first time. Answer yes, because the two tools of this server only
+   read.
 
-**Done when**: you have three notes per round, and you can say which
-answer in round one was a guess.
+3. Put the two terminals next to each other and compare the number of
+   books, the author, and what Claude says about where its answer comes
+   from. If the two answers are equal, the database still holds the rows
+   that the code put in when the app first started. With the server,
+   Claude read the rows itself and no longer depends on the code being
+   right.
 
-### 4. Create the security-auditor subagent
+**Done when**: the chat in the second terminal shows tool calls to
+`sqlite-bookstore`, and you compared the two answers about the books.
 
-This task produces the agent file `.claude/agents/security-auditor.md` and
-the report `docs/security-audit.md`. A starter file holds the instructions
-for the check, so you only improve the two frontmatter lines in step 2.
+### 4. Building a `security-auditor` subagent that starts by itself and cannot change code
 
-The frontmatter is the first block of the agent file, between two `---`
-lines (*An Agent File Encodes a Task*).
+The MCP server can read the database and nothing more, so Claude got
+only the rights that the job needs. An agent file does the same for a
+subagent: the file says when Claude hands a job to the subagent, and
+which tools the subagent may use. You stay in the second terminal.
 
-1. **Let Claude create the file**. Paste:
+1. Let Claude copy a ready-made agent file for a security check of the
+   BookStore code. The file already holds the instructions for the
+   check, so you only rewrite two lines at the top. Paste this prompt
+   into the chat:
 
    ```
    [Direct] Copy exercises/starters/security-auditor.md to .claude/agents/security-auditor.md. Change nothing in the content.
    ```
 
-2. **Improve the two lines**. Open `.claude/agents/security-auditor.md`
-   in your editor. The starter comes with a weak `description` and a
-   `tools` line that gives the agent too much, so you rewrite both values.
+2. Open `.claude/agents/security-auditor.md` in your editor and rewrite
+   the text after `description:`. The file says `Reviews code for
+   security issues.`, which names the job but never says when to use the
+   agent. Claude reads only the description when it decides whether to
+   start an agent. So write in your own words what the agent checks,
+   what a user might ask for, and which change in the code should start
+   the agent (*Which Subagent Description Invokes Reliably?*). Keep the
+   quotes around your text, so that a colon in your sentence does not
+   break the file. If you want feedback on your description, save the
+   file and type `/mcp-coach 4`, a course command that asks you one
+   question about your description.
 
-   - `description`: the starter says `Reviews code for security issues.`
-     That names the job, but Claude reads only this line when it decides
-     whether to start the agent (*How Agents Get Invoked*), so the line
-     must also say when to use the agent. Rewrite the line in your own
-     words: say what the agent checks, what a user might ask for, and
-     which code change should start the agent (*Which Subagent
-     Description Invokes Reliably?*). Keep the quotes, so that a colon in
-     your sentence does not break the file.
-   - `tools`: the starter gives the agent `Read, Edit, Write, Bash`. The
-     agent must never change code, and it also needs to find files before
-     it can read them. Change the list to the smallest set of tool names
-     that still lets the agent find and read files, separated by commas,
-     as in the agent file on the slide *An Agent File Encodes a Task*.
+3. In the same file, rewrite the `tools:` line. The file gives the agent
+   `Read, Edit, Write, Bash`, but an agent that only checks code must
+   never change code. List only the tools that the agent needs to find
+   and read files, separated by commas, as on the slide *An Agent File
+   Encodes a Task*. Claude Code enforces the `tools:` line, so the agent
+   cannot use a tool that you leave out. Save the file.
 
-   Optional, if you have time: run `/mcp-coach 4` (4 is the task number).
-   It reads your description, asks one question about it, and does not
-   write the line for you.
-
-3. **Test the trigger**. Type `/exit` and start `claude` again. Do not
-   use `/clear`: agents load only at start. Paste this prompt. It does
-   not name the agent:
+4. Type `/exit` and start `claude` again in the second terminal, because
+   Claude Code loads agent files only when a session starts. The prompt
+   below leaves out the name of the agent on purpose, so that you test
+   whether your description starts the agent. When Claude starts the
+   agent, the chat shows the name `security-auditor`. Paste this prompt
+   into the chat:
 
    ```
    [Direct] Do a security audit of the bookstore API. Save the full report, exactly as it was produced, to docs/security-audit.md.
    ```
 
-   Watch the tool calls. When the agent starts, Claude prints a line with
-   the name `security-auditor`, and the check runs inside that agent. Then
-   your description works.
+5. Open `docs/security-audit.md` and look near the top for the line
+   `**Audited by**: security-auditor`. The agent file tells the agent to
+   start its report with that line, so the line shows that the agent did
+   the audit.
 
-   Do you only see Claude's own `Read` and `Grep` calls? Then Claude did
-   the check itself, and your description did not start the agent.
-   Improve the description, type `/exit`, start `claude`, and ask again.
-   After two tries without the agent, add *"use the security-auditor
-   agent"* to the prompt. Then you still get a report.
+6. Type `/verify-exercise 4` in the chat. This course command checks
+   the deny rule, the server, your agent file and the audit report, and
+   asks you whether Claude started `security-auditor` by itself. Answer
+   *no* if your prompt had to name the agent, because that answer is
+   also a result.
 
-4. **Check the report**. Open `docs/security-audit.md`. Near the top, find
-   the line `**Audited by**: security-auditor`.
+If the `Audited by` line is missing, Claude did the audit itself, and
+your description did not start the agent. Change your description, type
+`/exit`, start `claude`, and paste the audit prompt again. After two
+more tries, add the sentence *Use the security-auditor agent.* to the end of
+the audit prompt, so that you still get a report from the agent.
 
-The starter file asks the agent to write that line. The agent cannot write
-files, so your own Claude session saved the report.
-
-**Done when**: the `description` says when Claude should use the agent,
-the `tools` line lets the agent find and read files but not change them,
-and `docs/security-audit.md` has the `Audited by` line.
+**Done when**: `docs/security-audit.md` holds the `Audited by` line, and
+the `tools:` line names no tool that can change a file.
 
 ## Bonus (only if time remains)
 
-**Try to write through the server.** Paste:
-
-```
-[Direct] Set the rating of review 1 to 5 in the database.
-```
-
-`execute_query` runs `SELECT` only, and the server opens the database
-read-only. Claude should tell you that it cannot do this. The server can
-read and nothing more. That is least privilege: the server gets only the
-rights it needs.
-
-**Read the server.** Open `mcp-sqlite/server.py`. You do not need to know
-Python. Find the two tool names, and find `mode=ro`, where the database is
-opened read-only. The whole server is one file of about 200 lines. Compare
-it with the example on the slide *Building a Custom MCP Server*.
-
-**Run the plugin.** The folder `bookstore-plugin`, inside `bookstore`,
-holds the skills from exercise 3, the hook, a finished security-auditor
-agent and the SQLite server, packaged as one plugin (*Plugins: Bundling It
-All Together*).
-
-1. Type `/exit`.
-2. Start Claude with `claude --plugin-dir bookstore-plugin`.
-3. Type `/help`. The skills now appear as `/bookstore-plugin:commit` and
-   `/bookstore-plugin:changelog`, next to your own.
-4. Type `/mcp`. The plugin's server is connected. Claude Code did not ask
-   for approval.
-
-The `README.md` in `bookstore-plugin` explains what is different from your
-files.
+The folder `bookstore-plugin` in the `bookstore` folder holds what you
+built in sessions 3 and 4 as one plugin: the skills, the hook, the agent
+and the MCP server (*Plugins: Bundling It All Together*). Type `/exit`
+and start Claude with `claude --plugin-dir bookstore-plugin`. Then type
+`/help` to see the plugin's skills, such as `/bookstore-plugin:commit`,
+next to your own `/commit`.
 
 ## Closing round
 
-First run `/verify-exercise 4` in Claude. It reads `.mcp.json`, calls the
-server, reads your agent file and the report, and asks you one question.
-Read its report.
+Claude can work out a lot from the code, but only a connection to the
+real system shows what the system holds right now. An MCP server is that
+connection. An agent file turns a job that comes back again and again
+into a subagent for your whole team: the description decides when Claude
+hands over the job, and the `tools:` line limits what the subagent may
+do.
 
-An MCP server gives Claude data that the code alone cannot show, so round
-two answered from the database where round one had to guess from the code.
-An agent file makes a subagent you can reuse: its `description` decides
-when Claude hands work to the subagent, and its `tools` line limits what
-the subagent may do.
+The trainer leads this round with questions for the whole group, so you
+prepare nothing.

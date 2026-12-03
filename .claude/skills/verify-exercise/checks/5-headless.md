@@ -4,20 +4,25 @@
 review gate and let a fix run repair what it blocked, and ran both. Everything is on
 disk. Grade the files and the saved answers, not the chat.
 
-**When this runs.** Task 4 (the closing task), in a fresh session. Do not ask for the files:
+**When this runs.** The last step of task 4 (step 5), in a new chat: the
+participant ran everything else in the terminal. Do not ask for the files:
 read them from disk. Ask exactly one question first, and wait for the
 answer:
 
 > What did the gate say about your endpoint commit: block, or pass? One
 > line, then I check.
 
-Take any answer and start. Never ask a second question. The report must
+Take any answer and start, also "block, then pass": the sheet tells the
+participant to type the two verdicts they wrote down in task 3. Never ask a second
+question. The report must
 stand on its own: no question at the end.
 
-**Words.** The sheet says: the gate, the verdict (*pass* or *block*), the
-findings, the team rules (rule 1 bad input, rule 2 small changes), the
-answer shape (the schema), the fix run, the fix commit. Never say harness, arm, baseline,
-structured output (say "the verdict Claude returned"), grader.
+**Words.** The sheet says: the review gate (or the gate), the verdict
+(*pass* or *block*), the findings, the team rules (rule 1 bad input, rule
+2 small changes), the schema (the fixed form of Claude's answer), the
+endpoint commit, the fix run, the fix script, the fix commit, a headless
+run. Never say harness, arm, baseline, answer shape, structured output
+(say "the verdict Claude returned"), grader.
 
 ## What the participant produced
 
@@ -37,8 +42,10 @@ All paths are relative to the bookstore folder.
    `answer.total_cost_usd`, `answer.session_id`).
    Expected at least: one run on the README commit ("Gate test") with
    `pass`, and one or two runs on the "Add GET /api/reviews/{id}" commit
-   with `block`, or with `pass` if the new endpoint answers 400.
-3. `headless/out/fix-*.json`: one file per fix run (task 3). Each holds
+   with `block`, or with `pass` if the new endpoint answers 400. The
+   sheet asks for two runs on this commit (task 3, step 3), and one more
+   when the newest run said `pass`.
+3. `headless/out/fix-*.json`: one file per fix run (task 4). Each holds
    the commit it fixed, the gate run it read (`gate_run`) and Claude's
    full JSON answer (`answer.result`, `answer.total_cost_usd`). In
    `fix.py` the participant replaced `<define-permission-mode>` with
@@ -47,7 +54,8 @@ All paths are relative to the bookstore folder.
    means the fix run could not edit: a fault. After the fix run, a commit named
    "Fix the gate findings" (or the participant's own subject) and a
    `gate-*.json` for that commit, expected `pass`. No fix file is correct
-   when the gate passed the endpoint in task 2: the sheet says to skip.
+   when the newest gate run passed the endpoint commit in task 3: the
+   sheet then sends the participant straight to this check.
 
 ## Establish ground truth
 
@@ -91,23 +99,26 @@ No score, no question at the end.
 - **Rules flag points at a missing file** — Claude reviews without the
   rules and blocks or passes on its own idea of quality.
 - **README commit included gate.py** — the participant skipped step 3 of
-  task 2 (commit your gate), so the clean commit also carries their gate edits. Rule 2 may
-  block it. Explain, do not fault.
+  task 2 (commit the gate before you test it), so the README commit also
+  carries their gate edits. Rule 2 may block it. Explain, do not fault.
 - **No gate runs saved** — the gate stopped with a message (empty
   `SCHEMA` or `RULES`, or `claude` not found) before Claude ran.
 - **The gate blocked the fix commit** — read its finding. A second fix
   run is fine; say which finding the first fix missed.
 - **Fix committed without a gate run** — the commit exists, no
-  `gate-*.json` for it. Say that nobody checked the fix, which is the
-  point of step 5.
+  `gate-*.json` for it. Say that the gate did not check the fix, which
+  step 4 of task 4 asks for.
 - **`fix.py` stopped with "changes that are not committed"** — the
   participant ran it with an open diff. No fix file, nothing to grade.
 
 ## Held back
 
 Why the gate treats "no verdict" as "block", and why the fix run may edit
-files while the gate may not, are closing-round questions.
-Do not lecture them; answer only if asked directly: a gate that passes when
+files while the gate may not: the sheet states both in one sentence
+(task 3 step 3, task 4 step 1), and the trainer discusses them in the
+closing round. The three predictions on the participant's paper are not
+graded, and you do not ask for them.
+Do not lecture; answer only if asked directly: a gate that passes when
 Claude said nothing would let a change through without a review, and
 nobody would notice; the gate only reads, so a stranger's pull request
 cannot make it change anything, while the fix run edits and a person

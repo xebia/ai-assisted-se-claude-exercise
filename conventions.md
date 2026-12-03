@@ -116,6 +116,8 @@ word-for-word identical:
 - the review handler path and the `paths:` glob for scoped rules
 - store-package path, and the test kit path (session 2)
 - dependency rule suffix (kt adds "beyond sqlite-jdbc")
+- the command that starts the app (`go run .` · `./gradlew run` ·
+  `python3 main.py` · `bun run start`; sheets 4, 6 and 7)
 
 Verify a port with a structural diff: every differing line must contain a
 language slot. Anything else is drift — fix it.
@@ -133,10 +135,11 @@ source of truth — when it changes there, copy it here again.
 - `/prompt-coach` (card 1) and `/context-coach` (card 2): per-task cards
   in `cards/<n>-<slug>.md`, where `<n>` is the number the sheet types
   after the command. Keep it the task number. The exception is a
-  bonus-only command, which keeps its own number: since 2026-11-05
-  `/prompt-coach 1` is exercise 2's bonus ("write the long prompt"), and
-  `/context-coach 2` is no longer on the sheet (the card stays; put the
-  command back in the bonus or delete the card). Cards are language-agnostic — they name behaviors and
+  bonus-only command, which keeps its own number. Since 2026-12-03
+  sheet 2 has no bonus, so neither `/prompt-coach 1` nor
+  `/context-coach 2` is on a sheet. Both cards stay, each with a status
+  note at the top; put the command back together with a bonus, or delete
+  the card. Cards are language-agnostic — they name behaviors and
   layers, never one language's paths. Coach rules (see each SKILL.md):
   never write the artifact for the participant, one nudge per turn, max
   three rounds, participants may overrule, and **held-back answers** (facts

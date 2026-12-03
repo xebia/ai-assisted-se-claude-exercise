@@ -1,4 +1,4 @@
-# Task 1 — Draft the team prompt
+# Task 1 — Writing the prompt that tells an agent team who does what
 
 **What they're drafting:** one prompt that makes their Claude session the
 lead of an agent team:
@@ -9,8 +9,28 @@ built and committed in the sheet's setup, by the same session, before it
 was a lead.
 
 **Slide anchors:** *Same Task, Two Shapes* (the subagents versus agent team
-diagram, with the reviewer loop at the end) · *Who Starts the Team?*
-(checkpoint) · *Pick Your Pattern* (agent team row).
+diagram) · *Agent Teams: Teammates Message Each Other* (the builder,
+the reviewer and the house rule) · *When Is an Agent Team Worth It?* ·
+*Who Starts the Team?* (checkpoint).
+
+**The sheet's words.** Say these, and not the shorthand of this card:
+
+| This card says | Say to the participant |
+| --- | --- |
+| worked example | the example prompt on the sheet |
+| load-bearing check | a part your team prompt needs |
+| file ownership | which files each builder may edit |
+| closed review loop | the reviewer sends each finding to the builder, and the story is done only after the reviewer approves it |
+| the lead waits | the lead builds nothing and fixes nothing |
+
+The sheet calls the draft "your team prompt", a problem the reviewer
+reports "a finding", and the list below the prompt input "the agent
+panel" with one "row" per teammate. The sheet tells the participant
+where the file names are: "the file list in Claude's report from step 3
+of the setup, higher up in the chat". Point there when they ask which
+files are the foundation; do not list the files for them. The sheet
+also says that after *run it anyway* the coach stops and nothing runs
+yet, so do not start the team and do not offer to.
 
 **The sheet's worked example** shows three things on purpose: the task
 list as source of work, a team with named builders and a reviewer, and
@@ -104,7 +124,7 @@ Nudge toward missing elements from this list. Never paste it as a prompt.
   subagents. No rows with the teammates' names appear in the agent panel.
   There is no reviewer to open or message.
 - Teammates not named → the builders cannot send messages to the reviewer.
-  The participant cannot ask the lead to wake "the list builder" in task 3.
+  The participant cannot ask the lead for the reviewer by name in task 3.
 
 ## Ready bar
 

@@ -243,6 +243,9 @@ you write most carefully. The guard checks the text you type, the rule
 checks the files Claude reads, and the sandbox limits the commands Claude
 runs: each layer covers a gap the other layers leave open.
 
+The trainer leads this round with questions for the whole group, so you
+prepare nothing.
+
 ## After the closing round
 
 Delete the practice branch with these two commands, one at a time. The

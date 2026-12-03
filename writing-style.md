@@ -317,7 +317,12 @@ Proven on Exercise 2; apply to every exercise document:
   had no answers ready, and people who did finish stopped at the last
   task (2026-12-01). The trainer leads the discussion with the questions
   in the deck's speaker notes (`slidev/conventions.md`, *Exercise
-  slide*).
+  slide*). After the takeaway, every sheet ends the section with the
+  same sentence, word for word: "The trainer leads this round with
+  questions for the whole group, so you prepare nothing." Readers of
+  three sheets asked what they do in a closing round that asks nothing
+  (2026-12-03); this sentence answers them and is the only mention of
+  the trainer on a sheet.
 
 ### Goal and story
 
@@ -551,7 +556,8 @@ Run this on every piece before delivering it:
 - [ ] Goal and story: does the goal open "You learn ..." with a concept
       (not a list of steps)? Does each task intro say what the task
       before it left open? Does each prediction sit right before the
-      result it is about? Does the closing round open with the takeaway?
+      result it is about? Does the closing round open with the takeaway
+      and end with the fixed sentence about the trainer?
 - [ ] The reader test: someone who has only seen the slides reads the
       sheet once and lists every question they still have. Each question
       is a defect. Zero questions before delivery.

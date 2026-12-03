@@ -7,23 +7,32 @@ every time. They also choose `tools` themselves. `model: haiku` and the
 agent body are shipped with the starter file; do not grade them.
 
 **Where the draft lives:** `.claude/agents/security-auditor.md` in the
-project folder. Read the frontmatter from there. The sheet ships a starter
-file with the weak `description: "Reviews code for security issues."` and
-the too-wide `tools: Read, Edit, Write, Bash`; the participant rewrites
-both values. A field that still holds the starter value is not done yet:
-say so in one line and wait.
+project folder. Read the frontmatter from there. The sheet lets Claude
+copy a ready-made agent file with the weak
+`description: "Reviews code for security issues."` and the too-wide
+`tools: Read, Edit, Write, Bash`; the participant rewrites both lines
+(task 4, steps 2 and 3). A line that still holds the ready-made value is
+not done yet: say so in one line and wait.
 
-**The sheet's words** (use these, never the trainer shorthand): the
-description is "the trigger"; "when Claude should use it: what a user
-might ask for, and which code change should start it"; `tools` is "what
-the agent may use"; the test in step 3 is "test the trigger"; the agent
-"starts by itself" or "did not start". Do not say "fire", "arm",
-"auto-invoke" or "Round A/B".
+**The sheet's words** (use these, never the trainer shorthand):
 
-**Slide anchors:** *How Agents Get Invoked* (the description is the
-trigger) · *Which Subagent Description Invokes Reliably?* (the A/B vote) ·
-*An Agent File Encodes a Task* (the frontmatter fields, the
-`tools: Read, Grep, Glob` example) · *Ad Hoc Subagent vs. Agent File*
+| Do not say | Say (the sheet's words) |
+| --- | --- |
+| the starter, the starter file | the ready-made agent file |
+| frontmatter | the lines at the top of the file |
+| the trigger fires, auto-invoke, arm | your description starts the agent; the agent starts by itself; the agent did not start |
+| trigger condition | when to use the agent: what a user might ask for, and which change in the code should start the agent |
+| tool scope, least privilege | the `tools:` line; only the tools that the agent needs to find and read files |
+| test the trigger | the audit prompt in step 4, which leaves out the name of the agent |
+| Round A/B, round one, round two | the answer in the first terminal; the answer in the second terminal |
+
+The headings and lists further down in this card are trainer shorthand.
+Translate them with this table before you speak.
+
+**Slide anchors:** *An Agent File Encodes a Task* (the `description` is
+the trigger; the top lines of the file; the `tools: Read, Grep, Glob`
+example) · *Which Subagent Description Invokes Reliably?* (the A/B vote) ·
+*Ad Hoc Subagent vs. Agent File*
 (`tools` is enforced, so least privilege is not a request).
 
 ## Technique applicability
@@ -98,7 +107,7 @@ the artifact itself, by observable state, after the fact.
 
 ## Held back
 
-The full-marks description. The exercise ships only the weak starter, so
+The full-marks description. The exercise ships only the weak ready-made line, so
 never reveal this, even in part:
 
 > Audits <language> source code for OWASP Top 10 security vulnerabilities.
