@@ -1,4 +1,4 @@
-# Task 1 — Writing the prompt that tells an agent team who does what
+# Task 1 — The team prompt: who does what
 
 **What they're drafting:** one prompt that makes their Claude session the
 lead of an agent team:

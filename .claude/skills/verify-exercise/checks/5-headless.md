@@ -114,9 +114,10 @@ No score, no question at the end.
 ## Held back
 
 Why the gate treats "no verdict" as "block", and why the fix run may edit
-files while the gate may not: the sheet states both in one sentence
-(task 3 step 3, task 4 step 1), and the trainer discusses them in the
-closing round. The three predictions on the participant's paper are not
+files while the gate may not: the sheet asks the first as a question
+(task 3 step 3) and states the second in one sentence (task 4 step 1),
+and the trainer discusses them in the closing round. The four
+predictions on the participant's paper are not
 graded, and you do not ask for them.
 Do not lecture; answer only if asked directly: a gate that passes when
 Claude said nothing would let a change through without a review, and
