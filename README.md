@@ -5,7 +5,7 @@ server (`com.sun.net.httpserver`), JDBC, and a vendored `sqlite-jdbc` JAR.
 The project manages books, authors, and reviews. It contains several
 intentional issues for participants to discover with AI assistance.
 
-Requires Java 17+ on the PATH. Use either Gradle or Maven to build and run.
+Requires Java 21+ on the PATH. Use either Gradle or Maven to build and run.
 
 **Gradle** (wrapper included, no installation needed):
 
