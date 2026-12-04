@@ -214,9 +214,11 @@ source of truth — when it changes there, copy it here again.
   uncommitted fixes that later sessions build on.
 - **Timing**: budget ≈ expert dry-run × 1.3. Session 2 measured 30 min
   expert → 40 min box.
-- **Sheet length**: a word target per box, about 44 words per box minute
-  (34 minutes: 1,500), 10% more or less when it reads smoother. Rule and
-  reasons: the `review-exercise` skill in the course repo.
+- **Sheet length**: a word ceiling per box, 50 words of prose per box
+  minute (34 minutes: 1,700). A ceiling and not a target: shorter is
+  better when nothing a step needs is lost, and the box is never made
+  longer to fit the words. Rule and reasons: the `review-exercise` skill
+  in the course repo.
 - **Closing**: every sheet ends with a "Closing round" that states the
   takeaway in two or three sentences and asks nothing (2026-12-02). The
   trainer's questions for the room live in the speaker notes of the
