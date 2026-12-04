@@ -1,46 +1,49 @@
 # Exercise 7: An Agent Team Builds Your Frontend
 
 **Session**: 7 — Agentic Workflows\
-**Duration**: 35 minutes, plus a 5-minute closing round\
+**Duration**: 45 minutes, plus a 5-minute closing round\
 **Project**: `web`, the frontend you specified in Exercise 6.
 
 ## Goal
 
-You learn to manage several agents at once. You let an agent team build
-your frontend, and you use worktrees so that agents can work in the same
-repository in parallel. You write no application code.
+You learn when several agents working together are worth the extra cost,
+and how to keep them out of each other's way. You write no application
+code in this exercise. Your work is the prompt that sets up an agent
+team, and the check of what the team built.
 
 ## Start here
 
-- **Terminal 1**, in `web` (inside `bookstore`). You start Claude there in
-  the setup.
-- **Terminal 2**, in `bookstore`: `go run .`
-- **Terminal 3**, in `web`. You start the frontend there in the setup.
-- Training mode is off in `web`: Claude answers directly. Stuck? Type
-  *just tell me*.
+- **Terminal 1**: the `web` folder inside `bookstore`. Is Claude still
+  open there? Close it with `/exit`, because the setup changes a setting
+  that Claude reads only when it starts.
+- **Terminal 2**: `bookstore`, for the backend. If the backend
+  is not running, start it with `go run .`
+- **Terminal 3**: `web`, a plain shell for the frontend.
+- Training mode is off in `web`, so your prompts need no `[Direct]` tag.
 
 ## Setup
 
-These steps prepare the project. The tasks start after them.
-
-1. **Turn on agent teams.** Agent teams are experimental, and off by
-   default. Open `.claude/settings.json` in `web`, and add this line
-   after the first `{`:
+1. Agent teams are experimental and off by default (slide: *Who Starts
+   the Team?*). Open `.claude/settings.json` in `web` in your editor and
+   add the line below directly after the first `{`:
 
    ```
    "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" },
    ```
 
-   Save the file. Then start `claude` in terminal 1.
-2. **Check your spec.** You can use your own spec from Exercise 6 if
-   `specs/001-*/tasks.md` exists and has at most three user stories. Then
-   go to step 3. If not, or if you are not sure, paste this into Claude:
+   Save the file, then start `claude` in terminal 1.
+2. Pick a spec. Your own from Exercise 6 will do if
+   `specs/001-*/tasks.md` exists and has two or three user stories. Is
+   the file missing, or are you not sure? Then paste the prompt below
+   into Claude to get a finished spec with two user stories:
 
    ```
    Copy the folder `specs-reference/001-browse-books` to `specs/001-browse-books`. If `specs/` already holds another folder, move that folder to `specs-old/` first. Then commit with the message "spec: reference spec for exercise 7".
    ```
-3. **Build the foundation.** The foundation is Phase 1 and Phase 2 of
-   `tasks.md`: the files every story needs. Paste this prompt as written:
+3. Now the foundation. That is Phase 1 and Phase 2 of `tasks.md`: the
+   files that every user story needs, such as the file that calls the
+   BookStore API. One Claude session builds them, before any team
+   exists. Paste this prompt into Claude without changes:
 
    ```prompt
    Read `specs/001-*/tasks.md` and `.specify/memory/constitution.md`.
@@ -54,42 +57,39 @@ These steps prepare the project. The tasks start after them.
    When you finish, list the files you created, and for each story the one file it owns.
    ```
 
-   The run takes one to three minutes. While you wait, read the
-   introduction of task 1. Then write down the file list from Claude's
-   report. Task 1 needs it.
-4. **Start the frontend** in terminal 3:
+   The run takes one to three minutes, so read the start of task 1 while
+   you wait. Claude ends with a report that lists the foundation files
+   and the one file that each user story owns. You use that file list
+   in task 1. Why should these shared files be finished before two
+   builders start?
+4. Start the frontend in terminal 3:
 
    ```bash
    npm run dev
    ```
 
-   Open http://localhost:5173. You should see a page with a header and no
-   books yet, and no errors in the browser console.
+   Open http://localhost:5173 in your browser. You should see a page
+   with a header, no books yet, and no errors in the browser console.
 
-Why the foundation comes first: in the tasks, several agents work at the
-same time, and two agents must never edit the same file. So Claude builds
-the shared files now, such as the file that calls the BookStore API, and
-the main page with the header.
-
-**Done when**: Phase 1 and 2 are ticked in `tasks.md`, the page with the
-header loads on port 5173, and Claude reports the commit and the tag `foundation`.
+**Done when**: Phase 1 and Phase 2 are ticked off in `tasks.md`, and the
+page with the header loads in your browser.
 
 ---
 
 ## Tasks
 
-### 1. Draft the team prompt
+### 1. The team prompt: who does what
 
-You produce one prompt that makes your Claude session the **lead** of an
-agent team. This is the core of the exercise. A teammate does not see
-this chat: everything it must know is in your prompt, or in a file your
-prompt names.
+With the foundation built, the user stories can be built at the same
+time. One prompt makes your Claude session the **lead** of an agent
+team, and you write it.
 
-Your team has one **builder** per user story, and one **reviewer** that
-writes no code. The reviewer checks each story and tells the builder
-directly what to fix. It also checks two **house rules**: rules your team
-agreed on that are not in the spec. Only the reviewer gets them, so it
-will likely find something to send back.
+The team has one **builder** per user story, and one **reviewer** that
+writes no code (slide: *Agent Teams: Teammates Message Each Other*). The
+reviewer sends every problem it finds, called a finding, directly to the
+builder of that story. Two **house rules** go to the reviewer only. A
+development team agreed on them and they are not in the spec, so you
+will probably see a finding go from the reviewer to a builder.
 
 <figure class="xb-figure">
 <svg viewBox="0 0 640 280" role="img" aria-labelledby="team-title" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:inherit">
@@ -123,12 +123,14 @@ will likely find something to send back.
 <figcaption>The team your prompt describes. It all runs in terminal 1. The builders work at the same time. The reviewer and a builder send messages to each other directly, without the lead.</figcaption>
 </figure>
 
-1. **Draft.** Start from the example below, and fill in each
-   `<placeholder>`. You name every teammate yourself: give each **builder**
-   a short name after its user story in `tasks.md`, such as `book-list`,
-   and give the **reviewer** a name. Teammates use these names to send each other
-   messages, and you use them in task 3. The example is not complete: the
-   coach tells you what is missing. Do not run the prompt yet.
+1. Copy the example prompt below into an empty file in your editor. You
+   will paste it into Claude more than once. Then replace every
+   `<placeholder>`, starting with the name of your folder under
+   `specs/`. Teammates need names to send each other messages: name each
+   builder after its user story in `tasks.md`, such as `book-list`, and
+   name the reviewer too. `<story 1>` and `<story 2>` are the label and
+   the title of a story, such as *US1, Browse the book list*. Three user
+   stories in your spec? Add a third builder.
 
    ```prompt
    Read `specs/<your spec folder>/tasks.md`. Spawn an agent team with these teammates.
@@ -144,101 +146,136 @@ will likely find something to send back.
    Report per story: files changed, and what the reviewer found.
    ```
 
-   The section **Parallel Team Strategy** in `tasks.md` says how to split
-   the work.
-2. **Coach and revise.** In terminal 1, in the Claude session from the
-   setup, run `/parallel-coach 1`. Then paste your draft as your next
-   message. The coach names what is missing. It never writes the
-   prompt for you. Revise until the coach says the prompt is ready.
-   Disagree with the coach? Say *"run it anyway"*.
+   The *Independent Test* is the line in `tasks.md` that says how to
+   check one user story. Do not send the prompt to Claude yet, because
+   the example leaves a few things out on purpose. A teammate sees your
+   prompt and the files it names, and nothing from your chat. Read your
+   draft as one of the builders: what do you still not know? Add what
+   you find to your draft.
+2. Now let the coach check your draft. In terminal 1, type
+   `/parallel-coach 1`, where 1 is the number of this task, and paste
+   your draft as your next message. The coach names what is still
+   missing. Add it in your own words and paste the new version, until
+   the coach says that your prompt is ready. When it asks about files,
+   use the file list in Claude's report from step 3 of the setup, higher
+   up in the chat. If you disagree with the coach, type *run it anyway*:
+   the coach then stops, and nothing runs yet.
 
-**Done when**: the coach says your team prompt is ready, and the setup is
-done.
+**Done when**: the coach says that your team prompt is ready, and the
+prompt in your editor has no `<placeholder>` left.
 
-### 2. Start the team and watch it
+### 2. The team builds your frontend
 
-You start the team. Then you only watch.
+No teammate exists yet. Once you send the prompt, you mostly watch.
 
-1. Paste your prompt into Claude, in terminal 1. The coach does not run
-   it for you.
-2. Look at the agent panel below the prompt input. Within a minute it
-   shows one row per teammate, with the names from your prompt. Rows
-   without your names are subagents, not a team. In that case, tell the
-   lead: *"Use an agent team, not subagents."* Still no team? Agent teams
-   are experimental. Check the line from step 1 of the setup. Is it
-   there? Then tell the trainer and go on with task 4.
-3. Watch. Ticks appear in `tasks.md` as builders finish tasks. Stories
-   appear at http://localhost:5173 when you refresh. To read what one
-   teammate does, select its row with the **up and down arrows** and press
-   **Enter**. To leave, select the lead's row again. Do not press
-   **Escape** in a transcript: that interrupts the teammate.
+1. Paste your team prompt from your editor into Claude in terminal 1.
+   The coach is finished, so this time Claude carries out the prompt and
+   becomes the lead.
+2. Look at the agent panel, the list directly below the prompt input.
+   Within a minute it shows one row per teammate, with the names from
+   your prompt. Rows with other names are subagents, and those cannot
+   send each other messages. If that is what you see, type this to the
+   lead: *Use an agent team, not subagents.*
+3. Now watch the team work. A tick appears in `tasks.md` for every task
+   that a builder finishes, and the stories appear at
+   http://localhost:5173 when you refresh the page. To read what one
+   teammate does, select its row with the **up and down arrow keys** and
+   press **Enter**. The lead's row and **Enter** bring you back. Do not
+   press **Escape** while you read a teammate: it interrupts that
+   teammate. Every row is a full Claude session with its own
+   context. What does that do to the cost of this run, compared with
+   one session that builds both stories? (slide: *Why a Team Uses More
+   Tokens*) The team is done when the lead reports per story what the
+   reviewer found.
 
-You type something only in these two cases:
+While the team works, you type something in two cases only:
 
-- A permission prompt from a teammate appears in the **lead's** row.
-  Answer it there.
-- The lead edits story files itself, or fixes a finding of the reviewer
-  itself. Tell it: *"Wait for your teammates to finish."*
+- A teammate needs your permission. The question appears in the lead's
+  row, so answer it there.
+- The lead edits story files itself, or fixes a finding itself. Two
+  sessions then edit the same file, so type this to the lead: *Wait for
+  your teammates to finish.*
 
-**Done when**: the lead's report says the reviewer approved every story,
-every story task in `tasks.md` is ticked, and both stories show in the
-browser.
+No team at all? Check that `.claude/settings.json` holds the line from
+step 1 of the setup. If the line is missing, add it, restart Claude and
+paste your team prompt again. If it is there, tell the trainer, skip
+task 3 and go on with task 4, which needs no team.
 
-### 3. Follow one finding, then check it yourself
+**Done when**: the lead has reported per story what the reviewer found,
+and every user story shows in the browser. If a story is missing, go on
+with task 3 anyway: the check in task 3 names what went wrong.
 
-You follow one finding from the reviewer to the builder that fixed it.
-Then you check the result in the browser, which the reviewer did not open.
+### 3. What the reviewer found, and what you find yourself
 
-1. **Bring back the reviewer.** The rows of teammates that do no work
-   disappear from the panel. The teammates are not stopped, and each
-   still knows what it did. Tell the lead:
+The lead's report is a summary. The messages between the reviewer and a
+builder are still there to read, and the browser shows what a reviewer
+that read only the code could not see.
+
+1. The row of a teammate that has no work disappears from the agent
+   panel, but the teammate still runs. To get the reviewer's row back,
+   type this to the lead, with the name you gave the reviewer:
 
    ```
    Ask `<name of reviewer>` to list every finding it sent, and to which builder.
    ```
 
-   The reviewer's row comes back. Select it and press **Enter**.
-2. **Read and ask.** Scroll up in the reviewer's transcript. Find a
-   builder's list of files, and what the reviewer sent back to that
-   builder. Then ask the reviewer a question yourself. Type:
+   Then select the reviewer's row and press **Enter**.
+2. Scroll up. Look for the message in which a builder sent its list of
+   files, and for the finding that the reviewer sent back to that
+   builder. The lead is in neither message. Could two subagents have
+   talked like this? (slide: *Same Task, Two Shapes*) Stay in the
+   reviewer's row and type the question below, so that it goes to the
+   reviewer only:
 
    ```
    Which builder fixed what you sent back? How did you check the fix?
    ```
 
-   This message goes to the reviewer only. The lead does not see it. Then
-   select the lead's row again. Did the reviewer approve every story the
-   first time? Then ask it how it checked the house rules.
-3. **Check the house rules in the browser.** Open each page. Does the
-   title in the browser tab change per page? Then click once in the page
-   and press **Tab** a few times. You should reach every link and button,
-   and see which one is selected.
-4. **Check against the spec.** Follow the steps in
-   `specs/001-*/quickstart.md`. Then test the three gaps from Exercise 6:
-   - Go to page 2 of the book list. Does it show different books?
-   - Go past the last page. What does an empty page show?
-   - Open a book id that does not exist, such as `#/books/9999`. Do you
-     see a fixed sentence, or raw error text from the backend?
-5. **Run the check.** Type `/verify-exercise 7` and paste your team prompt
-   when it asks. It grades the prompt, then it checks the files. Bring its
-   report to the closing round.
-6. **Commit.** Tell the lead:
+   If the reviewer had no findings at all, ask it how it checked the
+   two house rules. Then select the lead's row and press **Enter** to
+   go back to the lead.
+3. Check the two house rules in the browser. Open the page of each user
+   story at http://localhost:5173. Does the title in the browser tab
+   change when you go to another page? Click once in the page and press
+   the **Tab** key a few times: can you reach every link and button with
+   the keyboard? A page that fails a check can stay as it is.
+4. Check three pages that the spec may have left open. In Exercise 6 you
+   looked in the spec for an answer to three questions. Where the spec
+   gave no answer, a builder has now decided for you:
+
+   - Go to page 2 of the book list. Do you see other books than on
+     page 1?
+   - Go on until you are past the last page. What does a page without
+     books show?
+   - Open a book that does not exist, for example by changing the id in
+     the address bar to 999999. Do you see a sentence that was written
+     for a visitor, or the raw error text of the backend?
+
+   You do not need to fix what you find.
+5. Type `/verify-exercise 7` to the lead, and paste your team prompt
+   when it asks for the prompt. It checks your team prompt and the code
+   that the team wrote. The report names what to add the next time you
+   write a team prompt, so you do not fix the code or run the team
+   again.
+6. Let the lead commit the team's work. The subagents in task 4 start
+   from your last commit.
 
    ```
    Commit everything with the message "feat: bookstore-web, built by agent team".
    ```
 
-**Done when**: you checked the house rules and the quickstart in the
-browser, `/verify-exercise 7` has run, and the lead has committed.
+**Done when**: you can name one finding that the reviewer sent to a
+builder, `/verify-exercise 7` gave its report, and the lead has
+committed.
 
 ### 4. Three designs, three worktrees
 
-Three subagents give the frontend a new look, each a different one, at
-the same time. Each works in its own **worktree**: its own branch and
-folder, so it cannot edit the files of the others.
+Three subagents each give the frontend a different look, each in its own
+**worktree**: its own branch and its own folder. Why is this a job for
+subagents, and not for a team like the one you just ran?
 
-1. Send this prompt in terminal 1. Replace the three styles with your own
-   ideas if you like:
+1. Your team can stay as it is. Send the prompt below to Claude in
+   terminal 1:
 
    ```prompt
    Start three subagents, not teammates, each in its own worktree.
@@ -250,48 +287,50 @@ folder, so it cannot edit the files of the others.
    Each one commits its work on its own branch. When all three are done, list the three branch names.
    ```
 
-2. **Look at each design.** For each branch, tell Claude:
+2. For each of the three branch names that Claude lists, type the line
+   below to Claude with the branch name filled in, and then refresh
+   http://localhost:5173. Detached mode puts the files of that branch
+   in your folder only to look at, and step 3 brings you back to your
+   own branch.
 
    ```
    Check out `<branch>` in detached mode.
    ```
-
-   Detached means you look at that branch without switching your own
-   branch. Then refresh http://localhost:5173.
-3. **Merge your favourite.** Tell Claude:
+3. Merge the design you like most. Type this to Claude, with its branch
+   name:
 
    ```
    Switch back to the branch you started on, and merge `<favourite>`.
    ```
 
-4. **Merge a second one.** Tell Claude:
+4. Now a second design. Each subagent worked alone in its own worktree.
+   Will this one merge without a conflict? Decide first, then send the
+   prompt with the branch name of another design:
 
    ```
    Now also merge `<second branch>`. If there is a conflict, do not solve it. Show me the files with a conflict.
    ```
 
-   Read Claude's report. Then tell it: *"Abort that merge."* No
-   conflict? Then the two designs changed different files. Tell the
-   trainer.
+   Is that what you expected? If Claude reports a conflict, type *Abort
+   that merge.* and your branch goes back to your favourite design. If
+   there is no conflict, the two designs changed different lines, and
+   the merge can stay.
 
-**Done when**: you have seen all three designs, your favourite is
-merged, and you have seen what the second merge does.
+**Done when**: your favourite design is merged, and you know whether the
+second merge gave a conflict.
 
 ---
 
 ## Closing round
 
-The trainer asks people at random. Have answers ready:
-
-- What did the coach say was missing in your team prompt?
-- What did the reviewer send back? What did the builder change? Did it
-  hold up in the browser?
-- In Exercise 6 you marked some answers as guesses. Find one in the running
-  frontend. Does the code treat it as a fact?
-- Task 2 used an agent team. Task 4 used subagents in worktrees. Why the
-  difference?
+An agent team is worth its extra cost when the agents need each other's
+answers while they work, as the reviewer and the builders did. When
+every agent can work alone, subagents in worktrees are enough. Either
+way, the agents stay out of each other's way only when each one has its
+own files or its own worktree, and you still check the result yourself.
 
 ---
 
 **Before Session 8**: think of one real team that you know well, with
-one codebase. Exercise 8 is about that team. You need no laptop project.
+one codebase. Exercise 8 is about that team, and needs no project on
+your laptop.

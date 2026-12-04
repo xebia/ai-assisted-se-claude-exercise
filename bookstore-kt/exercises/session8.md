@@ -1,36 +1,32 @@
 # Exercise 8: A Harness Roadmap for Your Team
 
 **Session**: 8, Bringing It All Together\
-**Duration**: 20 minutes, plus a 10-minute plenary\
+**Duration**: 23 minutes, plus a 10-minute closing round\
 **Project**: None. You think about one real team that you know well.
 You need a text file or a sheet of paper, nothing else.
 
 ## Goal
 
-1. You score one real team on the five layers of the harness pyramid.
-2. You mark the lowest layer that is not yet in place. That layer is
-   your lever: the place where one change helps your team most.
-3. You write a five-line roadmap and one first step for back at work.
+You learn how to decide what your team should improve first in how it
+works with coding agents. That is often not the problem that feels
+biggest. You leave with a short roadmap and one first step for back at
+work.
 
 ## Start here
 
-- Write in a text file or on paper. Nobody collects your notes. At the
-  end you read two lines aloud.
-- Pick one real team with one codebase: the team you work in after this
-  course, not your whole company. No next team yet? Take your last team.
-  Write the team's name at the top of your notes.
-- Work alone. The talking comes in the plenary. Stop when the trainer
-  calls the plenary, finished or not.
+- Pick one real team: the one you work in after this course, or your
+  last one. Don't take your whole company, because its teams work in
+  different ways.
+- Write in a text file or on paper, with the name of the team at the
+  top. The notes are yours, and nobody collects them.
+- Work alone. Only you know this team.
 
 ## Tasks
 
-### 1. Score your team
+### 1. What your team has on each layer
 
-You produce five scores in your notes, one per layer.
-
-The five layers come from the slide *A Real Roadmap: One Team's Harness
-Pyramid*. A team builds them from the bottom up. The table says what
-belongs on each layer, and asks one question to help you score it.
+The table repeats the five layers of the harness pyramid, with one
+question per layer.
 
 | Layer | What belongs here | Question |
 | --- | --- | --- |
@@ -40,83 +36,102 @@ belongs on each layer, and asks one question to help you score it.
 | 4. Distribution | How guides and sensors reach every teammate: a plugin or a marketplace | Does a new teammate or project get the required guides and sensors with one install? |
 | 5. Proof | How you show that a harness change helped: a number you track, or a benchmark repo | Can you show that last month's harness change helped? |
 
-1. For each layer, write one of three scores:
-   - **in place**: most of the team uses or follows it every week.
-   - **partly**: some people or some repos use it, but not most.
-   - **missing**: nobody has it.
-2. Next to each score, write one line: what exists, or what does not.
-   Example: *"Guides: partly. One repo has a `CLAUDE.md`, the others
-   have nothing."* Score each layer as a whole.
+1. Answer each question for your team, and write the layer with a score
+   in your notes:
 
-**Done when**: your notes hold five scores, each with one line on what
-exists.
+   - **in place**: the answer is yes for most of the team.
+   - **partly**: the answer is yes for some people or some repos, but
+     not for most.
+   - **missing**: the answer is no for the whole team.
 
-### 2. Find your lever
+   The score follows your answer to the question. The middle column
+   only lists what a layer can hold. A team has tests and PR review,
+   and both are listed under sensors. Is that layer in place for them?
 
-You mark one layer in your notes as your lever.
+   The question for ground rules lists several agreements. With three or
+   four of them your team is **in place**, with one or two **partly**.
+2. After each score, add a few words on what your team has on that layer
+   or lacks there. A score should rest on something you can point at.
+   For example: *2. Guides: partly. One repo has a `CLAUDE.md`, the
+   other two repos have nothing.*
 
-1. Start at the bottom of the pyramid, at ground rules.
-2. Go up, one layer at a time. Stop at the first layer that is not
-   **in place**. A score of **partly** also counts as not in place.
-   Write "my lever" next to that layer. If all five layers are in
-   place, take the layer with the weakest line from task 1.
-3. Write one sentence: why does this layer help your team most?
+**Done when**: your notes hold five lines, one per layer, each with a
+score and a few words on what your team has or lacks.
 
-Take the lowest layer, even if a higher layer feels like the bigger
-problem. Each layer needs the layers below it. For example, guides that
-the team never agreed on get ignored, and proof without guides and
-sensors has nothing to measure. Most teams score proof as missing, but
-proof is built last.
+### 2. Where your team starts
 
-**Done when**: one layer is marked as your lever, with one sentence on
-why.
+Five scores don't tell you where to begin. The pyramid slide did: build
+from the base up (slide: *A Real Roadmap: One Team's Harness Pyramid*).
 
-### 3. Write your roadmap
+1. Read your scores from 1. Ground rules to 5. Proof, and stop at the
+   first layer that is not **in place**. **Partly** counts as not in
+   place too. Write "start here" after the score of that layer. If all
+   five are in place, mark the layer that you trust least.
 
-You produce five roadmap lines, one per layer, and one first step.
+   Why this layer, and not the one that feels like the biggest problem?
+   Think of a team that builds a plugin and has no guides yet. What
+   does the plugin install?
+2. Under the line that you marked "start here", write one sentence that
+   begins with "Why:". It names what goes wrong in your team now because
+   this layer is not in place. For example: *Why: the agent starts every
+   session without our conventions, so every review repeats the same
+   comments.* Write it about your own team. Your teammates will ask what
+   work on this layer does for them.
 
-1. Write one line per layer, from the bottom up. Each line says what
-   your team adds next on that layer. A layer that is **in place** gets
-   the words "keep as is" and nothing more.
-2. Name a file, a repo, a tool, a person or a number in each line that
-   adds something. "Better docs" names nothing. "An `AGENTS.md` in the
-   payments repo" names a file and a repo.
-3. Under your lever line, copy your sentence from task 2, with "Why:"
-   in front. Then write your **first step**: the first thing you do
-   back at work. It must fit in one morning, about three hours. For
-   ground rules, a first step can be a one-page proposal for the next
-   team meeting.
+**Done when**: one layer in your notes is marked "start here", and the
+"Why:" sentence under it names a problem that your team has now.
 
-Example roadmap, in the shape you can copy:
+### 3. Your roadmap and your first step
+
+Your teammates will also ask what comes after the "start here" layer.
+The roadmap answers that with one line per layer, and you add one first
+step that you take yourself.
+
+1. Under each of the five layers in your notes, add a line that begins
+   with "Next:" and says what your team adds on that layer. Every
+   "Next:" line names a file, a repo, a person or a number. Compare it
+   with "better docs": who would start on that, and when? A layer that
+   is **in place** gets "Next: no change", unless it is your "start
+   here" layer. The lines for the layers with a higher number than your
+   "start here" layer may be rough, because your team gets to those
+   later.
+2. Under the "Next:" line of your "start here" layer, add a line that
+   begins with "First step:". It says the first thing you do yourself
+   back at work. Keep it small enough to fit in one morning, so that it
+   still gets done in a busy first week. For ground rules, a first step
+   can be a one-page proposal for the next team meeting.
+
+Your notes now look like this example from a payments team:
 
 ```
-Team: payments, 5 developers, Java
+Team: payments
 
-1. Ground rules (in place): keep as is.
-2. Guides (missing, my lever): an AGENTS.md in the payments repo, with the build
-   command, the folder layout and the two rules we always repeat in review.
-   Why: every session starts from zero, so every review repeats the same comments.
-   First step: write AGENTS.md for the payments repo, on my first morning back.
-3. Sensors (partly): a PostToolUse hook that runs the linter after every edit.
-4. Distribution (missing): a plugin in our team marketplace, so every teammate
-   installs the same guides and sensors.
-5. Proof (missing): count the PRs that get a second review round, for three months.
+1. Ground rules: in place. We agreed on the coding agent, small commits,
+   no blind commits and a shared list of corrections.
+   Next: no change.
+2. Guides: missing, start here. No repo has a CLAUDE.md or an AGENTS.md.
+   Why: the agent starts every session without our conventions, so every
+   review repeats the same comments.
+   Next: an AGENTS.md in the payments repo, with the build command and
+   the two rules we repeat in every review.
+   First step: write the AGENTS.md for the payments repo on my first
+   morning back.
+3. Sensors: partly. One developer has a hook that runs the linter.
+   Next: a hook in the payments repo that runs the linter after every edit.
+4. Distribution: missing. Everyone copies files by hand.
+   Next: a plugin in our team marketplace, owned by Sanne.
+5. Proof: missing. We track no number.
+   Next: count the PRs that come back from review with changes, for
+   three months.
 ```
 
-**Done when**: your notes hold five roadmap lines. Your lever line has
-a why sentence and a first step that fits in one morning.
+**Done when**: every layer in your notes has a "Next:" line that names a
+file, a repo, a person or a number, or says "no change", and your "start
+here" layer has a first step that fits in one morning.
 
-## Plenary
+## Closing round
 
-The whole room talks together. The trainer leads three short rounds:
-
-1. **Hands up**. The trainer names each layer. Raise your hand when
-   your lever is named. The trainer writes the count per layer on the
-   board.
-2. **Read aloud**. The trainer asks four or five people to read their
-   lever line and their first step. Each person reads only those two
-   lines, not the why sentence.
-3. **The room**. Which layer do most teams need first, and why? Then
-   one last question: what do you still want to learn?
-
-Have your lever line and first step ready to read.
+A team starts at the lowest layer that is not yet in place, also when a
+higher layer feels like the bigger problem: every layer needs the layers
+below it. Your roadmap gives your team the order of the work, and your
+first step is small enough to do in your first week back.
