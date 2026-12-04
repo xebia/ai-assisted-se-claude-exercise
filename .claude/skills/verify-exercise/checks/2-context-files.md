@@ -4,8 +4,12 @@
 (the task run without the decisions) and `session2-after.diff` (the same
 task with the participant's context files), plus the context files
 themselves: `.claude/rules/testing.md`, `.claude/rules/handlers.md` and
-the first two lines of `CLAUDE.local.md`. The sheet gives all three word
-for word; the participant only creates them. The exercise saves and resets in one move, so expect a
+the first two lines of `CLAUDE.local.md`. The sheet gives `testing.md`
+and the two `CLAUDE.local.md` lines word for word. In `handlers.md` only
+the top (`description:` and `paths:`) is given: the participant wrote the
+rule under it in their own words, in task 2, step 2. That rule is the one
+piece of their own writing in this exercise, so the report always says
+something about it. The exercise saves and resets in one move, so expect a
 clean working tree, not live changes.
 
 If only `session2-before.diff` exists, the second run was skipped: grade
@@ -20,12 +24,14 @@ and wait for the answer:
 > Decision 1 (test kit), 2 (bad input) or 3 (small changes), or none.
 > One line, then I compare.
 
-This is question 4 on the sheet: the participant wrote the answer on
-paper in task 4, step 1, together with three *yes* or *no* answers about
-the first run (question 1: new tests written with the test kit;
-question 2: bad input answered with 400; question 3: only the files the
-task needs changed). Do not ask for questions 1 to 3: the participant
-marks them *confirmed* or *wrong* from your table.
+The sheet announces this question in task 4, step 1, and the
+participant answers from what they saw in the chat. Earlier, in task 1,
+the participant predicted *yes* or *no* per decision before the first
+run, and then checked the first run by hand (`git status`, the new test,
+the new handler) and marked each prediction *right* or *wrong*. Do not
+ask for the predictions or the marks: in task 4, step 2, the participant
+compares your first-run column with what they found themselves, and
+where the two differ your quoted line settles it.
 Take any answer, including "none" or "no idea", and start. "None" is a
 common and fair answer. Never ask a
 second question. The report must stand on its own: no follow-up question
@@ -34,7 +40,8 @@ at the end.
 **Words.** The sheet says: the first run, the second run, the test kit,
 the decisions (1, 2, 3), your rule files, *followed*, *broken*, *not
 tested*, `/verify-exercise 2` (that is you), the closing round, extra changes, Claude's choices, your task 1
-marks (*task* or *team*), your four answers (questions 1 to 4). Use those words.
+marks (*task* or *team*), your predictions, what you found yourself in
+task 1, your rule (the text they wrote in `handlers.md`). Use those words.
 The sheet never says "Claude's guesses" or "your four lines".
 The sheet never says grader; say "this report" or "the comparison".
 Never say baseline, harness, arm, treatment.
@@ -85,16 +92,18 @@ not memory. Run nothing that edits the project.
 
 Make each part a heading the participant can find by scrolling.
 
-1. **Your answer to question 4** — one sentence: the decision they
+1. **Your answer** — one sentence: the decision they
    named, and whether the second run broke it.
 2. **The decisions, first run and second run** — a table with one row per
    decision and two columns, the first run and the second run: *followed*,
    *broken* or *not tested*, each with the deciding line from the diff, or
    "no line in this run could break it". Quote the line exactly as it
    stands in the diff file, one whole line without the leading `+`, and
-   do not shorten or rephrase it: in task 4, step 4, the participant
-   searches `session2-after.diff` for one line you quoted for the second
-   run. Give at least one such line for the second run.
+   do not shorten or rephrase it: in task 4, step 2, the participant
+   holds your first-run column next to what they found by hand, and the
+   quoted line must be findable in `session2-before.diff`. Give a line
+   for every first-run result that a line can show, and at least one for
+   the second run.
 3. **What the rules changed** — for each decision whose result changed
    between the runs, name the sentence in their rule file or
    `CLAUDE.local.md` that most likely caused the change. For each decision
@@ -104,6 +113,17 @@ Make each part a heading the participant can find by scrolling.
    that one sentence. For a decision Claude *followed* in both runs, say it
    plainly: Claude followed it without being told this time, and nothing
    guarantees the next session does.
+   Decision 2 always gets its own short paragraph here, because the
+   participant wrote that rule: quote their rule, then answer the two
+   questions the sheet asked about it. What does it tell Claude to do in
+   an old handler (is the "new endpoints only, leave the old 500s" limit
+   written down)? Can a reader of a diff point at the line that breaks it
+   ("handle bad input properly" cannot be checked; "400 when the id is
+   not a number" can)? Say which sentence did the work in the second run,
+   or what the rule left open, and show a tighter version of one sentence
+   at most. In task 4, step 3, the participant decides from this
+   paragraph whether to change the rule. If `handlers.md` has no text
+   under the `---` lines, or does not exist, say so first.
 4. **What Claude decided by itself** — the decisions the prompt left
    open, as Claude made them in the first run. Three to five bullets,
    each with the deciding line: who may delete a review, what a missing
@@ -114,7 +134,8 @@ Make each part a heading the participant can find by scrolling.
    the prompt did not say. The participant may compare this part with the choices Claude listed in
    task 1 and the *task* or *team* marks; do not ask for the marks.
 5. **Your files** — three lines at most: does the `paths:` line in
-   `handlers.md` match the real handler files? Does `CLAUDE.local.md` have
+   `handlers.md` still match the real handler files (the sheet gives it,
+   so only a typing mistake breaks it)? Does `CLAUDE.local.md` have
    the line that points to the rule files? Any dead test in either diff?
    Is `CLAUDE.md` unchanged (`git diff --stat CLAUDE.md`)? A changed `CLAUDE.md` is the most
    important finding in this report: training mode is gone for every
@@ -132,7 +153,8 @@ No dimension grade, no score, no question at the end.
 - **Glob near-miss** — `paths:` in `handlers.md` points at a folder that
   does not exist or misses the file extension. The rule never loaded.
   The second run looks like the first one. Check by listing files.
-- **No limit in decision 2** (the sheet gives this sentence; only a participant who changed it can hit this) — the second run changes old handlers to 400
+- **No limit in decision 2** (likely, now that the participant writes
+  this rule) — the second run changes old handlers to 400
   as well. Old tests fail or get edited. Decision 2 and decision 3 break
   together; name the missing "new endpoints only" sentence.
 - **Decision 3 scoped** — put in a rule file with handler `paths:`. It

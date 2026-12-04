@@ -125,9 +125,9 @@ language slot. Anything else is drift — fix it.
 ## Writing style
 
 All exercise text follows `writing-style.md` in this repo's root: B1 English
-for instructions, flavor skippable and idiom-free, the AI-tell ban list, a
-**Done when** line per task, and the final-pass checklist before shipping
-any doc. The copy in the course repo (`ai-assisted-se-claude`) is the
+for instructions, exact mechanics, the thinking left to the reader, the
+AI-tell ban list, a **Done when** line where a task needs one, and the
+final-pass checklist before shipping any doc. The copy in the course repo (`ai-assisted-se-claude`) is the
 source of truth — when it changes there, copy it here again.
 
 ## Skills: coach, verifier, save-changes, pollute

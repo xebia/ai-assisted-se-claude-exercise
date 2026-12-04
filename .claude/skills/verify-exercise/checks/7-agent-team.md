@@ -20,9 +20,11 @@ finding" (a problem the reviewer reported), "house rules", "the
 foundation files", "the lead" and "the agent panel". Name each rubric
 row in a plain sentence, such as "your prompt does not say which files
 each builder may edit", because the sheet does not use the row names.
-The participant checked only the two house rules in the browser (task
-3, step 3). A finding about paging or about an error text is new to
-them, so say in one sentence what the page shows and where to see it.
+The participant checked the two house rules in the browser (task 3,
+step 3), and then three pages (task 3, step 4): page 2 of the book list,
+a page past the last one, and a book that does not exist. A finding
+about paging or about an error text is something they may have seen
+there, so say in one sentence what the page shows and where to see it.
 
 ## Rubric — replaces the Session 2/3 technique tables
 
@@ -132,7 +134,7 @@ Run these yourself. Do not take the participant's notes on trust.
 No retry. A second team run costs many minutes and tokens, and the
 exercise moves on to task 4. Do not offer to re-run the team. Name the
 smallest fix as the sentence to take into their next team prompt. End
-by telling them to go on with step 5 of task 3: the lead commits the
+by telling them to go on with step 6 of task 3: the lead commits the
 team's work, because the subagents in task 4 start from the last commit.
 
 ## Held back

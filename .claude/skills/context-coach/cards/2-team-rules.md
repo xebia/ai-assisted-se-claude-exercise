@@ -1,8 +1,11 @@
 # Task 3 — Put the team's decisions where Claude reads them
 
-**Status (2026-12-03):** `/context-coach 2` is not on the exercise 2 sheet.
-The sheet gives all three files word for word (task 2), so a participant
-who runs this command by choice brings files they changed themselves.
+**Status (2026-12-04):** `/context-coach 2` is not on the exercise 2 sheet.
+The sheet gives `testing.md` and the two `CLAUDE.local.md` lines word for
+word (task 2). The participant writes the rule in `handlers.md` themselves,
+under a given top, and gets feedback on it from `/verify-exercise 2`
+after the second run. A participant who runs this command by choice
+brings that rule.
 The sheet says "the first line of `CLAUDE.local.md`" and "Claude's
 choices"; use those words.
 

@@ -1,32 +1,27 @@
 # Exercise 2: Give Claude Your Team's Decisions
 
 **Session**: 2 — Steering Claude\
-**Duration**: 34 minutes, plus a 4-minute closing round\
+**Duration**: 38 minutes, plus a 4-minute closing round\
 **Project**: The BookStore API from exercise 1.
 
 ## Goal
 
 You learn how to get your team's way of working into Claude's context, so
-that Claude follows it without being told each time. You see which choices
-Claude makes on its own when a prompt leaves them open, and which of those
-choices belong in a prompt and which in a rule file. You also learn how to
-check that Claude followed your team's decisions.
+that Claude follows it without being told each time. That means deciding
+what belongs in a prompt and what in a rule file, writing a rule that
+Claude can follow, and checking in the code whether it did.
 
 ## Start here
 
-- Open a terminal in the `bookstore` folder. The commands
-  that start with a slash, such as `/save-changes`, came with the project.
-- Training mode is on, so Claude asks you questions before it helps. If
-  you are stuck, type *just tell me* in the chat.
-- Never edit `CLAUDE.md`, because that file holds training mode for the
-  rest of the course.
-- Keep paper ready, or a text file outside the project, for short notes.
+- Work in the `bookstore` folder. Training mode is still on, as in
+  exercise 1, and a prompt that starts with `[Direct]` switches it off
+  for that one prompt.
+- Keep paper ready.
 
 ## Your team's decisions
 
-In this exercise, your team's way of working is the three decisions
-below. Your team made these decisions in a meeting, and nobody wrote
-them in the project. Most code in the project is older and shows the old way.
+Your team agreed on three things in a meeting. Nobody wrote them down in
+the project, and most of the code is older and does it the old way.
 
 1. **Test kit.** "We built a test kit: `src/test/kotlin/bookstore/testkit/TestKit.kt`.
    New handler tests use the test kit. We do not rewrite the old tests."
@@ -35,83 +30,87 @@ them in the project. Most code in the project is older and shows the old way.
 3. **Small changes.** "A change touches only the files the task needs. No
    extra changes."
 
-A handler is the code that answers a request, and the test kit is a file
-with helper functions for tests. A 400 answer means that the request was
-wrong, and a 500 answer that the server failed.
+The test kit is a file with helper functions for tests, and it is
+already in the project.
 
 ## Tasks
 
-### 1. Running a short prompt to see which choices Claude makes alone
+### 1. A short prompt, and the choices Claude makes for you
 
-A short prompt leaves many choices open, and Claude has to make them to
-finish the work. You run a short prompt without your team's decisions, and
-then you ask Claude which choices it made.
+A short prompt leaves a lot open, and Claude decides the rest without
+telling you. Your team already decided some of it differently.
 
-1. Commit what the project holds now. If a Claude session is still open
-   in your terminal, close that session with `/exit` first, and then run
-   the two commands below. A later step removes
-   Claude's changes from the project, and this commit keeps your own work
-   from exercise 1 safe. If git answers that there is
-   nothing to commit, go on.
+1. Close Claude if it is still open, and commit what you have. Step 7
+   removes everything that is not committed, and your work from
+   exercise 1 should stay. If git says there is nothing to commit, go
+   on.
 
    ```
    git add -A .
    git -c user.name=student -c user.email=student@example.com commit -m "start of session 2"
    ```
 
-2. Start Claude again by running `claude` in the same terminal. In this
-   sheet you always close Claude and start it again before a run, so
-   that every run begins the same way.
-3. Run the short prompt below. The prompt starts with a tag in square
-   brackets, and the tag switches training mode off for this one prompt,
-   so copy tagged prompts exactly, tag included. When Claude asks for
-   permission to change a file or to run a command, allow it, and wait
-   until Claude is done. A failing test is also a result, so you do not
-   need to fix anything.
+2. Predict before you run anything. For each of the three decisions,
+   write *yes* or *no* on paper: will Claude follow it without being
+   told? Claude has two things to go on, your prompt and the code that
+   is already in the project.
+3. Start `claude` and send the prompt below. Allow the edits and commands
+   it asks for, and let it finish. Leave the result as it is, also when
+   a test fails. This exercise is about what Claude does with the
+   prompt.
 
    ```
    [Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
    ```
 
-4. Ask Claude in the same session which choices it made. Claude answers
-   with a short list.
+4. Check your predictions yourself. Run `git status` in a second
+   terminal to see which files Claude changed or added, and open them
+   in your editor.
+
+   - Decision 1: do the new tests use the helpers from
+     `src/test/kotlin/bookstore/testkit/TestKit.kt`, or do they set up their requests the way the older tests
+     do?
+   - Decision 2: read the new handler. What does it answer to
+     `DELETE /api/reviews/abc`?
+   - Decision 3: is there a changed file, or a changed line, that the
+     task did not need?
+
+   Mark each prediction *right* or *wrong*.
+5. Those were three choices that you knew to look for. Ask Claude which
+   other ones it made.
 
    ```
    [Direct] List the choices you made that my prompt did not state. One line each, five lines at most.
    ```
 
-5. Sort the choices on Claude's list. On your paper, write one word per
-   choice, in the order of the list. Write *task* when the choice matters
-   for this endpoint only, because a choice like that belongs in the
-   prompt. Write *team* when your team wants the same answer for every
-   endpoint, because a choice like that belongs in a rule file (slide:
-   *Once or Every Turn?*). For an "edit your profile" endpoint, *Which
-   fields may a user change?* is *task*, and *Do we log every change?* is
-   *team*.
-6. Save the first run with `/save-changes before`. This course command
-   saves everything Claude changed in the file `session2-before.diff` and
-   then removes those changes from the project, so that the second run
-   starts from the same code. If the command ends with an error, ask the
-   trainer. Then close Claude with `/exit`.
+6. Go through Claude's list and mark each choice on paper as *task* or
+   *team*. A *task* choice matters for this endpoint only. A *team*
+   choice should come out the same for every endpoint your team builds.
+   For an "edit your profile" endpoint, *which fields may a user change?*
+   is *task*, and *do we log every change?* is *team*. Where would you
+   put each kind, so that Claude gets it right next time? (slide: *Once
+   or Every Turn?*)
+7. Save this run with `/save-changes before`. It writes Claude's changes
+   to `session2-before.diff` in the `bookstore` folder and removes them
+   from the project. The second run then starts from the same code.
+   Close Claude with `/exit`.
 
-**Done when**: the file `session2-before.diff` exists, and your paper has
-the word *task* or *team* for every choice on Claude's list.
+If `/save-changes` ends with an error, ask the trainer.
 
-### 2. Writing your team's decisions where Claude reads them
+**Done when**: `session2-before.diff` exists, and your three predictions
+are marked.
 
-A choice you marked *team* comes back with every new endpoint, and a
-short prompt leaves it open again. Your three team decisions are choices
-of that kind, and Claude could not know them in the first run. Now you
-put each decision in a file that Claude loads. Decisions 1 and 2 are
-about handler code only, so each goes in a rule file with a `paths:`
-line. Decision 3 holds for every file, so it goes in `CLAUDE.local.md`.
+### 2. Your decisions, in files that Claude loads
 
-1. Start `claude` and let Claude create the rule file for decision 1,
-   `.claude/rules/testing.md`, by pasting the whole text below as one
-   message.
-   The two lines with three dashes belong to the file, and the `paths:`
-   line makes Claude load the rule when it reads or edits a handler test
-   (slide: *Rule Discovery: With or Without Paths*).
+Your three decisions are *team* choices, and nothing told Claude about
+them in the first run. Decisions 1 and 2 only matter in handler code, so
+each gets a rule file with a `paths:` line (slide: *Rule Discovery: With
+or Without Paths*). Decision 3 is about every file, and goes in a file
+that Claude loads in every session.
+
+1. The rule for decision 1 is written for you. Start `claude` and let it
+   create the file: paste the whole block as one message. The `---`
+   lines are part of the file.
 
    ```
    [Direct] Create .claude/rules/testing.md with exactly this content, nothing added or changed:
@@ -127,10 +126,13 @@ line. Decision 3 holds for every file, so it goes in `CLAUDE.local.md`.
    Never convert an existing test to the kit, also not in a file you edit.
    ```
 
-2. Create the rule file for decision 2 yourself, in your editor: the
-   file `.claude/rules/handlers.md`, next to `testing.md`, with the
-   content below. The last line sets the limit of the rule, because
-   without that line Claude may also change the old endpoints.
+   Read the rule before you go on, because you write the next one. One
+   of its sentences ends with *even when the tests around it do*. Why
+   does a rule need to say that?
+2. Now write the rule for decision 2 yourself. Create
+   `.claude/rules/handlers.md` in your editor and start with the lines
+   below. Under them, write the rule in your own words, in two or three
+   sentences.
 
    ```
    ---
@@ -138,105 +140,70 @@ line. Decision 3 holds for every file, so it goes in `CLAUDE.local.md`.
    paths:
      - "src/main/kotlin/bookstore/handler/**/*.kt"
    ---
-   New endpoints answer bad input, such as an id that is not a number, with 400.
-   Do not change an existing handler function, even when it answers bad input with 500.
    ```
 
-3. Create the file `CLAUDE.local.md` next to `CLAUDE.md`, in your
-   editor, or open the file if it exists already. In your own project,
-   the two lines below would go in your team's `CLAUDE.md`, which you
-   must not edit here. Put the two lines at the top of the file.
+   Your rule has two readers. Claude reads it every time it edits a
+   handler, also when the task is about an old endpoint: what does your
+   rule tell it to do there? A colleague checks a diff against your
+   rule: would the two of you agree on which line breaks it?
+3. Create `CLAUDE.local.md` next to `CLAUDE.md`, or open it if you
+   already have one. In your own project these lines would go in the
+   team's `CLAUDE.md`, but leave that file alone here: it holds training
+   mode. Put the two lines below at the top, above anything that is
+   already there:
 
    ```
    Before you write or edit a file under src/test/kotlin/bookstore/handler/ or src/main/kotlin/bookstore/handler/, read .claude/rules/handlers.md. Before you write a test, read .claude/rules/testing.md.
    A change may touch only the files of the endpoint it adds, the file that registers its route, and their tests.
    ```
 
-   The first line is there because a rule with `paths:` can arrive too
-   late: when Claude creates a new file, the rule may load after the code
-   is written (slide: *Path Rules: When Do They Arrive in Time?*). Claude
-   reads `CLAUDE.local.md` at every session start, so the first line
-   sends Claude to both rule files in time. The second line is
-   decision 3.
+   The second line is decision 3. The first line looks unnecessary,
+   since both rule files have a `paths:` line. Why tell Claude to read
+   them anyway? (slide: *Path Rules: When Do They Arrive in Time?*)
 
-**Done when**: the files `.claude/rules/testing.md`,
-`.claude/rules/handlers.md` and `CLAUDE.local.md` exist, and you did not
-change `CLAUDE.md`.
+### 3. The same prompt, with your decisions in context
 
-### 3. Running the same prompt again with your decisions in context
+The prompt stays exactly the same. Whatever differs in the result comes
+from your three files, and one of them is in your own words.
 
-Your three files hold the team's decisions, but Claude loads
-`CLAUDE.local.md` only when a session starts. So you restart Claude and
-send the same prompt as in the first run, and the three files are the
-only difference between the two runs.
-
-1. Close Claude with `/exit` and start `claude` again, so that the new
-   session loads `CLAUDE.local.md` and starts with an empty chat.
-2. Send the same prompt as in the first run, tag included. While
-   Claude works, the chat shows a line for every file that Claude reads.
-   Watch whether Claude reads the test kit file
-   `src/test/kotlin/bookstore/testkit/TestKit.kt` before it writes a test, because
-   that read is the first sign that your rules reached Claude.
+1. Restart Claude (`/exit`, then `claude`). A new session loads
+   `CLAUDE.local.md`.
+2. Send the prompt again. The chat shows every file that Claude reads
+   while it works. Does it open `src/test/kotlin/bookstore/testkit/TestKit.kt` before it writes a test? Task 4 asks what you saw.
 
    ```
    [Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.
    ```
 
-3. Save the second run with `/save-changes after`. The command saves
-   Claude's changes in `session2-after.diff` and removes those changes
-   from the project. Your two rule files and `CLAUDE.local.md` stay,
-   because the `.gitignore` file lists them.
-   Then close Claude with `/exit`.
+3. Save this run with `/save-changes after`, which gives you
+   `session2-after.diff`, and close Claude with `/exit`. Your rule files
+   and `CLAUDE.local.md` stay, because `.gitignore` lists them.
 
-**Done when**: the file `session2-after.diff` exists next to
+**Done when**: `session2-after.diff` exists next to
 `session2-before.diff`.
 
-### 4. Comparing the two diffs to see whether Claude followed your decisions
+### 4. Checking the two runs against your decisions
 
-Both runs gave you an endpoint with tests, but working code says nothing
-about your team's decisions. A course command reads the two saved diffs
-for you, and then you look up one of its results in a diff yourself.
+Both runs produced an endpoint with tests. You checked the first run by
+hand. Now `/verify-exercise 2` reads both diffs, and you find out what
+your own rule did.
 
-1. Before you start the comparison, write down what you expect of the
-   two runs. You have not read the code of either run, so each answer is
-   a guess, and Claude sometimes follows a decision without being told.
-   Answer the first three questions with *yes* or *no*.
-
-   - Question 1: did the first run, without your rules, write its new
-     tests with the test kit?
-   - Question 2: did the first run answer bad input with 400?
-   - Question 3: did the first run change only the files the task needs?
-   - Question 4: did the second run, with your rules, break a decision?
-     Write *1*, *2* or *3* for the decision, or *none*.
-
-2. Start `claude` and type `/verify-exercise 2`. This course command
-   reads `session2-before.diff` and `session2-after.diff`. Before the
-   command compares the two diffs, it asks you question 4, so type your
-   answer to that question.
-3. Read the table in the report, which gives each decision a result for
-   the first run and for the second run: *followed*, *broken* or *not
-   tested*. *Not tested* means that the run wrote no code that could break
-   the decision. Now write *confirmed* or *wrong* next to each of your
-   four answers: a *yes* is confirmed by *followed*, and your answer to
-   question 4 goes with the three results of the second run. Leave an
-   answer unmarked when the result is *not tested*.
-4. Check one result in the diff yourself, because at work no course
-   command reads a diff for you. Next to each result, the report quotes
-   the line of the diff that decided the result. Open
-   `session2-after.diff` in your editor and search for one of the lines
-   that the report quotes for the second run.
-
-**Done when**: you compared each of your four answers with the report,
-and you found one line that the report quotes in `session2-after.diff`.
+1. Start `claude` and run `/verify-exercise 2`. It asks one thing first:
+   which decision do you think the second run still broke? Answer from
+   what you saw in the chat. *None* is a fair answer.
+2. The report gives each decision a result per run: *followed*, *broken*
+   or *not tested*. *Not tested* means that the run wrote nothing that
+   could break the decision. Compare the first run in the report with
+   what you found yourself in task 1. Where the two differ, the report
+   quotes the line from the diff. Who is right?
+3. Now look at decision 2 in the second run. Under *What the rules
+   changed*, the report says which sentence of your rule did the work
+   and what your rule left open. Do you agree? Change
+   `.claude/rules/handlers.md` if you would write it differently now.
 
 ## Closing round
 
-Claude follows your team's way of working only when that way of working
-is in Claude's context. A choice that matters for one task goes in the
-prompt, and a decision that holds for every task goes in a file that
-Claude loads by itself, such as a rule file or `CLAUDE.md`. To know whether Claude
-followed a decision, you read the diff, because passing tests say nothing
-about your team's decisions.
-
-The trainer leads this round with questions for the whole group, so you
-prepare nothing.
+Claude follows your team's way of working only when it is in Claude's
+context: in the prompt for one task, or in a file that Claude loads by
+itself for every task. Passing tests do not tell you whether a decision
+was followed. The diff does.

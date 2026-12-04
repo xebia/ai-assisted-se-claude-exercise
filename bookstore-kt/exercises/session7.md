@@ -1,7 +1,7 @@
 # Exercise 7: An Agent Team Builds Your Frontend
 
 **Session**: 7 — Agentic Workflows\
-**Duration**: 43 minutes, plus a 5-minute closing round\
+**Duration**: 45 minutes, plus a 5-minute closing round\
 **Project**: `web`, the frontend you specified in Exercise 6.
 
 ## Goal
@@ -251,13 +251,27 @@ browser, because the reviewer read only the code.
    press the **Tab** key a few times: can you reach every link and
    button with the keyboard? A check that fails is also a result, and
    you do not need to fix the page.
-4. **Run the check.** The course command `/verify-exercise 7` checks
+4. **Check three pages that the spec may have left open.** In Exercise 6
+   you looked in the spec for an answer to three questions, and where
+   the spec gave no answer, a builder has now decided for you. Look in
+   the browser at what the builders decided:
+
+   - Go to page 2 of the book list. Do you see other books than on
+     page 1?
+   - Go on until you are past the last page. What does a page without
+     books show?
+   - Open a book that does not exist, for example by changing the id in
+     the address bar to 999999. Do you see a sentence that was written
+     for a visitor, or the raw error text of the backend?
+
+   You do not need to fix what you find.
+5. **Run the check.** The course command `/verify-exercise 7` checks
    your team prompt and the code that the team wrote. Type the command
    to the lead, paste your team prompt when the command asks for the
    prompt, and read the report. The report names what to add the next
    time you write a team prompt, so you do not need to fix the code or
    run the team again.
-5. **Commit the team's work.** The subagents in task 4 start from your
+6. **Commit the team's work.** The subagents in task 4 start from your
    last commit, so the frontend must be committed first. Type this to
    the lead:
 
@@ -266,8 +280,9 @@ browser, because the reviewer read only the code.
    ```
 
 **Done when**: you can name one finding that the reviewer sent to a
-builder, you checked the two house rules in the browser,
-`/verify-exercise 7` gave its report, and the lead has committed.
+builder, you checked the two house rules and the three pages in the
+browser, `/verify-exercise 7` gave its report, and the lead has
+committed.
 
 ### 4. Letting three subagents design a new look, each in its own worktree
 
