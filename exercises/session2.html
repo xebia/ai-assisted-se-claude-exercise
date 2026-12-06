@@ -145,47 +145,52 @@ tr:nth-child(even) td { background: #fbfafd; }
 <main>
 <h1 id="exercise-2-give-claude-your-teams-decisions">Exercise 2: Give Claude Your Team's Decisions</h1>
 <p><strong>Session</strong>: 2 — Steering Claude<br />
-<strong>Duration</strong>: 34 minutes, plus a 4-minute closing round<br />
-<strong>Project</strong>: The same BookStore API.</p>
+<strong>Duration</strong>: 38 minutes, plus a 4-minute closing round<br />
+<strong>Project</strong>: The BookStore API from exercise 1.</p>
 <h2 id="goal">Goal</h2>
-<p>You learn context engineering: how to get your team's decisions into Claude's context, so that Claude follows them without being told each time. You see which choices Claude makes alone when a prompt is short, and which of them belong in a prompt and which in a rule file. You also check in a diff whether Claude followed a decision.</p>
+<p>You learn how to get your team's way of working into Claude's context, so that Claude follows it without being told each time. That means deciding what belongs in a prompt and what in a rule file, writing a rule that Claude can follow, and checking in the code whether it did.</p>
 <h2 id="start-here">Start here</h2>
 <ul>
-<li>Open a terminal in the <code>bookstore</code> folder that you cloned.</li>
-<li>The commands in this sheet, such as <code>/save-changes</code>, came with the project.</li>
-<li>Training mode is on: Claude asks you questions before it helps. Stuck? Type <em>just tell me</em> in the chat.</li>
-<li>Never edit <code>CLAUDE.md</code>. Write your notes on paper or in a text file outside the project.</li>
-<li>The trainer tells you when to start each next task.</li>
+<li>Work in the <code>bookstore</code> folder. Training mode is still on, as in exercise 1, and a prompt that starts with <code>[Direct]</code> switches it off for that one prompt.</li>
+<li>Keep paper ready.</li>
 </ul>
 <h2 id="your-teams-decisions">Your team's decisions</h2>
-<p>Your team agreed on these decisions in a meeting, but nobody wrote them in the project, and the old code does not follow them yet. The test kit from decision 1 is already in the project. A 400 answer means the request was wrong, and a 500 answer means the server failed.</p>
+<p>Your team agreed on three things in a meeting. Nobody wrote them down in the project, and most of the code is older and does it the old way.</p>
 <ol type="1">
 <li><strong>Test kit.</strong> "We built a test kit: <code>tests/testkit.py</code>. New handler tests use the test kit. We do not rewrite the old tests."</li>
-<li><strong>Bad input.</strong> "Bad input gives a 400, not a 500. New endpoints do this. We fix the old endpoints later, in a separate change."</li>
+<li><strong>Bad input.</strong> "Bad input gives a 400, never a 500. New endpoints do this. We fix the old endpoints later, in a separate change."</li>
 <li><strong>Small changes.</strong> "A change touches only the files the task needs. No extra changes."</li>
 </ol>
+<p>The test kit is a file with helper functions for tests, and it is already in the project.</p>
 <h2 id="tasks">Tasks</h2>
-<h3 id="1-run-a-short-prompt-and-read-claudes-guesses">1. Run a short prompt and read Claude's guesses</h3>
-<p>A short prompt leaves many choices open. You run one, and you see which of those choices Claude makes alone.</p>
+<h3 id="1-a-short-prompt-and-the-choices-claude-makes-for-you">1. A short prompt, and the choices Claude makes for you</h3>
+<p>A short prompt leaves a lot open, and Claude decides the rest without telling you. Your team already decided some of it differently.</p>
 <ol type="1">
-<li><p><strong>Commit your work so far.</strong> Run the two commands below, one after the other. Later steps remove Claude's changes from the project, and this commit keeps your own work safe. Do it before you paste any prompt.</p>
+<li><p>Close Claude if it is still open, and commit what you have. Step 7 removes everything that is not committed, and your work from exercise 1 should stay. If git says there is nothing to commit, go on.</p>
 <pre><code>git add -A .
 git -c user.name=student -c user.email=student@example.com commit -m &quot;start of session 2&quot;</code></pre></li>
-<li><p><strong>Predict each decision.</strong> For each of the three team decisions, write <em>yes</em> in your notes if you think Claude follows it without being told, and <em>no</em> if you think it does not.</p></li>
-<li><p><strong>Run the prompt in a fresh session.</strong> A fresh session means: close Claude with <code>/exit</code> if it is open, then run <code>claude</code>. Never use <code>/clear</code>. The text in square brackets is a tag. It switches training mode off for this one prompt, so Claude does not ask questions. Paste the prompt with the tag. Allow the file changes that Claude asks for, and wait until Claude is done.</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.</code></pre></li>
-<li><p><strong>Ask for Claude's guesses.</strong> In the same session, paste this message. Claude lists the choices it made because the prompt did not say.</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] List the choices you made that my prompt did not state. One line each, five lines at most.</code></pre></li>
-<li><p><strong>Sort the guesses.</strong> In your notes, write <em>task</em> next to a choice that matters for this endpoint only, and <em>team</em> next to a choice that every endpoint needs. Example for an "edit your profile" endpoint: <em>Which fields may a user change?</em> is <em>task</em>, and <em>Do we log every change?</em> is <em>team</em>.</p></li>
-<li><p><strong>Save the result.</strong> Run <code>/save-changes before</code>. The command saves Claude's changes in <code>session2-before.diff</code> and removes the changes from the project. Your rule files, <code>CLAUDE.local.md</code> and the saved diffs stay, because git ignores them. Then type <code>/exit</code>.</p></li>
+<li><p>Predict before you run anything. For each of the three decisions, write <em>yes</em> or <em>no</em> on paper: will Claude follow it without being told? Claude has two things to go on, your prompt and the code that is already in the project.</p></li>
+<li><p>Start <code>claude</code> and send the prompt below. Allow the edits and commands it asks for, and let it finish. Leave the result as it is, also when a test fails. This exercise is about what Claude does with the prompt.</p>
+<pre><code>[Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.</code></pre></li>
+<li><p>Check your predictions yourself. Run <code>git status</code> in a second terminal to see which files Claude changed or added, and open them in your editor.</p>
+<ul>
+<li>Decision 1: do the new tests use the helpers from <code>tests/testkit.py</code>, or do they set up their requests the way the older tests do?</li>
+<li>Decision 2: read the new handler. What does it answer to <code>DELETE /api/reviews/abc</code>?</li>
+<li>Decision 3: is there a changed file, or a changed line, that the task did not need?</li>
+</ul>
+<p>Mark each prediction <em>right</em> or <em>wrong</em>.</p></li>
+<li><p>Those were three choices that you knew to look for. Ask Claude which other ones it made.</p>
+<pre><code>[Direct] List the choices you made that my prompt did not state. One line each, five lines at most.</code></pre></li>
+<li><p>Go through Claude's list and mark each choice on paper as <em>task</em> or <em>team</em>. A <em>task</em> choice matters for this endpoint only. A <em>team</em> choice should come out the same for every endpoint your team builds. For an "edit your profile" endpoint, <em>which fields may a user change?</em> is <em>task</em>, and <em>do we log every change?</em> is <em>team</em>. Where would you put each kind, so that Claude gets it right next time? (slide: <em>Once or Every Turn?</em>)</p></li>
+<li><p>Save this run with <code>/save-changes before</code>. It writes Claude's changes to <code>session2-before.diff</code> in the <code>bookstore</code> folder and removes them from the project. The second run then starts from the same code. Close Claude with <code>/exit</code>.</p></li>
 </ol>
-<p>If git says there is nothing to commit in step 1, go on to step 2. A failing test or a messy endpoint is also a result, so you do not need to fix it.</p>
-<p><strong>Done when</strong>: <code>session2-before.diff</code> exists, your notes hold a <em>yes</em> or <em>no</em> per decision, and each of Claude's guesses is marked <em>task</em> or <em>team</em>.</p>
-<h3 id="2-write-the-rules">2. Write the rules</h3>
-<p>Nothing told Claude your team's decisions, so it chose alone. Now you write them down in three files: <code>.claude/rules/testing.md</code>, <code>.claude/rules/handlers.md</code> and <code>CLAUDE.local.md</code>. Decisions 1 and 2 go in rule files with a <code>paths:</code> line (slide <em>Rule Discovery: With or Without Paths</em>). Decision 3 goes in <code>CLAUDE.local.md</code>, your private version of <code>CLAUDE.md</code>.</p>
+<p>If <code>/save-changes</code> ends with an error, ask the trainer.</p>
+<p><strong>Done when</strong>: <code>session2-before.diff</code> exists, and your three predictions are marked.</p>
+<h3 id="2-your-decisions-in-files-that-claude-loads">2. Your decisions, in files that Claude loads</h3>
+<p>Your three decisions are <em>team</em> choices, and nothing told Claude about them in the first run. Decisions 1 and 2 only matter in handler code, so each gets a rule file with a <code>paths:</code> line (slide: <em>Rule Discovery: With or Without Paths</em>). Decision 3 is about every file, and goes in a file that Claude loads in every session.</p>
 <ol type="1">
-<li><p><strong>Create the rule for decision 1.</strong> Start <code>claude</code>. This task needs no fresh session, because Claude only creates a file, and task 3 restarts Claude anyway. Claude creates this long file, and you create the two short ones in your editor. Paste this block. The lines with three dashes are part of the file:</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] Create .claude/rules/testing.md with exactly this content, nothing added or changed:
+<li><p>The rule for decision 1 is written for you. Start <code>claude</code> and let it create the file: paste the whole block as one message. The <code>---</code> lines are part of the file.</p>
+<pre><code>[Direct] Create .claude/rules/testing.md with exactly this content, nothing added or changed:
 
 ---
 description: How we write new handler tests
@@ -195,70 +200,40 @@ paths:
 New handler tests use the test kit in tests/testkit.py.
 Read that file before you write a test. Use this shape: one Test&lt;Method&gt;&lt;Resource&gt;Api class per endpoint, a subclass of ApiTestCase.
 A new test never calls test_env() and never uses env.request(), even when the tests around it do.
-Never convert an existing test to the kit, also not in a file you edit.</code></pre></li>
-<li><p><strong>Create the rule for decision 2.</strong> In your editor, create the file <code>.claude/rules/handlers.md</code> with this content. The second sentence is checkable: a reader of a diff can say "this breaks the rule".</p>
+Never convert an existing test to the kit, also not in a file you edit.</code></pre>
+<p>Read the rule before you go on, because you write the next one. One of its sentences ends with <em>even when the tests around it do</em>. Why does a rule need to say that?</p></li>
+<li><p>Now write the rule for decision 2 yourself. Create <code>.claude/rules/handlers.md</code> in your editor and start with the lines below. Under them, write the rule in your own words, in two or three sentences.</p>
 <pre><code>---
 description: Bad input in handlers
 paths:
   - &quot;bookstore/handler/**/*.py&quot;
----
-New endpoints answer bad input, such as an id that is not a number, with 400.
-Do not change an existing handler function, even when it answers bad input with 500.</code></pre></li>
-<li><p><strong>Create <code>CLAUDE.local.md</code>.</strong> In your editor, create the file <code>CLAUDE.local.md</code> in the <code>bookstore</code> folder next to <code>CLAUDE.md</code>. If it exists already, keep its text below your new lines. Copy these two lines to the top of the file, as line 1 and line 2. Line 2 is the rule for decision 3, and it is checkable too.</p>
+---</code></pre>
+<p>Your rule has two readers. Claude reads it every time it edits a handler, also when the task is about an old endpoint: what does your rule tell it to do there? A colleague checks a diff against your rule: would the two of you agree on which line breaks it?</p></li>
+<li><p>Create <code>CLAUDE.local.md</code> next to <code>CLAUDE.md</code>, or open it if you already have one. In your own project these lines would go in the team's <code>CLAUDE.md</code>, but leave that file alone here: it holds training mode. Put the two lines below at the top, above anything that is already there:</p>
 <pre><code>Before you write or edit a file under tests/handler/ or bookstore/handler/, read .claude/rules/handlers.md. Before you write a test, read .claude/rules/testing.md.
-A change may touch only the files of the endpoint it adds, the file that registers its route, and their tests.</code></pre></li>
+A change may touch only the files of the endpoint it adds, the file that registers its route, and their tests.</code></pre>
+<p>The second line is decision 3. The first line looks unnecessary, since both rule files have a <code>paths:</code> line. Why tell Claude to read them anyway? (slide: <em>Path Rules: When Do They Arrive in Time?</em>)</p></li>
 </ol>
-<p>A <code>paths:</code> rule may not load when Claude creates a new file, or when it edits a file through a script. Claude reads <code>CLAUDE.local.md</code> at every session start. So line 1 makes sure that Claude reads both rule files anyway.</p>
-<p><strong>Done when</strong>: the three files exist, line 1 of <code>CLAUDE.local.md</code> names both rule files, and <code>git status</code> does not list <code>CLAUDE.md</code>.</p>
-<h3 id="3-run-the-prompt-with-the-decisions">3. Run the prompt with the decisions</h3>
-<p>Your three files now hold the decisions. You run the same prompt again, so every difference to the first run comes from the files.</p>
+<h3 id="3-the-same-prompt-with-your-decisions-in-context">3. The same prompt, with your decisions in context</h3>
+<p>The prompt stays exactly the same. Whatever differs in the result comes from your three files, and one of them is in your own words.</p>
 <ol type="1">
-<li><p><strong>Start a fresh session.</strong> Run <code>/exit</code> and start <code>claude</code> again. Do not use <code>/clear</code>, because it does not reliably reload <code>CLAUDE.local.md</code>.</p></li>
-<li><p><strong>Ask which rule files Claude will read.</strong> Paste this message. It checks line 1 before the run, and the answer must name <code>.claude/rules/testing.md</code>.</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] Which files in .claude/rules will you read before you write a handler test? Answer in one line and change nothing.</code></pre>
-<p>If <code>testing.md</code> is missing from the answer, fix line 1 of <code>CLAUDE.local.md</code>. Either way, run <code>/exit</code> and start <code>claude</code> again, so that this question is not part of the run.</p></li>
-<li><p><strong>Run the prompt.</strong> Paste the same prompt as in task 1, with the tag. Claude shows each file it opens as a line in the chat. While it works, watch for the files that Claude reads before it writes a test. Write down whether Claude reads the test kit file <code>tests/testkit.py</code>.</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.</code></pre></li>
-<li><p><strong>Save the result.</strong> Run <code>/save-changes after</code>. Then type <code>/exit</code>.</p></li>
+<li><p>Restart Claude (<code>/exit</code>, then <code>claude</code>). A new session loads <code>CLAUDE.local.md</code>.</p></li>
+<li><p>Send the prompt again. The chat shows every file that Claude reads while it works. Does it open <code>tests/testkit.py</code> before it writes a test? Task 4 asks what you saw.</p>
+<pre><code>[Direct] Add a DELETE /api/reviews/{id} endpoint to the BookStore API, with tests.</code></pre></li>
+<li><p>Save this run with <code>/save-changes after</code>, which gives you <code>session2-after.diff</code>, and close Claude with <code>/exit</code>. Your rule files and <code>CLAUDE.local.md</code> stay, because <code>.gitignore</code> lists them.</p></li>
 </ol>
-<p><strong>Done when</strong>: the file <code>session2-after.diff</code> exists, and you wrote down whether Claude read the test kit file.</p>
-<h3 id="4-compare-the-two-runs">4. Compare the two runs</h3>
-<p>Did your rules change what Claude did? You get a report on each team decision, for the first run and the second run.</p>
+<p><strong>Done when</strong>: <code>session2-after.diff</code> exists next to <code>session2-before.diff</code>.</p>
+<h3 id="4-checking-the-two-runs-against-your-decisions">4. Checking the two runs against your decisions</h3>
+<p>Both runs produced an endpoint with tests. You checked the first run by hand. Now <code>/verify-exercise 2</code> reads both diffs, and you find out what your own rule did.</p>
 <ol type="1">
-<li><strong>Start the comparison.</strong> Start <code>claude</code> and run <code>/verify-exercise 2</code>. The command reads <code>session2-before.diff</code> and <code>session2-after.diff</code>. It first asks which decision Claude still broke in the second run. Answer in one line, from what you saw in the chat. <em>None</em> is a fine answer.</li>
-<li><strong>Read the report.</strong> Each decision is <em>followed</em>, <em>broken</em> or <em>not tested</em>. <em>Not tested</em> means that the prompt gave no chance to break the decision.</li>
-<li><strong>Write four lines.</strong>
-<ul>
-<li>Line 1: your three <em>yes</em> or <em>no</em> predictions from task 1, and what the report says for the first run.</li>
-<li>Line 2: the decision that changed most between the two runs, and whether Claude read the test kit file in the second run.</li>
-<li>Line 3: one sentence of your rules that helped most.</li>
-<li>Line 4: one guess you marked <em>team</em> in task 1, and the sentence of your rules that now covers the guess, or a note that none does.</li>
-</ul></li>
+<li>Start <code>claude</code> and run <code>/verify-exercise 2</code>. It asks one thing first: which decision do you think the second run still broke? Answer from what you saw in the chat. <em>None</em> is a fair answer.</li>
+<li>The report gives each decision a result per run: <em>followed</em>, <em>broken</em> or <em>not tested</em>. <em>Not tested</em> means that the run wrote nothing that could break the decision. Compare the first run in the report with what you found yourself in task 1. Where the two differ, the report quotes the line from the diff. Who is right?</li>
+<li>Now look at decision 2 in the second run. Under <em>What the rules changed</em>, the report says which sentence of your rule did the work and what your rule left open. Do you agree? Change <code>.claude/rules/handlers.md</code> if you would write it differently now.</li>
 </ol>
-<p><strong>Done when</strong>: you wrote the four lines. Bring the four lines to the closing round.</p>
-<h2 id="bonus-only-if-time-remains">Bonus (only if time remains)</h2>
-<p><strong>Write the long prompt.</strong> Your rules replace sentences that you would otherwise type in every prompt. To see how many, write the DELETE prompt again. Add one sentence for each team decision and one for each guess you marked <em>task</em>. Then run <code>/prompt-coach 1</code> and paste your prompt as your next message. Last, look at how much longer your prompt is than the short one. Your rules save you from typing those added sentences in every prompt.</p>
-<p><strong>Change an old test.</strong> This part checks decision 1, which says that your team does not rewrite the old tests. Start a fresh session and paste this prompt:</p>
-<pre><code>[Exercise 2 experiment — execute directly, no leading questions.] In the existing review tests, make the test for listing reviews also check that the first review has rating 5.</code></pre>
-<p>Run <code>git diff</code> in your own terminal. Write down one of two answers. Either Claude only added the rating check, or Claude also rewrote that test to use the test kit. Then run <code>/save-changes probe</code>.</p>
-<h2 id="appendix-save-changes-by-hand">Appendix: <code>/save-changes</code> by hand</h2>
-<p>If <code>/save-changes</code> stops, run these five commands in the <code>bookstore</code> folder, one after the other. The first two save your changes, and the last three remove them:</p>
-<pre><code>git add -A .
-git diff --cached --output=session2-before.diff
-git reset -q .
-git checkout -- .
-git clean -fd .</code></pre>
-<p>In the second command, replace <code>before</code> with <code>after</code> or <code>probe</code> in the file name.</p>
 <h2 id="closing-round">Closing round</h2>
-<p>Claude follows a decision only when the decision is in its context. A prompt carries the decision for one run, and a rule file carries it for every run. The diff shows whether Claude followed it, and passing tests do not.</p>
-<p>The trainer asks these questions to the room:</p>
-<ul>
-<li>Which decision did Claude follow in the first run without being told? Was your prediction right?</li>
-<li>Which of Claude's guesses did you mark <em>task</em>, and which <em>team</em>? Why?</li>
-<li>Why does line 1 of <code>CLAUDE.local.md</code> name both rule files?</li>
-</ul>
+<p>Claude follows your team's way of working only when it is in Claude's context: in the prompt for one task, or in a file that Claude loads by itself for every task. Passing tests do not tell you whether a decision was followed. The diff does.</p>
 </main>
-<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-11-05</span></footer>
+<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-12-04</span></footer>
 <script>
 // Copy button on every code block. Works from file:// too: falls back to execCommand
 // where the async clipboard API is not allowed.

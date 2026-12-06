@@ -145,149 +145,96 @@ tr:nth-child(even) td { background: #fbfafd; }
 <main>
 <h1 id="exercise-5-claude-without-you-watching">Exercise 5: Claude Without You Watching</h1>
 <p><strong>Session</strong>: 5 — Headless &amp; Automation<br />
-<strong>Duration</strong>: 30 minutes, plus a 4-minute closing round<br />
-<strong>Project</strong>: The same BookStore API, and the <code>headless</code> folder in it.</p>
+<strong>Duration</strong>: 34 minutes, plus a 4-minute closing round<br />
+<strong>Project</strong>: The same BookStore API, and the <code>headless</code> folder inside the project.</p>
 <h2 id="goal">Goal</h2>
-<p>You learn how to run Claude in headless mode, without a chat, and how far you can trust the result. In a chat you steer, approve and read. In a headless run you decide all three before the run starts. You apply this to a quality gate and an event-triggered fix.</p>
+<p>You learn how to run Claude without a chat, in a script or a pipeline, and how far you can trust the result. Nobody is there to steer, so you decide before the run starts what Claude may load, what it may do and what its answer looks like. You also see at which point a person still has to check the work.</p>
 <h2 id="start-here">Start here</h2>
 <ul>
-<li>Open a terminal in the <code>bookstore</code> folder you cloned. Run every command there.</li>
-<li>Run <code>uv --version</code>. uv runs the scripts in <code>headless</code>. No version? Ask the trainer.</li>
-<li>Training mode is on: <code>CLAUDE.md</code> makes Claude ask you a question first. Never edit <code>CLAUDE.md</code>. To get a direct answer in a chat, type <em>just tell me</em>.</li>
-<li>Write notes on paper or in a file outside the project.</li>
-<li>The trainer tells you when to start each task.</li>
+<li>Open a terminal in the <code>bookstore</code> folder. Every command of this exercise goes there, and you open a Claude chat only in the last step.</li>
+<li>Open the <code>bookstore</code> folder in your editor too. You change two small Python scripts by hand, and you do not need to know Python for it.</li>
+<li>Run <code>uv --version</code>. uv runs the two scripts, so ask the trainer if you see no version number.</li>
+<li>Keep paper ready for four short predictions.</li>
 </ul>
 <h2 id="tasks">Tasks</h2>
-<h3 id="1-one-prompt-two-runs">1. One prompt, two runs</h3>
-<p>This task gives you two answers to one question. You write down why they differ.</p>
+<h3 id="1-what-a-headless-run-loads-with-and-without---safe-mode">1. What a headless run loads, with and without <code>--safe-mode</code></h3>
+<p>A headless run shows you only its answer. To find out what it loaded, you ask Claude: once in a plain run, and once with <code>--safe-mode</code>.</p>
 <ol type="1">
-<li><p><strong>Predict.</strong> The first run starts in the <code>bookstore</code> folder, like a chat does. The second run adds <code>--safe-mode</code>. Write one line: what will the second run not list?</p></li>
-<li><p><strong>Run it in the project.</strong></p>
-<pre><code>claude -p &quot;List your skills, MCP tools and rules.&quot; --output-format json</code></pre>
-<p>The answer is JSON. Read the <code>result</code> field. Write down <code>total_cost_usd</code>.</p></li>
-<li><p><strong>Run it again with <code>--safe-mode</code>.</strong></p>
+<li><p>Start a headless run with the command below. The output is one long line of JSON, and Claude's answer is in the <code>result</code> field.</p>
+<pre><code>claude -p &quot;List your skills, MCP tools and rules.&quot; --output-format json</code></pre></li>
+<li><p>The second run is the same command with <code>--safe-mode</code> added. Before you run it, write down which things from the first answer will be missing.</p></li>
+<li><p>Now run it, and compare the two <code>result</code> fields.</p>
 <pre><code>claude --safe-mode -p &quot;List your skills, MCP tools and rules.&quot; --output-format json</code></pre>
-<p>Read <code>result</code> and <code>total_cost_usd</code> again. Compare both with step 2.</p></li>
+<p>The first command named no skill, no MCP server and no rule file. Where did that run get them from? (slide: <em>Steer: Choose What Claude Loads Before the Run</em>)</p></li>
 </ol>
-<p>Why: without <code>--safe-mode</code>, a headless run loads everything in the folder: <code>CLAUDE.md</code>, the course skills, the MCP server from session 4, and the hooks from session 3. With <code>--safe-mode</code>, it loads nothing from the folder. It loads only what you name on the command line, and here that is nothing.</p>
-<p><strong>Done when</strong>: your notes say in one sentence what the second run did not list, and give the cost of both runs.</p>
-<h3 id="2-the-review-gate">2. The review gate</h3>
-<p>The gate is the script <code>headless/gate.py</code>. It sends your newest commit to Claude, and stops on any verdict but <code>pass</code>. It is the quality gate from the slides.</p>
+<h3 id="2-a-review-gate-that-a-script-can-act-on">2. A review gate that a script can act on</h3>
+<p>The answer in task 1 was text for a person, and a script cannot check it. The review gate is the quality gate from the slides, written as the script <code>headless/gate.py</code>. It sends your newest commit and the team rules to Claude, and fails on every verdict other than <code>pass</code>. Two parts of it are still empty.</p>
 <ol type="1">
-<li><p><strong>Write the answer shape.</strong> In <code>headless/gate.py</code>, replace <code># (I write this)</code> under <code>SCHEMA</code> with the lines below, inside the braces. Then write down which line allows only two verdicts, and which line makes both fields required.</p>
+<li><p>Give Claude's answer a fixed form. Open <code>headless/gate.py</code> in your editor and replace the <code># TODO</code> line under <code>SCHEMA = {</code> with the lines below. The indentation does not matter here.</p>
 <pre class="python"><code>&quot;type&quot;: &quot;object&quot;,
 &quot;required&quot;: [&quot;verdict&quot;, &quot;findings&quot;],
 &quot;properties&quot;: {
     &quot;verdict&quot;: {&quot;enum&quot;: [&quot;pass&quot;, &quot;block&quot;]},
     &quot;findings&quot;: {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;string&quot;}},
-},</code></pre></li>
-<li><p><strong>Add the team rules.</strong> Read <code>headless/team-rules.md</code>. In <code>gate.py</code>, replace <code># (I write this)</code> under <code>RULES</code> with two strings. The first is the flag that adds a file to Claude's instructions (slide <em>Quality Gate · Example: A Review Before Every Push</em>). The shape is <code>"&lt;the flag&gt;", "headless/team-rules.md",</code>.</p></li>
-<li><p><strong>Commit your gate.</strong></p>
+},</code></pre>
+<p>Look at the <code>enum</code> line. What could Claude answer without it, and what would the gate then do with a change that is fine?</p></li>
+<li><p>Give Claude the team rules. Read the two rules in <code>headless/team-rules.md</code> first. Then replace the <code># TODO</code> line under <code>RULES = [</code> with two strings in the form <code>"&lt;the flag&gt;", "headless/team-rules.md",</code>. Which flag gives Claude the rules from a file that you name? You saw it on the slide <em>Quality Gate · Example: A Review Before Every Push</em>. The gate runs with <code>--safe-mode</code>, so without this flag Claude knows no team rules at all.</p></li>
+<li><p>Commit the gate before you test it. It reviews only your newest commit, and your edit of <code>gate.py</code> should not be in the change that you test.</p>
 <pre><code>git add -A .
 git commit -m &quot;Add the review gate&quot;</code></pre></li>
-<li><p><strong>Run the gate on a clean change.</strong> Add the line <code>Gate test.</code> at the end of <code>README.md</code>. Then:</p>
+<li><p>Now test the gate on a change that breaks no team rule. Add the line <code>Gate test.</code> at the end of <code>README.md</code>, save the file, and run the two commands below.</p>
 <pre><code>git commit -am &quot;Gate test&quot;
-uv run headless/gate.py</code></pre></li>
-<li><p><strong>Predict.</strong> Rule 1 says: a new endpoint answers an id that is not a number with 400. The next step adds an endpoint that answers with 500. Will the gate block it? Write <em>yes</em> or <em>no</em>.</p></li>
-<li><p><strong>Let Claude break rule 1.</strong> <code>--safe-mode</code> keeps your rule files from session 2 (in <code>.claude/rules/</code>) out. Those rules would make Claude answer 400. <code>acceptEdits</code> lets Claude edit files without asking.</p>
+uv run headless/gate.py</code></pre>
+<p>If the script stops with a message and no verdict, the message names a part of <code>gate.py</code>. Compare that part with step 1 or step 2 and repair it. Then commit the repair with the command below, and repeat this step with a second <code>Gate test.</code> line.</p>
+<pre><code>git commit -am &quot;Repair the gate&quot;</code></pre></li>
+</ol>
+<p><strong>Done when</strong>: the gate printed <code>Verdict: pass</code> for a commit that changes only <code>README.md</code>.</p>
+<h3 id="3-the-gate-on-a-commit-that-breaks-a-team-rule">3. The gate on a commit that breaks a team rule</h3>
+<p>A <code>pass</code> for a harmless change does not show yet that the gate finds anything. So Claude now writes an endpoint that breaks rule 1 of the team rules: a new endpoint must answer with 400 when the id in the request is not a number.</p>
+<ol type="1">
+<li><p>Let a headless run write the endpoint <code>GET /api/reviews/{id}</code> with the command below. The task for Claude is in <code>headless/break.txt</code>, and you do not need to read that file. This run also gets <code>--safe-mode</code>. With your rule files from session 2 loaded, what would Claude do about a bad id in a new endpoint?</p>
 <pre><code>claude --safe-mode -p &quot;Do the task in headless/break.txt&quot; --permission-mode acceptEdits</code></pre></li>
-<li><p><strong>Check the diff.</strong> Run <code>git diff</code>. Note what the new endpoint answers for an id that is not a number.</p></li>
-<li><p><strong>Commit, and run the gate twice.</strong> Note if both runs give the same verdict and findings. They can differ: the verdict is Claude's judgment.</p>
+<li><p>Before you commit, write down your prediction for two questions.</p>
+<ul>
+<li>Question 1: will the gate block the commit with the new endpoint?</li>
+<li>Question 2: when the gate runs twice on that one commit, will the two runs give the same verdict and the same findings?</li>
+</ul></li>
+<li><p>Now commit the endpoint and run the gate twice. Write the verdict of each run next to your predictions.</p>
 <pre><code>git add -A .
 git commit -m &quot;Add GET /api/reviews/{id}&quot;
 uv run headless/gate.py
-uv run headless/gate.py</code></pre></li>
-</ol>
-<p>Why: Claude only gives a verdict. The script decides what happens, and a missing verdict counts as <code>block</code>.</p>
-<p><strong>Done when</strong>: the README change got <code>Verdict: pass</code>. The endpoint got <code>Verdict: block</code> with a finding on rule 1, or <code>pass</code> if Claude wrote 400.</p>
-<h3 id="3-the-fix-run">3. The fix run</h3>
-<p>The gate blocked a commit. A second headless run can fix it, but a person still decides. If the gate passed the endpoint in task 2, skip this task.</p>
-<ol type="1">
-<li><p><strong>Set the permission mode.</strong> Open <code>headless/fix.py</code>. Replace <code>&lt;define-permission-mode&gt;</code> in the line <code>"--permission-mode", "&lt;define-permission-mode&gt;",</code> with the mode this run needs.</p>
-<p>Claude must edit files, and nobody is there to answer a prompt. See the slide <em>Approve: Set the Permissions Before the Run</em>. Write down your mode, and why it differs from the mode in <code>gate.py</code>.</p></li>
-<li><p><strong>Commit the mode.</strong> The script reads the gate's answer for the commit before this one.</p>
-<pre><code>git commit -am &quot;Set the fix permission mode&quot;</code></pre></li>
-<li><p><strong>Predict.</strong> The fix run gets only the gate's verdict and findings. Claude fixes the code, and you commit it. Will the gate say <code>pass</code>? Write <em>yes</em> or <em>no</em>.</p></li>
-<li><p><strong>Run the fix.</strong> The script sends the gate's last answer to Claude. Claude edits the code. It does not commit.</p>
-<pre><code>uv run headless/fix.py</code></pre></li>
-<li><p><strong>Check the fix.</strong> Run <code>git diff</code>. Does it change only what the finding asks for? You decide. If not, undo it with <code>git restore .</code> and run step 4 again.</p></li>
-<li><p><strong>Commit, and run the gate.</strong></p>
-<pre><code>git commit -am &quot;Fix the gate findings&quot;
 uv run headless/gate.py</code></pre>
-<p>If it says <code>block</code> again, read the new finding and do steps 4 to 6 again. <code>fix.py</code> reads the newest gate answer.</p></li>
+<p>A run can also end without a verdict, after an error for example. The script then treats the commit as blocked. Why not as passed? (slide: <em>Read: Give the Script an Answer It Can Check</em>)</p></li>
 </ol>
-<p>Why: the gate only reads, so it cannot break anything. The fix run may edit files, so a person reads the diff before it is committed. This is a small event-triggered run, on your laptop: the gate's finding starts the fix, as a bug report does on the slides.</p>
-<p><strong>Done when</strong>: the gate gave <code>Verdict: pass</code> on your fix commit. Your notes name your permission mode, and say why the fix run may edit files and the gate may not.</p>
-<h3 id="4-closing-check-your-work">4. Closing: check your work</h3>
+<p><strong>Done when</strong>: both verdicts are on your paper. Most often the gate prints <code>Verdict: block</code> with a finding about rule 1. A <code>pass</code> happens too: then either Claude followed rule 1 this time, or the gate missed a broken rule.</p>
+<h3 id="4-a-fix-run-for-what-the-gate-found">4. A fix run for what the gate found</h3>
+<p>Most likely the gate blocked your endpoint commit and told you why, but the code is still wrong. A second headless run can read the gate's findings and fix the code, as the event-triggered run on the slides does with a bug report.</p>
+<p>The fix script reads only the newest gate run. If yours said <code>pass</code>, run the gate once more now. If it says <code>pass</code> again, do only step 5 of this task.</p>
 <ol type="1">
-<li><strong>Start the check.</strong> Close Claude if it is open. Start <code>claude</code> again, and run <code>/verify-exercise 5</code>. This course command came with the project. It reads your gate and the files <code>gate.py</code> and <code>fix.py</code> saved in <code>headless/out/</code>. First it asks what the gate said about your endpoint commit. Answer in one line.</li>
-<li><strong>Read the report.</strong> Write down one line from it.</li>
+<li><p>Open <code>headless/fix.py</code> and replace <code>&lt;define-permission-mode&gt;</code>. Which mode fits a run that has to edit files with nobody there to approve? (slide: <em>Approve: Set the Permissions Before the Run</em>) The gate uses <code>dontAsk</code>, which denies every edit, because a review only reads. Commit the change: <code>fix.py</code> does not start while you have changes that are not committed, so the diff you review later holds only Claude's fix.</p>
+<pre><code>git commit -am &quot;Set the fix permission mode&quot;</code></pre></li>
+<li><p>Run the fix script. It sends the gate's newest verdict and findings to Claude, and Claude edits the code but does not commit.</p>
+<pre><code>uv run headless/fix.py</code></pre></li>
+<li><p>Run <code>git diff</code>. You are the person who decides here: does this fix follow both rules in <code>headless/team-rules.md</code>? If it does not, undo it with <code>git restore .</code> and run the fix script once more.</p></li>
+<li><p>Before you run the gate on the fix, write down your prediction: will the gate say <code>pass</code>? Then commit the fix and run the gate. If it says <code>block</code>, read the new finding and repeat steps 2 to 4 once. After a second <code>block</code> you go on with step 5.</p>
+<pre><code>git add -A .
+git commit -m &quot;Fix the gate findings&quot;
+uv run headless/gate.py</code></pre></li>
+<li><p>Start <code>claude</code> in the <code>bookstore</code> folder and type <code>/verify-exercise 5</code> in the chat. It reads the answers that the gate and the fix script saved in <code>headless/out/</code>. First it asks what the gate said about your endpoint commit, so type the verdicts from your paper in one line.</p></li>
 </ol>
-<p><strong>Done when</strong>: one line from the report is in your notes. Bring it to the closing round.</p>
-<h2 id="bonus-the-gate-before-every-push">Bonus: the gate before every push</h2>
-<p>A git <code>pre-push</code> hook runs the gate before every <code>git push</code>.</p>
-<ol type="1">
-<li><p>Create the file <code>.git/hooks/pre-push</code>, with no extension, with these two lines:</p>
+<p><strong>Done when</strong>: <code>/verify-exercise 5</code> gave its report. If the gate blocked your endpoint commit, the gate also ran on your fix commit.</p>
+<h2 id="bonus-only-if-time-remains">Bonus (only if time remains)</h2>
+<p>A git <code>pre-push</code> hook can run the gate before every <code>git push</code> (slide: <em>Quality Gate · Example: A Review Before Every Push</em>). Create the file <code>.git/hooks/pre-push</code>, without an extension, with these two lines:</p>
 <pre><code>#!/bin/sh
-exec uv run headless/gate.py</code></pre></li>
-<li><p>On macOS or Linux, make it executable. On Windows, Git runs it without this step.</p>
-<pre><code>chmod +x .git/hooks/pre-push</code></pre></li>
-<li><p>Make a repository on your disk to push to, and push. Here <code>--bare</code> is a git option, not the Claude flag.</p>
-<pre><code>git init --bare ../gate-target.git
-git push ../gate-target.git HEAD</code></pre></li>
-</ol>
-<p>The gate checks your last commit. If it says <code>pass</code>, the push goes through. If it says <code>block</code>, the push stops.</p>
-<h2 id="back-at-work">Back at work</h2>
-<p>Pick one check you do by hand before every push. Write it as a rule in the style of <code>headless/team-rules.md</code>, and run the gate on your own repository.</p>
-<h2 id="appendix-the-quality-gate-on-every-pull-request">Appendix: the quality gate on every pull request</h2>
-<p><code>headless/claude-review.yml</code> runs the same gate, <code>headless/gate.py</code>, as a check on every pull request. When the gate says <code>block</code>, the check fails. Copy the workflow file to <code>.github/workflows/</code> in a repository of your own that also holds the <code>headless</code> folder. Run <code>claude setup-token</code>: it prints a token for your Claude subscription. In GitHub, save the token under <em>Settings → Secrets and variables → Actions</em> as <code>CLAUDE_CODE_OAUTH_TOKEN</code>. The slides show this workflow with an API key and <code>--bare</code>. With a subscription token the gate keeps <code>--safe-mode</code>, because <code>--bare</code> does not read that token.</p>
-<h2 id="appendix-who-runs-it-and-who-pays">Appendix: who runs it, and who pays</h2>
-<table>
-<thead>
-<tr>
-<th>Where it runs</th>
-<th>Logs in with</th>
-<th>Who acted</th>
-<th>Who pays</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>claude -p</code> or <code>claude --safe-mode -p</code> on your laptop</td>
-<td>your login</td>
-<td>you</td>
-<td>your plan</td>
-</tr>
-<tr>
-<td><code>claude --bare -p</code> in a script</td>
-<td>an API key</td>
-<td>the API key</td>
-<td>API billing</td>
-</tr>
-<tr>
-<td>A check in GitHub Actions</td>
-<td>a token from <code>claude setup-token</code>, or an API key</td>
-<td>the workflow</td>
-<td>the token owner's plan, or API billing, plus GitHub Actions time</td>
-</tr>
-<tr>
-<td>A cloud scheduled task</td>
-<td>your claude.ai account</td>
-<td>you</td>
-<td>your plan</td>
-</tr>
-</tbody>
-</table>
+exec uv run headless/gate.py</code></pre>
+<p>Then run the three commands below. The first one makes the hook file executable, and you skip it on Windows. The other two push to an empty repository on your own disk, so nothing leaves your laptop. Git stops the push when the gate says <code>block</code>.</p>
+<pre><code>chmod +x .git/hooks/pre-push
+git init --bare ../gate-target.git
+git push ../gate-target.git HEAD</code></pre>
 <h2 id="closing-round">Closing round</h2>
-<p>The trainer asks the room. Have these answers ready:</p>
-<ul>
-<li>Why did the two runs in task 1 answer differently?</li>
-<li>In the gate, what does Claude decide, and what does the script decide?</li>
-<li>Why may the fix run edit files, while the gate may not?</li>
-<li>The gate treats "no verdict" as "block". Why is that the safe choice?</li>
-</ul>
+<p>A headless run has no chat, so you decide before the run what Claude may load, what it may do and what its answer looks like. The verdict is still Claude's judgment and can differ between two runs. So a script decides what a verdict does, and a person reads the diff before a fix is committed.</p>
 </main>
-<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-11-18</span></footer>
+<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-12-04</span></footer>
 <script>
 // Copy button on every code block. Works from file:// too: falls back to execCommand
 // where the async clipboard API is not allowed.
