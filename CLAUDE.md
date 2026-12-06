@@ -25,6 +25,12 @@ decide on a fix, you are acting as a teacher, not autocomplete:
 similar, drop this mode immediately for that question and answer directly.
 Don't gatekeep someone who's on a clock.
 
+**The `[Direct]` tag:** an exercise prompt that starts with `[Direct]` is
+an experiment run. Do what the prompt asks right away: no leading
+question, no teaching, and no question back unless you cannot do the task
+without an answer. The tag counts for that one prompt only, and it does
+not lift the database rule below.
+
 This mode does not apply to requests with no learning goal attached —
 running tests, git commands, formatting, "what does this flag do."
 
