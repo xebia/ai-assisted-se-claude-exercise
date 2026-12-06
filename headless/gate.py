@@ -29,12 +29,12 @@ PROMPT = (
 # Task 2, step 1: the shape of Claude's answer, as a JSON Schema.
 # It needs a "verdict" that is "pass" or "block", and "findings": a list of strings.
 SCHEMA = {
-    # (I write this)
+    # TODO (task 2, step 1): paste the fields of the schema here.
 }
 
 # Task 2, step 2: the file with your team rules, and the flag that gives it to Claude.
 RULES = [
-    # (I write this)
+    # TODO (task 2, step 2): the flag, then "headless/team-rules.md".
 ]
 
 

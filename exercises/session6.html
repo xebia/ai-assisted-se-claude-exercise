@@ -145,136 +145,114 @@ tr:nth-child(even) td { background: #fbfafd; }
 <main>
 <h1 id="exercise-6-spec-driven-development-with-spec-kit">Exercise 6: Spec-Driven Development with Spec Kit</h1>
 <p><strong>Session</strong>: 6 — Real Development Workflows<br />
-<strong>Duration</strong>: 45 minutes<br />
+<strong>Duration</strong>: 40 minutes, plus a 5-minute closing round<br />
 <strong>Project</strong>: <code>web</code>, a new frontend for the BookStore API you already know.</p>
 <h2 id="goal">Goal</h2>
-<p>You learn spec-driven development: you agree with Claude on what to build, before any code exists. You do the first half of the spec-driven loop: you align on the intent, and you approve the files that hold it, a spec, a plan and a task list. You write no application code. Exercise 7 builds what you specify here.</p>
-<p>Spec Kit is a practice tool here: it shows every step of a good spec. It is not a recommendation. Your team's version can be much lighter.</p>
-<h2 id="what-you-specify-a-frontend-for-the-bookstore-api">What you specify: a frontend for the BookStore API</h2>
-<p>The API has no user interface yet. So nothing tells you what an empty list looks like, what a failed request shows, or which fields a book page has. Those are decisions, and a spec is the place to write decisions down.</p>
+<p>You learn to agree with Claude on what to build before any code exists, and to catch the guesses in a spec and a plan while they are still cheap to fix. Spec Kit is the framework you practise with here, because it shows every step; your team's version can be much lighter. Exercise 7 builds what you specify here.</p>
 <h2 id="start-here">Start here</h2>
-<p><strong>Terminal 1</strong>, in the <code>web</code> folder inside <code>bookstore</code>, runs Claude. The <code>..</code> gives Claude your backend's code:</p>
-<pre class="bash"><code>claude --add-dir ..</code></pre>
-<p><strong>Terminal 2</strong>, in the <code>bookstore</code> folder, runs the backend:</p>
-<pre class="bash"><code>go run .</code></pre>
-<p><strong>Terminal 3</strong>, a plain shell in <code>web</code>, for <code>curl</code> and <code>git</code>. Check the backend and Spec Kit there:</p>
+<p>You need three terminals.</p>
+<ul>
+<li><p>Terminal 1: go to the folder <code>web</code> inside <code>bookstore</code> and start Claude. With <code>--add-dir ..</code> it can also read your backend code.</p>
+<pre class="bash"><code>claude --add-dir ..</code></pre></li>
+<li><p>Terminal 2: go to <code>bookstore</code> and start the backend.</p>
+<pre class="bash"><code>go run .</code></pre></li>
+<li><p>Terminal 3: go to <code>web</code>. This one is for <code>git</code> and <code>curl</code>, without Claude. Check the backend and Spec Kit first:</p>
 <pre class="bash"><code>curl http://localhost:8080/api/books
 specify check</code></pre>
-<p>The first prints JSON, the second reports no problems. Do not start the frontend: there is none yet.</p>
-<p>Training mode is off in <code>web</code>: Claude answers directly. Stuck? Type <em>just tell me</em>.</p>
+<p>If <code>specify check</code> reports a problem, do the Spec Kit steps of the course preparation again (<code>bookstore/preparation.html</code>), and restart Claude.</p></li>
+<li><p>Training mode is off in <code>web</code>, so Claude answers directly.</p></li>
+</ul>
 <h2 id="tasks">Tasks</h2>
-<h3 id="1-create-the-spec-and-find-what-it-leaves-open">1. Create the spec and find what it leaves open</h3>
-<p>One Spec Kit command writes the spec for you. You do not create the spec file yourself. The spec says <em>what</em> the frontend does and <em>why</em>. Not how.</p>
+<h3 id="1-from-one-sentence-to-a-spec">1. From one sentence to a spec</h3>
+<p>The BookStore API has no user interface yet. So nobody has decided what a visitor sees when a list is empty, or when a request fails. A spec is where such decisions go.</p>
 <ol type="1">
-<li><p><strong>Start the spec</strong>. In terminal 1, paste this command into Claude, exactly as written:</p>
+<li><p>In terminal 1, paste the command below into Claude, exactly as written. <code>/speckit-specify</code> writes a spec from one sentence of intent.</p>
 <pre class="text"><code>/speckit-specify A web UI for the BookStore API. Users can browse books and open a book to see its details and its author. The API is already running behind `/api`.</code></pre>
-<p>The command creates a folder such as <code>specs/001-browse-books/</code> and writes <code>spec.md</code> in that folder. Spec Kit picks the folder name, so this sheet writes the folder as <code>specs/001-*/</code>. The command takes one to two minutes. Do not wait for it. Claude does not know <code>/speckit-specify</code>? Run the Spec Kit steps in <code>preparation.html</code> again, then restart Claude.</p></li>
-<li><p><strong>Read the constitution while it runs</strong>. Open <code>.specify/memory/constitution.md</code>. The constitution holds the rules that every spec, plan and task must follow. It is written for you. It has six principles on one page. Answer two questions in one written sentence. What does the constitution say about the API contract? Where does it say the contract comes from?</p></li>
-<li><p><strong>Find the gaps</strong>. When the command is done, open <code>specs/001-*/spec.md</code>. Scroll to <strong>Assumptions</strong> at the end. This is where Spec Kit writes what it invented. Nothing has called the API yet, so each assumption is a guess. Now read the <strong>Requirements</strong> section with three questions in mind:</p>
+<p>It takes a minute or two. You get a folder such as <code>specs/001-browse-books/</code> in <code>web</code>, with the file <code>spec.md</code> in it. Spec Kit picks the folder name, so this sheet writes <code>specs/001-*/</code>.</p></li>
+<li><p>When Claude reports that <code>/speckit-specify</code> is finished, open <code>specs/001-*/spec.md</code> and read the section <strong>Assumptions</strong> at the end. It lists what Spec Kit decided by itself. Nobody has checked these against your running backend, so each one is still a guess.</p></li>
+<li><p>Now read the section <strong>Requirements</strong> with three questions in mind:</p>
 <ul>
-<li>How does a visitor reach page 2 of a long list?</li>
+<li>How does a visitor reach page 2 of a long list of books?</li>
 <li>What does the list show when a page has no books?</li>
 <li>What does the page show for a book id that does not exist?</li>
 </ul>
-<p>Write down which of the three the spec answers. Expect one or none.</p></li>
+<p>Does the spec answer each one in a way that you could check in a browser? Point at the line, or conclude that there is none. In exercise 7 agents build this page from the spec. Where the spec is silent, who decides?</p></li>
 </ol>
-<p><strong>Done when</strong>: <code>spec.md</code> exists, you wrote the constitution answer, and you wrote which of the three questions the spec answers.</p>
-<h3 id="2-save-the-spec-then-answer-the-clarify-questions">2. Save the spec, then answer the clarify questions</h3>
-<p>You change <code>specs/001-*/spec.md</code> in place. No new file.</p>
+<h3 id="2-spec-kits-questions-and-your-guesses">2. Spec Kit's questions, and your guesses</h3>
+<p><code>/speckit-clarify</code> asks you about what the spec leaves open, and writes your answers into <code>spec.md</code>. You will not know every answer.</p>
 <ol type="1">
-<li><p><strong>Save the spec first</strong>. In terminal 3:</p>
-<pre class="bash"><code>git add specs</code></pre>
-<p>You do not commit. Later, <code>git diff</code> shows the difference between this saved version and the changed file. Task 3 reads that diff.</p></li>
-<li><p><strong>Run <code>/speckit-clarify</code></strong>. It asks up to five questions about what the spec leaves open, one at a time, and waits for each answer. Answer fast. This is a first draft, not a perfect spec.</p>
-<p>One rule: <strong>if you are guessing, write the word "guess" in your answer.</strong> Your words go into the spec exactly as you type them. So the label stays with the guess. Example answer:</p>
-<blockquote>
-<p>20 books per page (guess, not checked against the API)</p>
-</blockquote>
-<p>Zero questions? Then Spec Kit found nothing open. Go on to task 3.</p></li>
-<li><p><strong>Stop</strong>. Do not read the spec yet. You read it in task 3, while a slow command runs.</p></li>
+<li><p>First mark the current version of the spec, so that you can see later what your answers changed. In terminal 3:</p>
+<pre class="bash"><code>git add specs</code></pre></li>
+<li><p>In terminal 1, type <code>/speckit-clarify</code>. Claude asks up to five questions, one at a time. Most come with a few options, and you can also give your own answer of at most five words.</p></li>
+<li><p>Answer quickly; a first version of the spec is enough. One rule: when you guess, add the word "guess" to your answer, for example <code>B (guess)</code> or <code>20 per page (guess)</code>.</p></li>
 </ol>
-<p>The command does more than list your answers. Every answer is also written into the section where it belongs: Functional Requirements, User Stories, Data Model, Success Criteria or Edge Cases. Where an answer contradicts an old sentence, the old sentence is replaced.</p>
-<p><strong>Done when</strong>: <code>/speckit-clarify</code> is finished, and every answer you guessed contains the word "guess".</p>
-<h3 id="3-create-the-plan-and-review-the-spec-while-it-runs">3. Create the plan, and review the spec while it runs</h3>
-<p>You create five files under <code>specs/001-*/</code>: <code>plan.md</code>, <code>research.md</code>, <code>data-model.md</code>, <code>contracts/</code> and <code>quickstart.md</code>. Together they are the plan. The plan says <em>how</em> the frontend gets built.</p>
+<p>If <code>/speckit-clarify</code> reports that it has no questions, go on with task 3.</p>
+<h3 id="3-what-your-answers-did-to-the-spec">3. What your answers did to the spec</h3>
+<p>Your answers are in the spec now, and not only where you would expect: <code>/speckit-clarify</code> also rewrites the requirements, user stories and edge cases that an answer touches. The next command is slow, which gives you time to look.</p>
 <ol type="1">
-<li><p><strong>Start the plan</strong>. In terminal 1, run <code>/speckit-plan</code>. It runs two to four minutes without you. Do not wait. Do not edit the spec while it runs: the command is reading that file.</p></li>
-<li><p><strong>Read the diff</strong>. In terminal 3:</p>
+<li><p>In terminal 1, type <code>/speckit-plan</code>. It writes the plan, which says how the frontend gets built, as several files in <code>specs/001-*/</code>. That takes a few minutes. Do not edit <code>spec.md</code> in that time, because <code>/speckit-plan</code> is reading it.</p></li>
+<li><p>While it runs, look in terminal 3 at what <code>/speckit-clarify</code> changed:</p>
 <pre class="bash"><code>git diff -- specs</code></pre>
-<p>The <code>## Clarifications</code> section near the top lists the questions you were asked. The rest of the diff shows where your answers went. Look for three things:</p>
-<ul>
-<li><strong>Your guesses.</strong> Find each answer with the word "guess". It now looks like a fact to everyone who reads the spec later, including the agents in Exercise 7.</li>
-<li><strong>Removed lines.</strong> Lines that start with <code>-</code> outside the Clarifications section. An answer contradicted an old sentence, so Spec Kit removed it. You only see this in the diff.</li>
-<li><strong>Answers in a place you did not expect.</strong> One answer can change a user story, add an edge case and change the data model.</li>
-</ul></li>
-<li><p><strong>Write down one thing you disagree with</strong>. Do not fix it yet. In a real project it goes back into the spec before the plan is used.</p></li>
+<p>The new section <code>## Clarifications</code> near the top lists each question with your answer.</p></li>
+<li><p>Pick one answer with the word "guess" in that section, or any answer if you did not guess. Further down in the diff, find the requirement or edge case that Spec Kit wrote from it. Does it still say that your answer was a guess? The agents that build the frontend in Exercise 7 read every requirement as a fact.</p></li>
 </ol>
-<p><strong>Done when</strong>: the five files exist, and you wrote down one line of the spec you disagree with.</p>
-<h3 id="4-predict-then-check-the-plan-against-the-api">4. Predict, then check the plan against the API</h3>
-<p>You produce a written list of differences between <code>research.md</code> plus <code>contracts/</code> and the real API.</p>
-<p><code>/speckit-plan</code> did its own research. It wrote what it thinks the API does into <code>research.md</code> and <code>contracts/</code>. Exercise 7 builds against those files. So check them. The paths you call here are the paths the frontend will use: it calls <code>/api/...</code>, and Vite forwards that to port 8080 (<code>vite.config.js</code>).</p>
+<p>If <code>/speckit-clarify</code> asked no questions, the diff is empty. Go on with task 4 when <code>/speckit-plan</code> is finished.</p>
+<p><strong>Done when</strong>: Claude reports that <code>/speckit-plan</code> is finished, and you can name one line of the spec that your answers added or removed.</p>
+<h3 id="4-the-plan-against-your-running-backend">4. The plan against your running backend</h3>
+<p><code>/speckit-plan</code> wrote down what it believes about the API, in the file <code>research.md</code> and in the folder <code>contracts/</code>. Exercise 7 builds the frontend from them. The project also has a constitution, written for you: <code>.specify/memory/constitution.md</code> in <code>web</code> holds the rules for every spec and plan. Its principle II says that the contract is what a running backend does. Your backend is running, so ask it.</p>
 <ol type="1">
-<li><p><strong>Predict first</strong>. Before you run anything, write down two predictions:</p>
+<li><p>Before you call the API, write down what you expect, on paper or in a text file. One or two words each.</p>
 <ul>
-<li><code>GET /api/books/1</code> returns: a book object, or something else?</li>
-<li>The first page of the list is page number: 0 or 1?</li>
-</ul>
-<p>A wrong prediction is fine. A missing prediction is the only failure.</p></li>
-<li><p><strong>Call the API</strong>. In terminal 3:</p>
+<li>Prediction 1: does <code>GET /api/books/1</code> return only the fields of the book, or the book together with other data?</li>
+<li>Prediction 2: is the first page of the book list page 0 or page 1?</li>
+</ul></li>
+<li><p>In terminal 3, run these four commands one at a time (on Windows PowerShell, type <code>curl.exe</code> instead of <code>curl</code>). The <code>-i</code> in the last one also prints the status code.</p>
 <pre class="bash"><code>curl -s &quot;http://localhost:8080/api/books?page=0&amp;size=3&quot;
 curl -s &quot;http://localhost:8080/api/books?page=1&amp;size=3&quot;
-curl -s &quot;http://localhost:8080/api/books/1&quot;</code></pre>
-<p>On Windows PowerShell, type <code>curl.exe</code> instead of <code>curl</code>. Compare the output with your two predictions.</p></li>
-<li><p><strong>Check the two files</strong>. Open <code>specs/001-*/research.md</code> and the file in <code>specs/001-*/contracts/</code>. Compare them with the curl output:</p>
+curl -s &quot;http://localhost:8080/api/books/1&quot;
+curl -s -i &quot;http://localhost:8080/api/books/999999&quot;</code></pre>
+<p>Was prediction 1 right? For prediction 2, compare the books that <code>page=0</code> returns with the books that <code>page=1</code> returns. If they are the same books, what does the backend do with page 0, and which page is the first one?</p></li>
+<li><p>Open <code>specs/001-*/research.md</code> and the file in <code>specs/001-*/contracts/</code> that names <code>/api/books</code>. Look only at what they say about the four calls of step 2; you have no output for other calls. Where the plan or the contract says something else than your <code>curl</code> output, write it next to your predictions. This is your list of differences. Three questions help:</p>
 <ul>
-<li><strong>Shape</strong>: what do they say <code>GET /api/books/{id}</code> returns? Is that what you saw?</li>
-<li><strong>Paging</strong>: which number is the first page, and what happens with page 0? Is that what you saw?</li>
-<li><strong>Inventions</strong>: endpoints, fields or status codes that are not in your curl output. A wrong line in a contract does the most damage, because code gets built on it.</li>
+<li>What does the plan say that <code>GET /api/books/{id}</code> returns, and does your output for <code>/api/books/1</code> look like that?</li>
+<li>Which page number does the plan call the first page, and what does the plan say about page 0?</li>
+<li>Does the plan name a field or a status code for these four calls that your output does not show?</li>
 </ul>
-<p>Write down every difference. An empty list is a valid result. In task 6, <code>/verify-exercise 6</code> compares this list with your backend.</p></li>
+<p>An empty list is fine. Do not correct the two files now.</p></li>
 </ol>
-<p><strong>Done when</strong>: both predictions were written before the first curl, and you have a list of differences (possibly empty).</p>
-<h3 id="5-create-the-task-list-and-check-the-p-marks">5. Create the task list and check the <code>[P]</code> marks</h3>
-<p>You create <code>specs/001-*/tasks.md</code>. The task list holds small steps, in order, for building the frontend.</p>
+<p><strong>Done when</strong>: your two predictions were on paper before the <code>curl</code> commands of step 2, and you have your list of differences, or you found none.</p>
+<h3 id="5-the-p-marks-in-the-task-list">5. The <code>[P]</code> marks in the task list</h3>
+<p><code>/speckit-tasks</code> breaks the plan into a list of small tasks, and marks with <code>[P]</code> each task that it thinks can run in parallel. In Exercise 7 several agents work from this list at the same time. What happens when two of them write the same file? (slide: <em>Can These Run at the Same Time?</em>)</p>
 <ol type="1">
-<li><strong>Start the task list</strong>. In terminal 1, run <code>/speckit-tasks</code>. It takes one to two minutes. While it runs, look at your task 4 list: which difference would do the most damage once it is code?</li>
-<li><strong>Read the format</strong>. Open <code>specs/001-*/tasks.md</code>. Each task looks like <code>[ID] [P?] [Story]</code>. <code>[P]</code> means: different files, no dependencies, so it can run at the same time as other <code>[P]</code> tasks. <code>[US1]</code> and <code>[US2]</code> name the user story. Find the sections <strong>Parallel Opportunities</strong> and <strong>Parallel Team Strategy</strong> near the end. That is the work split for the agents in Exercise 7.</li>
-<li><strong>Check for a collision</strong>. Pick two <code>[P]</code> tasks from <strong>different</strong> user stories. Do they write the same file? Then check the shared files: the API client, the stylesheet, <code>index.html</code>. The constitution (principle IV) says these belong to the foundation phase, not to a story. If a story task writes one of them, two agents will edit the same file at the same time. One of them loses its work without an error (<em>Can These Run at the Same Time?</em>). Write down: <em>collision: yes or no</em>, and the file name if yes.</li>
-</ol>
-<p><strong>Done when</strong>: you wrote down <em>collision: yes</em> with a file name, or <em>collision: no</em>.</p>
-<h3 id="6-commit-and-run-the-check">6. Commit and run the check</h3>
-<ol type="1">
-<li><p><strong>Commit</strong>. In terminal 3:</p>
+<li><p>In terminal 1, type <code>/speckit-tasks</code>. It writes the file <code>specs/001-*/tasks.md</code>.</p></li>
+<li><p>Open <code>tasks.md</code>. Each line is one task: an ID such as <code>T012</code>, sometimes the mark <code>[P]</code>, sometimes a story label such as <code>[US1]</code> for user story 1, and a description that names the file the task writes. A task without a story label belongs to a phase before the stories, such as <em>Foundational</em>.</p></li>
+<li><p>Check the <code>[P]</code> marks with two questions:</p>
+<ul>
+<li>Do two <code>[P]</code> tasks with different story labels name the same file?</li>
+<li>Does a task with a story label write a file that more than one story needs, such as the API client, the stylesheet or <code>index.html</code>? Principle IV of the constitution says that shared files belong to the <em>Foundational</em> phase.</li>
+</ul>
+<p>Write your collision result next to your list of differences: <em>collision: no</em>, or <em>collision: yes</em> with the name of the file. On yes, edit <code>tasks.md</code> and delete the <code>[P]</code> mark of each story task that names that file, so that those tasks do not run in parallel.</p></li>
+<li><p>Commit the spec, the plan and the task list. Exercise 7 starts from this commit. In terminal 3:</p>
 <pre class="bash"><code>git add specs
-git commit -m &quot;spec: bookstore-web frontend&quot;</code></pre>
-<p>Exercise 7 starts from this commit.</p></li>
-<li><p><strong>Start the check</strong>. In terminal 1, run <code>/verify-exercise 6</code>. This is a course command. It compares what the plan says about the API with what your backend really does. It asks you for two file names: <code>research.md</code> and the contract file. Give them. It calls your backend, compares, and reports. Read the report during the closing round.</p></li>
+git commit -m &quot;spec: bookstore-web frontend&quot;</code></pre></li>
+<li><p>In terminal 1, type <code>/verify-exercise 6</code>. It calls your backend itself and compares the answers with your plan and your task list. First it asks for the paths of your <code>research.md</code> and your contract file, such as <code>specs/001-browse-books/research.md</code>. Then it asks for your list of differences and your collision result; type them in your own words. Which differences did you miss?</p></li>
 </ol>
-<p><strong>Done when</strong>: <code>git log</code> shows the commit, and <code>/verify-exercise 6</code> is running.</p>
+<p><strong>Done when</strong>: <code>git log -1</code> shows the commit, and <code>/verify-exercise 6</code> gave its report.</p>
 <h2 id="bonus-only-if-time-remains">Bonus (only if time remains)</h2>
-<p><strong>Run <code>/speckit-analyze</code>.</strong> It reads <code>spec.md</code>, <code>plan.md</code> and <code>tasks.md</code> and reports where they contradict each other. It writes no files. Pick one finding you agree with and one you do not. Then compare the report with your task 4 list. Is a difference you <em>know</em> is real missing from the report? Then you have seen the limit of this command. The three files can agree with each other and still be wrong about the API.</p>
+<p>After the report of <code>/verify-exercise 6</code>, type <code>/speckit-analyze</code> in terminal 1. It reports where <code>spec.md</code>, <code>plan.md</code> and <code>tasks.md</code> say different things. Does the report name a difference from your task 4 list? <code>/speckit-analyze</code> compares the three files only with each other. Could it have found what your <code>curl</code> commands found?</p>
 <h2 id="closing-round">Closing round</h2>
-<p>The trainer asks the room. Have these answers ready:</p>
-<ul>
-<li>Which <code>/speckit-clarify</code> question did you not expect?</li>
-<li>Which of your answers changed a part of the spec you did not expect?</li>
-<li>Did your two predictions in task 4 hold? What did the plan get wrong about the API?</li>
-<li>Did you find a <code>[P]</code> collision? Which file?</li>
-<li>Everyone started from the same sentence. Where does your spec differ from the spec of the person next to you? Would you have seen that difference without a spec?</li>
-<li>A year from now, a colleague changes the book list. Which file in <code>web/specs/001-*/</code> should they update, and which files are history?</li>
-</ul>
+<p>You agreed with Claude on what to build before any code existed, in a spec, a plan and a task list. Each of the three can hold a guess that reads like a fact: your own answer in the spec, what the plan believes about the API, a <code>[P]</code> mark in the task list. Reading the diff and calling the real API finds such a guess while the fix is still one line of text.</p>
 <h2 id="what-you-should-have">What you should have</h2>
 <pre><code>web/specs/001-*/
-  spec.md            intent, with your clarify answers written in
-  plan.md            approach
+  spec.md            what and why, with your clarify answers written in
+  plan.md            how the frontend gets built
   research.md        what the plan thinks the API does
-  data-model.md      entities
+  data-model.md      the data the frontend works with
   contracts/         the API contract, as the plan wrote it
-  quickstart.md      how to verify
-  tasks.md           the work list, with [P] marks</code></pre>
-<p>No application code. <code>/speckit-implement</code> is Exercise 7.</p>
+  quickstart.md      how to check the finished frontend
+  tasks.md           the task list, with [P] marks</code></pre>
 </main>
-<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-11-18</span></footer>
+<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-12-04</span></footer>
 <script>
 // Copy button on every code block. Works from file:// too: falls back to execCommand
 // where the async clipboard API is not allowed.
