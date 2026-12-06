@@ -5,20 +5,30 @@ Session 6 exception to this skill's usual framing, like sessions 3 and 4.
 The participant wrote no prompt of their own: `/speckit-specify` ran a
 fixed sentence, and `/speckit-plan` did its own research. What they
 produced is a review: two predictions, a list of differences, and a
-collision verdict. In Step 0, instead of a prompt, ask for two file names:
-`specs/001-*/research.md` and the file under `specs/001-*/contracts/`. Then
-ask for their task 4 list of differences and their task 5 collision verdict,
-as they wrote them. If a list is missing, that is a finding: say so and
-grade what you can from the files.
+collision result. In Step 0, instead of a prompt, ask for two file names:
+`specs/001-*/research.md` and the file under `specs/001-*/contracts/` that
+describes the API for books. Then ask for their task 4 list of differences
+and their task 5 collision result (*collision: no*, or *collision: yes*
+with a file name), as they wrote them. If a list is missing, that is a
+finding: say so and grade what you can from the files.
+
+**Words.** Say what the sheet says: "your list of differences", "your
+collision result", "the plan" for `research.md` plus the contract, "the
+*Foundational* phase", "a task with a story label". Do not say "verdict",
+"envelope", "ground truth" or "inventions" to the participant: say "the
+book and the author come wrapped in one object", "what your backend
+returned", and "a field or status code that your backend does not send".
 
 **Artifact:** `specs/001-*/research.md`, `specs/001-*/contracts/*`,
 `specs/001-*/tasks.md`, all in `web`.
 
 **What the participant was asked to produce.** A committed `specs/001-*/`
 folder with spec, plan, research, data model, contract, quickstart and task
-list, and no application code. Plus, on paper: two predictions written
-before the first curl, a list of differences between the plan's files and
-the running API, and *collision: yes or no* for the `[P]` tasks.
+list, and no application code. Plus, on paper or in a text file: two
+predictions written before the curl commands of task 4 step 2, a list of
+differences between the plan's files and the running API, and *collision:
+yes or no* for the `[P]` tasks. The sheet limits the participant's list to
+the four calls of task 4 (page 0, page 1, book 1 and book 999999).
 
 This check is language-agnostic. The backend can be Go, Kotlin, Python or
 TypeScript; all four return the same JSON shapes. Never read backend source
@@ -39,7 +49,15 @@ Grade the plan's files against these five. ✅ names what the plan got right.
 
 State the grade as *N of 5 checks sound*. Then grade the participant's own
 review: did their task 4 list contain every ❌ you found? Say which they
-found and which they missed, in one line each.
+found and which they missed, in one line each. A difference on an endpoint
+outside the four calls of task 4 is not a miss: the sheet did not ask for
+it. Report it as extra, in one line.
+
+When the participant's collision result is *yes*, the sheet told them to
+delete the `[P]` mark of each story task that names that file, before
+the commit. A mark that is gone for that reason is a correct repair: grade the `[P]`
+collisions check on the file as it is now, and say that the removed mark
+is what fixed it.
 
 ## Establish ground truth
 
@@ -98,7 +116,7 @@ If the backend is not running, say so and stop. Do not grade from memory.
   own list of differences.
 - No inventions ✅, or every invention on the participant's list.
 - `[P]` collisions and Foundation ownership both ✅, or the participant's
-  verdict says *collision: yes* with the right file.
+  collision result says *collision: yes* with the right file.
 - A partial pass is the normal first result. Most plans get the detail
   shape wrong. Name the check that failed. Do not raise the grade.
 
@@ -111,5 +129,5 @@ a full pass of the habit. Say that in one line when it applies.
 Until the participant has given you their task 4 list, do not say what
 `GET /api/books/1` returns or which number the first page has. Ask for
 their list first. If they have no list and no predictions, ask them to run
-the three curl commands from task 4 now and tell you what they see, before
-you show your own ground truth.
+the four curl commands from task 4 step 2 now and tell you what they see,
+before you show what your own calls returned.

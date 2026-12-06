@@ -106,10 +106,15 @@ Two sources. First, every **Confusion** note in the run log: quote the
 sheet sentence and say what the participant could not tell. A Confusion
 value that only records a keyboard or mode deviation is not a clarity
 finding. Second, your own read of the sheet against `writing-style.md`:
-these rules, named as the document names them: the Tier 1 sentence
-limit (about 18 words, one idea per sentence); the AI-tell ban list and
-the banned patterns (idioms, combat and sports metaphors, ideas as
-physical objects); "No invented words" and "Define every term of art
+these rules, named as the document names them: the Tier 1 rule (full
+sentences with the reason next to the instruction; a sentence with two
+actions or a clause inside a clause; length alone is not a finding);
+"Talk like a trainer, not a checklist" (a run of short orders with no
+reason); the AI-tell ban list and the banned patterns (idioms, combat
+and sports metaphors, ideas as physical objects, antithesis, clipped
+command runs, headings as step lists or labels); "No trainer cues on the sheet";
+"Write things down only when they are used"; "The closing round has no
+homework"; "No invented words" and "Define every term of art
 once, early" (a term that is not on a slide of the session and is not
 explained before first use); "Each action appears once, in the step that
 does it"; "Tasks are numbered steps" (one step that holds two actions);

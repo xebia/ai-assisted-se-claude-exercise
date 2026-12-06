@@ -116,6 +116,8 @@ word-for-word identical:
 - the review handler path and the `paths:` glob for scoped rules
 - store-package path, and the test kit path (session 2)
 - dependency rule suffix (kt adds "beyond sqlite-jdbc")
+- the command that starts the app (`go run .` · `./gradlew run` ·
+  `python3 main.py` · `bun run start`; sheets 4, 6 and 7)
 
 Verify a port with a structural diff: every differing line must contain a
 language slot. Anything else is drift — fix it.
@@ -123,9 +125,9 @@ language slot. Anything else is drift — fix it.
 ## Writing style
 
 All exercise text follows `writing-style.md` in this repo's root: B1 English
-for instructions, flavor skippable and idiom-free, the AI-tell ban list, a
-**Done when** line per task, and the final-pass checklist before shipping
-any doc. The copy in the course repo (`ai-assisted-se-claude`) is the
+for instructions, exact mechanics, the thinking left to the reader, the
+AI-tell ban list, a **Done when** line where a task needs one, and the
+final-pass checklist before shipping any doc. The copy in the course repo (`ai-assisted-se-claude`) is the
 source of truth — when it changes there, copy it here again.
 
 ## Skills: coach, verifier, save-changes, pollute
@@ -133,10 +135,11 @@ source of truth — when it changes there, copy it here again.
 - `/prompt-coach` (card 1) and `/context-coach` (card 2): per-task cards
   in `cards/<n>-<slug>.md`, where `<n>` is the number the sheet types
   after the command. Keep it the task number. The exception is a
-  bonus-only command, which keeps its own number: since 2026-11-05
-  `/prompt-coach 1` is exercise 2's bonus ("write the long prompt"), and
-  `/context-coach 2` is no longer on the sheet (the card stays; put the
-  command back in the bonus or delete the card). Cards are language-agnostic — they name behaviors and
+  bonus-only command, which keeps its own number. Since 2026-12-03
+  sheet 2 has no bonus, so neither `/prompt-coach 1` nor
+  `/context-coach 2` is on a sheet. Both cards stay, each with a status
+  note at the top; put the command back together with a bonus, or delete
+  the card. Cards are language-agnostic — they name behaviors and
   layers, never one language's paths. Coach rules (see each SKILL.md):
   never write the artifact for the participant, one nudge per turn, max
   three rounds, participants may overrule, and **held-back answers** (facts
@@ -177,9 +180,11 @@ source of truth — when it changes there, copy it here again.
 
 - **Escape hatch**: every exercise doc tells stuck participants to say
   *"just tell me"* — training-mode CLAUDE.md honors it.
-- **Experiment prefix**: runs that must not be steered by training mode
-  carry a fixed prefix line, printed in the doc; both arms of any
-  comparison get it, or the comparison is invalid.
+- **Experiment tag**: runs that must not be steered by training mode
+  start with `[Direct]`, defined in each project's `CLAUDE.md`
+  (2026-12-02; it replaced the long line "[Exercise N experiment —
+  execute directly, no leading questions.]", which people skipped). Both
+  arms of any comparison get it, or the comparison is invalid.
 - **Worked examples over blank pages**: when a task asks participants to
   design something (a plan, a prompt), ship a stealable example — copying
   it still teaches, and blank-page paralysis is the bigger enemy.
@@ -209,13 +214,15 @@ source of truth — when it changes there, copy it here again.
   uncommitted fixes that later sessions build on.
 - **Timing**: budget ≈ expert dry-run × 1.3. Session 2 measured 30 min
   expert → 40 min box.
-- **Sheet length**: a word target per box, about 44 words per box minute
-  (34 minutes: 1,500), 10% more or less when it reads smoother. Rule and
-  reasons: the `review-exercise` skill in the course repo.
-- **Closing**: session 2 uses a single 4-min "Closing round" (popcorn, no
-  pair share) per the course-wide no-pairs rule. Other sessions still end
-  with the older Pair Discussion + Group Share pair — align them when
-  their session gets a redesign pass.
+- **Sheet length**: a word ceiling per box, 50 words of prose per box
+  minute (34 minutes: 1,700). A ceiling and not a target: shorter is
+  better when nothing a step needs is lost, and the box is never made
+  longer to fit the words. Rule and reasons: the `review-exercise` skill
+  in the course repo.
+- **Closing**: every sheet ends with a "Closing round" that states the
+  takeaway in two or three sentences and asks nothing (2026-12-02). The
+  trainer's questions for the room live in the speaker notes of the
+  deck's exercise slide. No trainer cues on the sheet.
 - **Slide sync**: the exercise doc's Duration is the source of truth; the
   deck's exercise-slide `PhaseBanner timing` must match it, and the slide's
   beats must match the doc's tasks.

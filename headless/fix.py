@@ -62,7 +62,7 @@ def main():
         stop("You have changes that are not committed. Commit them or undo them "
              "(git restore .) first, so the fix is the only change.")
 
-    # Task 3, step 1: you commit your change to this file first. That commit
+    # Task 4, step 1: you commit your change to this file first. That commit
     # changes only fix.py, so the gate answer to read is the one for the commit before it.
     target = "HEAD"
     changed = git("diff", "--name-only", "HEAD~1", "HEAD").stdout.split()
@@ -93,13 +93,13 @@ def main():
     cmd = [
         claude, "--safe-mode", "-p", PROMPT,
         "--append-system-prompt-file", "headless/team-rules.md",
-        # Task 3, step 1: replace <define-permission-mode> with the mode this run needs.
+        # Task 4, step 1: replace <define-permission-mode> with the mode this run needs.
         "--permission-mode", "<define-permission-mode>",
         "--max-turns", "10",
         "--output-format", "json",
     ]
     if "<define-permission-mode>" in cmd:
-        stop("Task 3, step 1: the permission mode in headless/fix.py is still "
+        stop("Task 4, step 1: the permission mode in headless/fix.py is still "
              "<define-permission-mode>.")
     run = subprocess.run(cmd, input=gate_answer, capture_output=True, text=True,
                          encoding="utf-8")
