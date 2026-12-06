@@ -1,7 +1,6 @@
 # Team rules
 
-These are the team decisions from the steering session, written for a
-reviewer.
+These are the team decisions from session 2, written for a reviewer.
 
 1. **Bad input.** A new endpoint answers bad input with 400. Bad input is
    an id that is not a number, or a body that is missing a required field.
