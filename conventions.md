@@ -122,6 +122,22 @@ word-for-word identical:
 Verify a port with a structural diff: every differing line must contain a
 language slot. Anything else is drift — fix it.
 
+## Participant tools: `mise.toml`
+
+Each language project has a `mise.toml` that ships as the package root.
+`preparation.md` is built around `mise run setup` and `mise run doctor`, with
+the manual steps kept as a fallback for laptops where mise is blocked.
+
+- Keep the four files in step: same task names, and the same versions for the
+  tools they share. When `min_version` changes, change the minimum in the
+  four `preparation.md` files too.
+- Keep each file to `min_version`, `[tools]` with plain version strings, and
+  `[tasks]`. Anything else makes mise ask the participant to `mise trust` it:
+  `[env]`, `[settings]`, tool options, and double braces, even in a comment.
+- Check that in a fresh package: `mise ls --current` must not mention trust.
+  Run it before any `mise run`, because `mise run` trusts the file and hides
+  the problem.
+
 ## Writing style
 
 All exercise text follows `writing-style.md` in this repo's root: B1 English
