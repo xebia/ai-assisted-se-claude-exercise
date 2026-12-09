@@ -4,12 +4,9 @@
 #   mise run doctor    check that the machine is ready for the training
 #   mise run start     start the BookStore API on :8080
 #
-# This file ships as the root of the participant package, so the paths below
-# (web/) are package paths, relative to this file. Keep it free of [env],
-# [settings] and template syntax (double braces, even in a comment): with
-# only plain tools and tasks, a current mise loads it without asking the
-# participant to trust it. Older releases (2026.5 was checked) refuse even
-# this file as untrusted, hence min_version.
+# Paths are package paths: this file ships as the package root.
+# Only plain [tools] and [tasks], and no double braces (not even in comments),
+# so mise loads this file without asking the participant to `mise trust` it.
 min_version = "2026.11.9"
 
 [tools]
