@@ -34,7 +34,12 @@ Other tasks: `mise run start` (API on :8080), `mise run test`, `mise run web`
 (frontend on :5173). The task names are the same in all four languages.
 
 Each file has only `min_version`, `[tools]` and `[tasks]`. That is deliberate:
-mise reads such a file without asking the participant to `mise trust` it.
+mise reads such a file without asking the participant to `mise trust` it. Two
+conditions apply. The file must not contain template syntax (double braces),
+not even in a comment: mise then asks for trust before `hook-env` loads the
+tools. And mise must be recent: 2026.5.11 refuses even a one-line `[tools]`
+file. `min_version` is 2026.11.9, the release this was tested with. 2026.12.5
+was checked afterwards (see below).
 
 ## What was tested
 
@@ -56,7 +61,22 @@ two minutes, of which 78 s was Spec Kit.
 
 Activation was checked too: after `mise activate zsh`, a non-interactive child
 shell (which is how Claude Code runs commands) finds `go`, `node` and `specify`,
-also from `web/`. The same holds with the shims folder on PATH.
+also from `web/`. The same holds with the shims folder on PATH. Note that the
+first `mise run` trusts the config and remembers that (mise 2026.8.9 and
+later). Activation after a run therefore says nothing about a config that
+would need trust. To check that, run `mise ls --current` in a fresh copy
+before any `mise run`.
+
+Rerun on mise 2026.12.5 (macOS arm64), with the trainer's normal shell and
+mise directories, so tools that were already installed were reused:
+
+- Before any `mise run`, `mise ls --current` loads all four files without
+  trust. The earlier files with `dir = "{{ config_root }}/web"` asked for trust.
+- `mise run setup` and `mise run doctor` exit 0 in all four packages, and
+  `git status` stays clean. Go's setup was started from `internal/`, and
+  `dir = "web"` still ran in `web/`.
+- `uv = "latest"` gave uv 0.11.28, the newest version already installed, not
+  the newest release. One more reason to commit a `mise.lock`.
 
 Not tested: Windows, Linux, `mise run test`, `mise run web`, and a network
 behind a company proxy.

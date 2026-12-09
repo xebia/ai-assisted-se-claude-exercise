@@ -6,9 +6,10 @@
 #
 # This file ships as the root of the participant package, so the paths below
 # (web/) are package paths, relative to this file. Keep it free of [env],
-# [settings] and {{ templates }}: with only plain tools and tasks, a current mise
-# loads it without asking the participant to trust it. Older releases (2026.5
-# was checked) refuse even this file as untrusted, hence min_version.
+# [settings] and template syntax (double braces, even in a comment): with
+# only plain tools and tasks, a current mise loads it without asking the
+# participant to trust it. Older releases (2026.5 was checked) refuse even
+# this file as untrusted, hence min_version.
 min_version = "2026.11.9"
 
 [tools]
