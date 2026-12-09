@@ -149,10 +149,6 @@ tr:nth-child(even) td { background: #fbfafd; }
 <h3 id="1-an-editor-or-ide">1. An editor or IDE</h3>
 <p>Use the editor or IDE you like best, as long as it can open and browse Go code. During the training the editor is only used to read code and review changes. All AI work happens in Claude Code in the terminal.</p>
 <p>If you have no preference, <a href="https://code.visualstudio.com/">Visual Studio Code</a> is a safe choice. The instructions below use VSCode where a step depends on the editor.</p>
-<h3 id="2-go">2. Go</h3>
-<p>Make sure the <strong>Go toolchain</strong> is installed on your machine: <a href="https://go.dev/dl/">https://go.dev/dl/</a></p>
-<p>Verify it works by running:</p>
-<pre class="bash"><code>go version</code></pre>
 <p>Your IDE also needs to understand Go. Most IDEs do this out of the box, or through their own Go plugin. In VSCode, install the official <strong>Go extension</strong> by the Go Team at Google:</p>
 <ul>
 <li>Open the Extensions panel (<code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>)</li>
@@ -160,7 +156,7 @@ tr:nth-child(even) td { background: #fbfafd; }
 <li>Click <strong>Install</strong></li>
 </ul>
 <p>You can also install it directly from: <a href="https://marketplace.visualstudio.com/items?itemName=golang.Go">https://marketplace.visualstudio.com/items?itemName=golang.Go</a></p>
-<h3 id="3-claude-code-subscription-and-plugins">3. Claude Code subscription and plugins</h3>
+<h3 id="2-claude-code-subscription-and-plugins">2. Claude Code subscription and plugins</h3>
 <p>We will be using <strong>Claude Code</strong> as our AI coding assistant during the training. Please set up your account and tools before the session:</p>
 <ul>
 <li>Sign up or log in at <a href="https://claude.ai">claude.ai</a></li>
@@ -169,17 +165,58 @@ tr:nth-child(even) td { background: #fbfafd; }
 <li>Verify it works by running <code>claude</code> in your terminal</li>
 <li>Optional: Claude Code has editor integrations for VSCode and for JetBrains IDEs. They are convenient but not required — the terminal is enough for every exercise. In VSCode, open the Extensions panel (<code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>), search for <strong>"Claude Code"</strong> by Anthropic, and click <strong>Install</strong>.</li>
 </ul>
-<h3 id="4-git">4. Git</h3>
+<h3 id="3-git">3. Git</h3>
 <p>Make sure <strong>Git</strong> is installed on your machine: <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
 <p>Verify it works by running:</p>
 <pre class="bash"><code>git --version</code></pre>
+<h3 id="4-mise">4. mise</h3>
+<p><a href="https://mise.jdx.dev/">mise</a> is a tool that installs other tools. In this course it installs Go, Node.js, uv and Spec Kit for you, in the versions the exercises were tested with.</p>
+<p>mise installs these tools for the <code>bookstore</code> folder only. Tools that are already on your machine do not change.</p>
+<ol type="1">
+<li><p>Install mise.</p>
+<p>macOS and Linux:</p>
+<pre class="bash"><code>curl -fsSL https://mise.run | sh</code></pre>
+<p>Windows (PowerShell):</p>
+<pre class="powershell"><code>irm https://mise.run/powershell | iex</code></pre></li>
+<li><p>Add mise to your shell. Run the one command for the shell you use.</p>
+<p>zsh (the default on macOS):</p>
+<pre class="bash"><code>echo &#39;eval &quot;$(~/.local/bin/mise activate zsh)&quot;&#39; &gt;&gt; ~/.zshrc</code></pre>
+<p>bash:</p>
+<pre class="bash"><code>echo &#39;eval &quot;$(~/.local/bin/mise activate bash)&quot;&#39; &gt;&gt; ~/.bashrc</code></pre>
+<p>Windows (PowerShell):</p>
+<pre class="powershell"><code>if (-not (Test-Path $PROFILE)) { New-Item $PROFILE -Force }; Add-Content $PROFILE &#39;(&amp;mise activate pwsh) | Out-String | Invoke-Expression&#39;</code></pre></li>
+<li><p>Close the terminal and open a new one. Then verify that mise works:</p>
+<pre class="bash"><code>mise --version</code></pre></li>
+</ol>
+<p>Is mise blocked on your company laptop? Then skip this section and follow section 6 instead.</p>
 <h3 id="5-course-materials-on-github">5. Course materials on GitHub</h3>
-<p>We will be working with the <strong>BookStore API</strong> starter project during the training. The repository has one branch per language. Clone the Go one into a folder named <code>bookstore</code>, before the session:</p>
-<pre class="bash"><code>git clone -b go https://github.com/xebia/ai-assisted-se-claude-exercise bookstore</code></pre>
-<p>Then enter the folder and run the project to verify everything works:</p>
+<p>We will be working with the <strong>BookStore API</strong> starter project during the training. The repository has one branch per language.</p>
+<ol type="1">
+<li><p>Clone the Go branch into a folder named <code>bookstore</code>:</p>
+<pre class="bash"><code>git clone -b go https://github.com/xebia/ai-assisted-se-claude-exercise bookstore</code></pre></li>
+<li><p>Enter the folder and let mise set everything up:</p>
+<pre class="bash"><code>cd bookstore
+mise run setup</code></pre>
+<p>This command installs Go, Node.js, uv and Spec Kit. It also prepares the frontend project in <code>bookstore/web</code> for Exercises 6 and 7. The first run downloads a lot and takes a few minutes.</p></li>
+<li><p>Check the result:</p>
+<pre class="bash"><code>mise run doctor</code></pre>
+<p>The command prints the version of every tool. Your machine is ready when it ends without an error. Look at the line under <code>claude --version</code>: it must show <strong>2.1.178 or newer</strong>. Exercise 7 needs that version.</p></li>
+<li><p>Start the project to verify that it runs:</p>
+<pre class="bash"><code>mise run start</code></pre>
+<p>Open http://localhost:8080/api/books in your browser. You see a list of books as JSON. Stop the project with <code>Ctrl+C</code>.</p></li>
+</ol>
+<p>Two notes. The tools from mise work only inside the <code>bookstore</code> folder, so always start <code>claude</code> from that folder. And please do all of this <strong>before the training day</strong>: thirty laptops that download the same tools at once on conference wifi is not a good start to a session.</p>
+<h3 id="6-without-mise-install-the-tools-by-hand">6. Without mise: install the tools by hand</h3>
+<p>Follow this section only if you cannot use mise. It installs the same tools one by one. If <code>mise run doctor</code> ended without an error, skip it.</p>
+<h4 id="go">Go</h4>
+<p>Make sure the <strong>Go toolchain</strong> is installed on your machine: <a href="https://go.dev/dl/">https://go.dev/dl/</a></p>
+<p>Verify it works by running:</p>
+<pre class="bash"><code>go version</code></pre>
+<h4 id="the-project">The project</h4>
+<p>Enter the <code>bookstore</code> folder and run the project to verify everything works:</p>
 <pre class="bash"><code>cd bookstore
 go run .</code></pre>
-<h3 id="6-uv-spec-kit-and-node-for-exercises-4-to-7">6. uv, Spec Kit and Node (for Exercises 4 to 7)</h3>
+<h4 id="uv-spec-kit-and-node-for-exercises-4-to-7">uv, Spec Kit and Node (for Exercises 4 to 7)</h4>
 <p>In Exercise 6 we use <a href="https://github.com/github/spec-kit">Spec Kit</a>, GitHub's spec-driven development toolkit, to specify a frontend for the BookStore API.</p>
 <p><strong>Node.js 20+</strong> — <a href="https://nodejs.org/">https://nodejs.org/</a> (the frontend's dev server runs on it)</p>
 <p><strong>uv</strong> — Exercise 4 starts a small Python MCP server with <code>uv</code>, Exercise 5 runs its gate and fix scripts with <code>uv</code>, and Spec Kit is a Python tool installed via <code>uv</code>:</p>
@@ -208,19 +245,18 @@ git status --short .claude/settings.json      # must print nothing</code></pre>
 <p>Verify: <code>specify check</code> reports no problems, and <code>npm run dev</code> starts a server on http://localhost:5173.</p>
 <h2 id="quick-checklist">Quick checklist</h2>
 <ul>
-<li><p>Your editor or IDE is installed and can open Go files</p></li>
-<li><p>The Go toolchain is installed (<code>go version</code> works in your terminal)</p></li>
-<li><p>You have an active Claude Pro subscription ($20/month)</p></li>
-<li><p>Claude Code CLI is installed and working (<code>claude --version</code> works in your terminal)</p></li>
-<li><p>Optional: the Claude Code editor integration is installed</p></li>
-<li><p>Git is installed (<code>git --version</code> works in your terminal)</p></li>
-<li><p>You have cloned the <code>go</code> branch of the exercise repository into a folder named <code>bookstore</code>, and the project runs</p></li>
-<li><p>Node.js 20+ is installed (<code>node --version</code> works in your terminal)</p></li>
-<li><p><code>uv</code> is installed (<code>uv --version</code> works in your terminal)</p></li>
-<li><p>Spec Kit is installed (<code>specify check</code> runs without problems)</p></li>
-<li><p><code>bookstore/web</code> is set up (<code>npm install</code> finished, <code>.specify/</code> exists, <code>.specify/memory/constitution.md</code> starts with "# BookStore Web Constitution" and <code>git status</code> shows it unmodified)</p></li>
-<li><p>Claude Code is 2.1.178 or newer, and <code>web/.claude/settings.json</code> is present and unmodified (<code>git status</code> shows nothing for it)</p></li>
+<li>Your editor or IDE is installed and can open Go files</li>
+<li>You have an active Claude Pro subscription ($20/month)</li>
+<li>Claude Code CLI is installed and working (<code>claude --version</code> shows 2.1.178 or newer)</li>
+<li>Optional: the Claude Code editor integration is installed</li>
+<li>Git is installed (<code>git --version</code> works in your terminal)</li>
+<li>mise is installed (<code>mise --version</code> works in a new terminal)</li>
+<li>You have cloned the <code>go</code> branch of the exercise repository into a folder named <code>bookstore</code></li>
+<li><code>mise run setup</code> finished without an error</li>
+<li><code>mise run doctor</code> ends without an error</li>
+<li><code>mise run start</code> starts the project on http://localhost:8080</li>
 </ul>
+<p>Did you install the tools by hand (section 6)? Then check these instead of the three <code>mise run</code> lines: <code>go version</code>, <code>node --version</code> and <code>uv --version</code> work, <code>specify check</code> reports no problems, and in <code>bookstore/web</code> the command <code>git status --short</code> prints nothing.</p>
 <h2 id="questions">Questions?</h2>
 <p>If you run into any issues during setup, feel free to reach out to us before the training day. We want everyone to hit the ground running from the very first exercise.</p>
 <p>See you soon!</p>
