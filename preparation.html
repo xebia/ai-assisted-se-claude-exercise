@@ -174,6 +174,7 @@ tr:nth-child(even) td { background: #fbfafd; }
 <p>mise installs these tools for the <code>bookstore</code> folder only. Tools that are already on your machine do not change.</p>
 <ol type="1">
 <li><p>Install mise.</p>
+<p>Do you have mise already? Then update it instead: run <code>mise self-update</code>. Did Homebrew or winget install it? Then run <code>brew upgrade mise</code> or <code>winget upgrade jdx.mise</code>.</p>
 <p>macOS and Linux:</p>
 <pre class="bash"><code>curl -fsSL https://mise.run | sh</code></pre>
 <p>Windows (PowerShell):</p>
@@ -186,7 +187,8 @@ tr:nth-child(even) td { background: #fbfafd; }
 <p>Windows (PowerShell):</p>
 <pre class="powershell"><code>if (-not (Test-Path $PROFILE)) { New-Item $PROFILE -Force }; Add-Content $PROFILE &#39;(&amp;mise activate pwsh) | Out-String | Invoke-Expression&#39;</code></pre></li>
 <li><p>Close the terminal and open a new one. Then verify that mise works:</p>
-<pre class="bash"><code>mise --version</code></pre></li>
+<pre class="bash"><code>mise --version</code></pre>
+<p>It must show <strong>2026.11.9 or newer</strong>.</p></li>
 </ol>
 <p>Is mise blocked on your company laptop? Then skip this section and follow section 6 instead.</p>
 <h3 id="5-course-materials-on-github">5. Course materials on GitHub</h3>
@@ -255,7 +257,7 @@ git status --short .claude/settings.json      # must print nothing</code></pre>
 <li>Claude Code CLI is installed and working (<code>claude --version</code> shows 2.1.178 or newer)</li>
 <li>Optional: the Claude Code editor integration is installed</li>
 <li>Git is installed (<code>git --version</code> works in your terminal)</li>
-<li>mise is installed (<code>mise --version</code> works in a new terminal)</li>
+<li>mise 2026.11.9 or newer is installed (<code>mise --version</code> works in a new terminal)</li>
 <li>You have cloned the <code>kt</code> branch of the exercise repository into a folder named <code>bookstore</code></li>
 <li><code>mise run setup</code> finished without an error</li>
 <li><code>mise run doctor</code> ends without an error</li>
@@ -267,7 +269,7 @@ git status --short .claude/settings.json      # must print nothing</code></pre>
 <p>See you soon!</p>
 <p>The Training Team</p>
 </main>
-<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-11-18</span></footer>
+<footer class="xb-footer"><span>Mastering AI-Assisted Software Engineering · Xebia Academy</span><span>Version 2026-12-09</span></footer>
 <script>
 // Copy button on every code block. Works from file:// too: falls back to execCommand
 // where the async clipboard API is not allowed.
