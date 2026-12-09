@@ -103,6 +103,9 @@ already on your machine do not change.
    mise --version
    ```
 
+   It must show **2026.11.9 or newer**. Did you have mise already? Update it
+   with `mise self-update` (or `brew upgrade mise` if Homebrew installed it).
+
 Is mise blocked on your company laptop? Then skip this section and follow
 section 6 instead.
 

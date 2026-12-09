@@ -5,9 +5,11 @@
 #   mise run start     start the BookStore API on :8080
 #
 # This file ships as the root of the participant package, so the paths below
-# (web/) are package paths. Keep it free of [env] and [settings]: with only
-# tools and tasks, mise reads it without asking the participant to trust it.
-min_version = "2026.1.0"
+# (web/) are package paths, relative to this file. Keep it free of [env],
+# [settings] and {{ templates }}: with only plain tools and tasks, a current mise
+# loads it without asking the participant to trust it. Older releases (2026.5
+# was checked) refuse even this file as untrusted, hence min_version.
+min_version = "2026.11.9"
 
 [tools]
 # Gradle (via ./gradlew) brings its own Kotlin compiler; it only needs this JDK.
@@ -19,7 +21,7 @@ uv = "latest"
 
 [tasks.setup]
 description = "Install the tools and prepare web/ (Spec Kit, npm packages)"
-dir = "{{ config_root }}/web"
+dir = "web"
 run = [
   "npm install",
   "specify init --here --force --non-interactive --integration claude",
@@ -59,5 +61,5 @@ run_windows = "gradlew.bat test"
 
 [tasks.web]
 description = "Start the frontend dev server on http://localhost:5173"
-dir = "{{ config_root }}/web"
+dir = "web"
 run = "npm run dev"
