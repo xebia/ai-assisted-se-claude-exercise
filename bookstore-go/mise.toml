@@ -4,10 +4,10 @@
 #   mise run doctor    check that the machine is ready for the training
 #   mise run start     start the BookStore API on :8080
 #
-# This file ships as the root of the participant package, so the paths below
-# (web/) are package paths. Keep it free of [env] and [settings]: with only
-# tools and tasks, mise reads it without asking the participant to trust it.
-min_version = "2026.1.0"
+# Paths are package paths: this file ships as the package root.
+# Only plain [tools] and [tasks], and no double braces (not even in comments),
+# so mise loads this file without asking the participant to `mise trust` it.
+min_version = "2026.11.9"
 
 [tools]
 # Newer than the "go 1.22" line in go.mod on purpose: programs built by Go 1.22
@@ -19,7 +19,7 @@ uv = "latest"
 
 [tasks.setup]
 description = "Install the tools and prepare web/ (Spec Kit, npm packages)"
-dir = "{{ config_root }}/web"
+dir = "web"
 run = [
   "npm install",
   "specify init --here --force --non-interactive --integration claude",
@@ -53,5 +53,5 @@ run = "go test ./..."
 
 [tasks.web]
 description = "Start the frontend dev server on http://localhost:5173"
-dir = "{{ config_root }}/web"
+dir = "web"
 run = "npm run dev"

@@ -64,6 +64,10 @@ already on your machine do not change.
 
 1. Install mise.
 
+   Do you have mise already? Then update it instead: run `mise self-update`.
+   Did Homebrew or winget install it? Then run `brew upgrade mise` or
+   `winget upgrade jdx.mise`.
+
    macOS and Linux:
 
    ```bash
@@ -101,6 +105,8 @@ already on your machine do not change.
    ```bash
    mise --version
    ```
+
+   It must show **2026.11.9 or newer**.
 
 Is mise blocked on your company laptop? Then skip this section and follow
 section 6 instead.
@@ -242,7 +248,7 @@ on http://localhost:5173.
   or newer)
 - Optional: the Claude Code editor integration is installed
 - Git is installed (`git --version` works in your terminal)
-- mise is installed (`mise --version` works in a new terminal)
+- mise 2026.11.9 or newer is installed (`mise --version` works in a new terminal)
 - You have cloned the `py` branch of the exercise repository into a folder
   named `bookstore`
 - `mise run setup` finished without an error
