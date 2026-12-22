@@ -1,9 +1,17 @@
-# Writing Style Guide — Course Materials
+<!-- Generated file: do not edit it here. -->
 
-> This file is a copy of `writing-style.md` in the trainer repo
-> (`ai-assisted-se-claude`). Change it there, then copy it here.
+> This file is a copy. The guide comes from the training kit
+> (`xebia/xst-training-kit`) and the last part, *What this course adds*,
+> from `writing-style.md` in the trainer repo (`ai-assisted-se-claude`).
+> Change it there, then run `just sync-style` in the trainer repo.
+> Where the guide names `course.yml`, it means the file in the trainer repo.
 
-For all exercises, slides and handouts in this course.
+# Writing style guide for course material
+
+For all exercises, slides and handouts of a course. A course adds its own
+words, ban-list entries and hand-written examples in the file that
+`style_additions` in `course.yml` names. This file is installed by the
+training kit and overwritten by every update, so never edit it.
 
 ## The goal
 
@@ -33,10 +41,12 @@ is doing the exercise.
 
 ## The reader
 
-- **Their English is B1 to C1.** Many are Dutch. Write for B1.
-- **They are professional developers.** They know git, a shell, tests,
-  JSON, HTTP and their editor. Do not explain any of those, and do not
-  describe output they can read themselves.
+- **Their English is B1 to C1.** Write for B1. `reader.persona` in
+  `course.yml` says who they are.
+- **They are professionals.** `reader.knows` in `course.yml` lists what
+  they already know. For developers that is git, a shell, tests, JSON,
+  HTTP and their editor. Do not explain any of it, and do not describe
+  output they can read themselves.
 - **They are new to this session's concepts.** They heard them ten
   minutes ago, for the first time. They know the words the slides used,
   and nothing from design notes, earlier drafts or this repo.
@@ -45,8 +55,8 @@ is doing the exercise.
 
 Spell out:
 
-- where the reader works (folder, terminal, which Claude session), when
-  that changes;
+- where the reader works (folder, terminal, which session of a tool),
+  when that changes;
 - the exact command or prompt, in a code block, in the step that runs it;
 - the name of a file before the reader creates or edits it;
 - what to do when a known failure happens, as its own paragraph after
@@ -87,9 +97,11 @@ needs no reason.
   the tasks, the tasks use words they should not.
 - **Explain a course command once in the course**, where it is first
   used. Later sheets just use it.
-- **Words this course does not use on a sheet:** "lever" (say "where
-  your team starts"), "harvest" (say "closing round"), "greenlight" (say
-  "the coach says your prompt is ready").
+- **Trainer words stay off the sheet.** A word the trainers use among
+  themselves ("lever", "harvest", "greenlight") is replaced by what it
+  means to the participant ("where your team starts", "closing round",
+  "the coach says your prompt is ready"). The course keeps its own list
+  in its style additions.
 
 ## Voice
 
@@ -126,10 +138,10 @@ at all reads cold, so use the budget.
 ## Exercise structure
 
 - **Goal.** See *Goal and story*.
-- **Start here.** Exercise 1 explains the setup in full: the folder,
-  training mode, the `[Direct]` tag, `just tell me`, why `CLAUDE.md`
-  stays as it is, and that the trainer leads every closing round. Later
-  sheets say only what is new for that exercise.
+- **Start here.** Exercise 1 explains the setup in full: the folder, how
+  the workspace behaves, the escape hatch, which files stay as they are,
+  and that the trainer leads every closing round. Later sheets say only
+  what is new for that exercise.
 - **Tasks.** A heading, an intro of at most two sentences with no
   instruction in it, the steps, and a check where one is needed.
 - **Steps.** Number what the reader types, clicks or runs. Write what
@@ -205,7 +217,7 @@ A reader in the middle of a step must not have to search the sheet.
 ## AI-tell ban list
 
 Phrases and patterns that readers recognise as machine-written. When a
-reader flags a new one, add it here. The criterion is "did a reader
+reader flags a new one, add it to the course's style additions. The criterion is "did a reader
 stumble", and not "did an AI invent it".
 
 | Tell | Write instead |
@@ -253,6 +265,9 @@ Patterns:
   State the point plainly first.
 
 ## Examples
+
+The examples come from a course about a coding agent. The register is
+what matters, not the subject.
 
 A lead trainer rewrote this task by hand. It is the register to aim for.
 Before:
@@ -312,12 +327,13 @@ Cause and effect spelled out:
 > everything it needs, including what proof to show, must be in the
 > prompt.
 
-Add a hand-written passage here whenever a trainer rewrites one. An
-example steers a writer more than a rule does.
+Add a hand-written passage to the course's style additions whenever a
+trainer rewrites one. An example steers a writer more than a rule does.
 
 ## Slide copy rules
 
-Apply together with `slidev/conventions.md`.
+Apply together with the deck conventions (`decks.conventions` in
+`course.yml`).
 
 - **Rhythm.** Most slides keep term, example, bold punchline. Roughly
   every fourth or fifth slide breaks it: it ends with a question, a
@@ -339,10 +355,8 @@ Apply together with `slidev/conventions.md`.
 
 ## Coach output
 
-The coach skills (`/prompt-coach`, `/context-coach`, `/mcp-coach`,
-`/parallel-coach`, `/verify-exercise`, `/save-changes`) talk to
-participants in the middle of an exercise. Every skill's `SKILL.md`
-carries this block, word for word, under the heading *How you talk to
+The coach and verifier skills of a course talk to participants in the
+middle of an exercise. Every such skill's `SKILL.md` carries this block, word for word, under the heading *How you talk to
 the participant*:
 
 > - Write B1 English in full sentences, the way a trainer talks to someone
@@ -390,8 +404,8 @@ Run this on every piece before delivering it.
 
 ## Where these rules come from
 
-Short history, so that a rule is not undone by accident. The full
-versions are in git and in `sessions/`.
+Short history from the course this guide was written for, so that a rule
+is not undone by accident.
 
 - 2026-09-04, lead trainer on session 2: the sheet was written for
   someone who already knew the design. This gave *The reader*,
@@ -413,3 +427,55 @@ versions are in git and in `sessions/`.
   agent". Both versions were uniform and both explained too much. This
   rewrite replaces rules about sentence length with the three principles
   at the top.
+
+# What this course adds
+
+## The reader
+
+Many participants are Dutch. They are professional developers: they know
+git, a shell, tests, JSON, HTTP and their editor.
+
+## Words this course does not use on a sheet
+
+"lever" (say "where your team starts"), "harvest" (say "closing round"),
+"greenlight" (say "the coach says your prompt is ready").
+
+## Start here on exercise 1
+
+Exercise 1 explains the setup in full: the folder, training mode, the
+`[Direct]` tag, `just tell me`, why `CLAUDE.md` stays as it is, and that
+the trainer leads every closing round. Later sheets say only what is new
+for that exercise.
+
+Where the guide says "which session of a tool", this course means which
+Claude session.
+
+## AI-tell ban list
+
+When a reader flags a new phrase, add it here. The criterion is "did a
+reader stumble", and not "did an AI invent it".
+
+| Tell | Write instead |
+| --- | --- |
+
+## Hand-written examples
+
+Add a hand-written passage here whenever a trainer rewrites one. An
+example steers a writer more than a rule does.
+
+## Slide copy
+
+Apply the slide copy rules of the guide together with
+`slidev/CONVENTIONS.md`.
+
+## Coach output
+
+The coach skills of this course are `/prompt-coach`, `/context-coach`,
+`/mcp-coach`, `/parallel-coach`, `/verify-exercise` and `/save-changes`.
+Every one carries the block from *Coach output* in the guide, word for
+word.
+
+## Where the rules come from
+
+The guide ends with the short history of its rules. The full versions
+are in git and in `sessions/`.

@@ -11,3 +11,5 @@
 /mcp-sqlite-server
 
 /docs
+# Output of scripts/evaluate-prepare.sh and /evaluate-exercise (trainer-only dry runs)
+/output/

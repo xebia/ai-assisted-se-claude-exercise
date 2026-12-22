@@ -143,8 +143,11 @@ the manual steps kept as a fallback for laptops where mise is blocked.
 All exercise text follows `writing-style.md` in this repo's root: B1 English
 for instructions, exact mechanics, the thinking left to the reader, the
 AI-tell ban list, a **Done when** line where a task needs one, and the
-final-pass checklist before shipping any doc. The copy in the course repo (`ai-assisted-se-claude`) is the
-source of truth — when it changes there, copy it here again.
+final-pass checklist before shipping any doc. The file is a generated
+copy: the source is the training kit's style guide plus this course's
+additions in the course repo (`ai-assisted-se-claude`). Do not edit it
+here. After a change there, run `just sync-style` in the course repo and
+commit the new copy in this repo.
 
 ## Skills: coach, verifier, save-changes, pollute
 
